@@ -1,0 +1,36 @@
+name: Import Sven assets
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/import-assets.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract archive
+        run: |
+          mkdir -p assets/imported
+          python - <<'PY'
+          import zipfile, pathlib
+          root = pathlib.Path('assets/imported').resolve()
+          with zipfile.ZipFile('sven_asset_draft.zip') as z:
+              for entry in z.infolist():
+                  target = (root / entry.filename).resolve()
+                  if not target.is_relative_to(root):
+                      raise ValueError(entry.filename)
+              z.extractall(root)
+          print('PNG files:', len(list(root.rglob('*.png'))))
+          PY
+      - name: Commit imported assets
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/imported
+          if ! git diff --cached --quiet; then
+            git commit -m "Import Sven draft asset pack"
+            git push origin HEAD:main
+          fi
