@@ -1,4 +1,4 @@
-import {Application,Container,Sprite,Texture,Graphics,Assets} from 'https://cdn.jsdelivr.net/npm/pixi.js@8.9.2/dist/pixi.mjs';
+import {Application,Container,Sprite,Texture,Graphics,Assets,Rectangle} from './vendor/pixi.mjs';
 const app=new Application();
 try{
 await app.init({canvas,width:ww,height:hh,resolution:Math.min(devicePixelRatio,2),autoDensity:true,preference:'webgl',background:0x536747,antialias:false});
@@ -7,11 +7,11 @@ const root='assets/imported/', manifest=await fetch(root+'manifest.json').then(r
 const textures=new Map();
 async function load(p){try{let t=await Assets.load(root+p);t.source.scaleMode='nearest';textures.set(p,t);return t}catch{return null}}
 const deco=manifest.filter(a=>a.path.startsWith('decorations_candidates/'));
-await Promise.all(deco.slice(0,65).map(a=>load(a.path)));
+await Promise.all(deco.slice(0,65).map(a=>Promise.race([load(a.path),new Promise(resolve=>setTimeout(resolve,4500))])));
 function classify(a){let t=textures.get(a.path);if(!t)return '';let im=t.source.resource;if(!im)return '';let c=document.createElement('canvas');c.width=48;c.height=48;let q=c.getContext('2d',{willReadFrequently:true});try{q.drawImage(im,0,0,48,48)}catch{return ''}let d=q.getImageData(0,0,48,48).data,green=0,gray=0,n=0,opaque=0;for(let i=0;i<d.length;i+=4){if(d[i+3]<100)continue;n++;if(d[i+3]>240)opaque++;let r=d[i],g=d[i+1],b=d[i+2];if(g>r*1.12&&g>b*1.1)green++;if(Math.max(r,g,b)-Math.min(r,g,b)<28&&r>55)gray++}if(n<100||opaque>2200)return '';if(green/n>.24&&a.height>a.width*.8&&a.height>65)return 'tree';if(gray/n>.40&&a.width>65)return 'rock';return 'plant'}
 let groups={tree:[],rock:[],plant:[]};for(let a of deco){let k='';try{k=classify(a)}catch{}if(k)groups[k].push(a.path)}
 const atlas=await Assets.load('sven-assets.png');atlas.source.scaleMode='nearest';
-const {Rectangle}=await import('https://cdn.jsdelivr.net/npm/pixi.js@8.9.2/dist/pixi.mjs');
+
 let buildingTextures=[0,1,8].map(n=>new Texture({source:atlas.source,frame:new Rectangle(n%4*128,Math.floor(n/4)*128,128,128)}));
 function n(x,y,k){let a=Math.floor(x/k),b=Math.floor(y/k),u=x/k-a,v=y/k-b;u=u*u*(3-2*u);v=v*v*(3-2*v);return (hash(a,b)*(1-u)+hash(a+1,b)*u)*(1-v)+(hash(a,b+1)*(1-u)+hash(a+1,b+1)*u)*v}
 let key='',groundTexture,animated=[];
