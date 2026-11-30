@@ -1,0 +1,19 @@
+name: Vendor Three
+on:
+  push:
+    paths: ['.github/workflows/vendor-three.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  vendor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p vendor
+          curl -fL --retry 3 https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js -o vendor/three.module.js
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add vendor/three.module.js
+          git diff --cached --quiet || (git commit -m 'Vendor Three.js' && git push)
