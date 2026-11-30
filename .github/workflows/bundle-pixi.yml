@@ -17,9 +17,10 @@ jobs:
           echo 'export * from "pixi.js";' > /tmp/pixi-entry.txt
           printf 'export * from "pixi.js";\n' > pixi-entry.js
           ./node_modules/.bin/esbuild pixi-entry.js --bundle --format=esm --minify --outfile=engine/vendor/pixi.mjs
-          node --check engine/pixi-world.js --input-type=module < /dev/null || true
+          test -s engine/vendor/pixi.mjs
           git config user.name github-actions
           git config user.email github-actions@github.com
           git add engine/vendor/pixi.mjs
           git commit -m "Bundle PixiJS for same-origin mobile loading" || exit 0
-          git push
+          git pull --rebase origin main
+          git push origin HEAD:main
