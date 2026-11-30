@@ -1,0 +1,25 @@
+name: Bundle Pixi locally
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/bundle-pixi.yml'
+permissions:
+  contents: write
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p engine/vendor
+          npm install --no-save --package-lock=false pixi.js@8.9.2 esbuild
+          echo 'export * from "pixi.js";' > /tmp/pixi-entry.txt
+          printf 'export * from "pixi.js";\n' > pixi-entry.js
+          ./node_modules/.bin/esbuild pixi-entry.js --bundle --format=esm --minify --outfile=engine/vendor/pixi.mjs
+          node --check engine/pixi-world.js --input-type=module < /dev/null || true
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add engine/vendor/pixi.mjs
+          git commit -m "Bundle PixiJS for same-origin mobile loading" || exit 0
+          git push
