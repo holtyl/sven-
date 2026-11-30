@@ -1,0 +1,1 @@
+Nordic farm draft sprites. Manually selected crop boxes; background removal is approximate, especially house and portraits. Review alpha edges and anchors before production. Terrain diamonds are not seamless. Upload ZIP to repository root; extract into assets/nordic/.
