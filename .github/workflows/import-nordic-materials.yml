@@ -1,0 +1,19 @@
+name: Import Nordic materials
+on:
+  push:
+    paths: ['nordic_materials_v1.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p assets/materials
+          unzip -o nordic_materials_v1.zip -d assets/materials
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add assets/materials
+          git diff --cached --quiet || (git commit -m 'Import Nordic materials' && git push)
