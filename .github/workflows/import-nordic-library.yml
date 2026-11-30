@@ -1,0 +1,29 @@
+name: Import Nordic library
+on:
+  push:
+    paths: ['nordic_library_part_*.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nordic-library-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          for i in 01 02 03 04 05; do
+            test -f "nordic_library_part_${i}.zip" || exit 0
+          done
+          mkdir -p assets/nordic-library
+          for f in nordic_library_part_*.zip; do
+            unzip -o "$f" -d assets/nordic-library
+          done
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add assets/nordic-library
+          git diff --cached --quiet || (git commit -m 'Import Nordic asset library' && git push)
