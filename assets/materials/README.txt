@@ -1,0 +1,1 @@
+Nordic material prototype. 12 procedural periodic material sets, 36 maps. Color maps sRGB; normal and roughness linear. Repeat wrapping. Normal maps are derived from procedural height, not scanned. No 3D meshes included. Visual and mobile validation pending.

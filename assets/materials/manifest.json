@@ -1,0 +1,86 @@
+{
+  "wood_oak": {
+    "color": "wood_oak_color.png",
+    "normal": "wood_oak_normal.png",
+    "roughness": "wood_oak_roughness.png",
+    "size": 512,
+    "metalness": 0
+  },
+  "wood_dark": {
+    "color": "wood_dark_color.png",
+    "normal": "wood_dark_normal.png",
+    "roughness": "wood_dark_roughness.png",
+    "size": 512,
+    "metalness": 0
+  },
+  "stone": {
+    "color": "stone_color.png",
+    "normal": "stone_normal.png",
+    "roughness": "stone_roughness.png",
+    "size": 512,
+    "metalness": 0
+  },
+  "moss": {
+    "color": "moss_color.png",
+    "normal": "moss_normal.png",
+    "roughness": "moss_roughness.png",
+    "size": 512,
+    "metalness": 0
+  },
+  "grass": {
+    "color": "grass_color.png",
+    "normal": "grass_normal.png",
+    "roughness": "grass_roughness.png",
+    "size": 512,
+    "metalness": 0
+  },
+  "soil": {
+    "color": "soil_color.png",
+    "normal": "soil_normal.png",
+    "roughness": "soil_roughness.png",
+    "size": 512,
+    "metalness": 0
+  },
+  "path": {
+    "color": "path_color.png",
+    "normal": "path_normal.png",
+    "roughness": "path_roughness.png",
+    "size": 512,
+    "metalness": 0
+  },
+  "roof_shingles": {
+    "color": "roof_shingles_color.png",
+    "normal": "roof_shingles_normal.png",
+    "roughness": "roof_shingles_roughness.png",
+    "size": 512,
+    "metalness": 0
+  },
+  "iron": {
+    "color": "iron_color.png",
+    "normal": "iron_normal.png",
+    "roughness": "iron_roughness.png",
+    "size": 512,
+    "metalness": 0.65
+  },
+  "linen": {
+    "color": "linen_color.png",
+    "normal": "linen_normal.png",
+    "roughness": "linen_roughness.png",
+    "size": 512,
+    "metalness": 0
+  },
+  "bark": {
+    "color": "bark_color.png",
+    "normal": "bark_normal.png",
+    "roughness": "bark_roughness.png",
+    "size": 512,
+    "metalness": 0
+  },
+  "water": {
+    "color": "water_color.png",
+    "normal": "water_normal.png",
+    "roughness": "water_roughness.png",
+    "size": 512,
+    "metalness": 0
+  }
+}
