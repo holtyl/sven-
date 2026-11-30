@@ -1,0 +1,5402 @@
+[
+  {
+    "id": "materials/oak/oak_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/oak/oak_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/oak/oak_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/oak/oak_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/oak/oak_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/oak/oak_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/oak/oak_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/oak/oak_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/oak/oak_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/oak/oak_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/pine/pine_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/pine/pine_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/pine/pine_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/pine/pine_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/pine/pine_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/pine/pine_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/pine/pine_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/pine/pine_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/pine/pine_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/pine/pine_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/dark_timber/dark_timber_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/dark_timber/dark_timber_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/dark_timber/dark_timber_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/dark_timber/dark_timber_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/dark_timber/dark_timber_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/dark_timber/dark_timber_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/dark_timber/dark_timber_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/dark_timber/dark_timber_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/dark_timber/dark_timber_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/dark_timber/dark_timber_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/silver_wood/silver_wood_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/silver_wood/silver_wood_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/silver_wood/silver_wood_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/silver_wood/silver_wood_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/silver_wood/silver_wood_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/silver_wood/silver_wood_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/silver_wood/silver_wood_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/silver_wood/silver_wood_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/silver_wood/silver_wood_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/silver_wood/silver_wood_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/bark/bark_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/bark/bark_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/bark/bark_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/bark/bark_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/bark/bark_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/bark/bark_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/bark/bark_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/bark/bark_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/bark/bark_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/bark/bark_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/endgrain/endgrain_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/endgrain/endgrain_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/endgrain/endgrain_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/endgrain/endgrain_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/endgrain/endgrain_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/endgrain/endgrain_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/endgrain/endgrain_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/endgrain/endgrain_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/endgrain/endgrain_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/endgrain/endgrain_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/planks/planks_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/planks/planks_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/planks/planks_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/planks/planks_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/planks/planks_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/planks/planks_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/planks/planks_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/planks/planks_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/planks/planks_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/planks/planks_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/shingles/shingles_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/shingles/shingles_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/shingles/shingles_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/shingles/shingles_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/shingles/shingles_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/shingles/shingles_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/shingles/shingles_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/shingles/shingles_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/shingles/shingles_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/shingles/shingles_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/granite/granite_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/granite/granite_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/granite/granite_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/granite/granite_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/granite/granite_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/granite/granite_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/granite/granite_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/granite/granite_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/granite/granite_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/granite/granite_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/slate/slate_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/slate/slate_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/slate/slate_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/slate/slate_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/slate/slate_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/slate/slate_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/slate/slate_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/slate/slate_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/slate/slate_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/slate/slate_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/masonry/masonry_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/masonry/masonry_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/masonry/masonry_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/masonry/masonry_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/masonry/masonry_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/masonry/masonry_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/masonry/masonry_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/masonry/masonry_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/masonry/masonry_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/masonry/masonry_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/gravel/gravel_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/gravel/gravel_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/gravel/gravel_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/gravel/gravel_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/gravel/gravel_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/gravel/gravel_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/gravel/gravel_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/gravel/gravel_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/gravel/gravel_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/gravel/gravel_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/mud/mud_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/mud/mud_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/mud/mud_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/mud/mud_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/mud/mud_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/mud/mud_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/mud/mud_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/mud/mud_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/mud/mud_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/mud/mud_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/trail/trail_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/trail/trail_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/trail/trail_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/trail/trail_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/trail/trail_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/trail/trail_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/trail/trail_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/trail/trail_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/trail/trail_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/trail/trail_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/sand/sand_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/sand/sand_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/sand/sand_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/sand/sand_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/sand/sand_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/sand/sand_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/sand/sand_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/sand/sand_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/sand/sand_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/sand/sand_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/tilled_soil/tilled_soil_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/tilled_soil/tilled_soil_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/tilled_soil/tilled_soil_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/tilled_soil/tilled_soil_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/tilled_soil/tilled_soil_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/tilled_soil/tilled_soil_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/tilled_soil/tilled_soil_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/tilled_soil/tilled_soil_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/tilled_soil/tilled_soil_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/tilled_soil/tilled_soil_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/grass/grass_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/grass/grass_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/grass/grass_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/grass/grass_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/grass/grass_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/grass/grass_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/grass/grass_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/grass/grass_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/grass/grass_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/grass/grass_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/moss/moss_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/moss/moss_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/moss/moss_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/moss/moss_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/moss/moss_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/moss/moss_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/moss/moss_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/moss/moss_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/moss/moss_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/moss/moss_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/lichen/lichen_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/lichen/lichen_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/lichen/lichen_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/lichen/lichen_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/lichen/lichen_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/lichen/lichen_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/lichen/lichen_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/lichen/lichen_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/lichen/lichen_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/lichen/lichen_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/heather/heather_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/heather/heather_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/heather/heather_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/heather/heather_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/heather/heather_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/heather/heather_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/heather/heather_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/heather/heather_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/heather/heather_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/heather/heather_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/straw/straw_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/straw/straw_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/straw/straw_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/straw/straw_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/straw/straw_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/straw/straw_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/straw/straw_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/straw/straw_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/straw/straw_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/straw/straw_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/thatch/thatch_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/thatch/thatch_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/thatch/thatch_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/thatch/thatch_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/thatch/thatch_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/thatch/thatch_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/thatch/thatch_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/thatch/thatch_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/thatch/thatch_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/thatch/thatch_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/linen/linen_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/linen/linen_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/linen/linen_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/linen/linen_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/linen/linen_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/linen/linen_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/linen/linen_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/linen/linen_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/linen/linen_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/linen/linen_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/wool/wool_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/wool/wool_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/wool/wool_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/wool/wool_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/wool/wool_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/wool/wool_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/wool/wool_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/wool/wool_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/wool/wool_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/wool/wool_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/leather/leather_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/leather/leather_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/leather/leather_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/leather/leather_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/leather/leather_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/leather/leather_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/leather/leather_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/leather/leather_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/leather/leather_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/leather/leather_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/iron/iron_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0.65,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/iron/iron_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0.65,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/iron/iron_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0.65,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/iron/iron_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0.65,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/iron/iron_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0.65,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/iron/iron_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0.65,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/iron/iron_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0.65,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/iron/iron_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0.65,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/iron/iron_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0.65,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/iron/iron_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0.65,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/copper/copper_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0.65,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/copper/copper_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0.65,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/copper/copper_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0.65,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/copper/copper_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0.65,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/copper/copper_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0.65,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/copper/copper_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0.65,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/copper/copper_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0.65,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/copper/copper_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0.65,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/copper/copper_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0.65,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/copper/copper_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0.65,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/water/water_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/water/water_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/water/water_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/water/water_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/water/water_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/water/water_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/water/water_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/water/water_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/water/water_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/water/water_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/snow/snow_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/snow/snow_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/snow/snow_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/snow/snow_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/snow/snow_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/snow/snow_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/snow/snow_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/snow/snow_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/snow/snow_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/snow/snow_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/ash/ash_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/ash/ash_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/ash/ash_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/ash/ash_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/ash/ash_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/ash/ash_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/ash/ash_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/ash/ash_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/ash/ash_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/ash/ash_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/charcoal/charcoal_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/charcoal/charcoal_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/charcoal/charcoal_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/charcoal/charcoal_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/charcoal/charcoal_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/charcoal/charcoal_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/charcoal/charcoal_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/charcoal/charcoal_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/charcoal/charcoal_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/charcoal/charcoal_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/clay/clay_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/clay/clay_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/clay/clay_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/clay/clay_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/clay/clay_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/clay/clay_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/clay/clay_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/clay/clay_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/clay/clay_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/clay/clay_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/paint_red/paint_red_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/paint_red/paint_red_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/paint_red/paint_red_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/paint_red/paint_red_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/paint_red/paint_red_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/paint_red/paint_red_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/paint_red/paint_red_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/paint_red/paint_red_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/paint_red/paint_red_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/paint_red/paint_red_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/paint_blue/paint_blue_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/paint_blue/paint_blue_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/paint_blue/paint_blue_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/paint_blue/paint_blue_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/paint_blue/paint_blue_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/paint_blue/paint_blue_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/paint_blue/paint_blue_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/paint_blue/paint_blue_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/paint_blue/paint_blue_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/paint_blue/paint_blue_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/paint_green/paint_green_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/paint_green/paint_green_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/paint_green/paint_green_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/paint_green/paint_green_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/paint_green/paint_green_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/paint_green/paint_green_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/paint_green/paint_green_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/paint_green/paint_green_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/paint_green/paint_green_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/paint_green/paint_green_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/bone/bone_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/bone/bone_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/bone/bone_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/bone/bone_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/bone/bone_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/bone/bone_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/bone/bone_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/bone/bone_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/bone/bone_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/bone/bone_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/rope/rope_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/rope/rope_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/rope/rope_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/rope/rope_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/rope/rope_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/rope/rope_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/rope/rope_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/rope/rope_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/rope/rope_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/rope/rope_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/roof_turf/roof_turf_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/roof_turf/roof_turf_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/roof_turf/roof_turf_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/roof_turf/roof_turf_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/roof_turf/roof_turf_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/roof_turf/roof_turf_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/roof_turf/roof_turf_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/roof_turf/roof_turf_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/roof_turf/roof_turf_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/roof_turf/roof_turf_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": ""
+  },
+  {
+    "id": "materials/river_pebbles/river_pebbles_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/river_pebbles/river_pebbles_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/river_pebbles/river_pebbles_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/river_pebbles/river_pebbles_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/river_pebbles/river_pebbles_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/river_pebbles/river_pebbles_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/river_pebbles/river_pebbles_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/river_pebbles/river_pebbles_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/river_pebbles/river_pebbles_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/river_pebbles/river_pebbles_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/wet_rock/wet_rock_01",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/wet_rock/wet_rock_02",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/wet_rock/wet_rock_03",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/wet_rock/wet_rock_04",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/wet_rock/wet_rock_05",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/wet_rock/wet_rock_06",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/wet_rock/wet_rock_07",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/wet_rock/wet_rock_08",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/wet_rock/wet_rock_09",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "materials/wet_rock/wet_rock_10",
+    "type": "material",
+    "maps": 3,
+    "size": 256,
+    "metalness": 0,
+    "wrap": "repeat",
+    "seam_note": "ring and staggered patterns require visual seam review"
+  },
+  {
+    "id": "props/axe/axe_01.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/axe/axe_02.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/axe/axe_03.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/axe/axe_04.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/axe/axe_05.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/axe/axe_06.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/axe/axe_07.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/axe/axe_08.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/axe/axe_09.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/axe/axe_10.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/hammer/hammer_01.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/hammer/hammer_02.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/hammer/hammer_03.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/hammer/hammer_04.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/hammer/hammer_05.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/hammer/hammer_06.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/hammer/hammer_07.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/hammer/hammer_08.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/hammer/hammer_09.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/hammer/hammer_10.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/hoe/hoe_01.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/hoe/hoe_02.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/hoe/hoe_03.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/hoe/hoe_04.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/hoe/hoe_05.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/hoe/hoe_06.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/hoe/hoe_07.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/hoe/hoe_08.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/hoe/hoe_09.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/hoe/hoe_10.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/shovel/shovel_01.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/shovel/shovel_02.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/shovel/shovel_03.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/shovel/shovel_04.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/shovel/shovel_05.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/shovel/shovel_06.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/shovel/shovel_07.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/shovel/shovel_08.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/shovel/shovel_09.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/shovel/shovel_10.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/rake/rake_01.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/rake/rake_02.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/rake/rake_03.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/rake/rake_04.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/rake/rake_05.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/rake/rake_06.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/rake/rake_07.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/rake/rake_08.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/rake/rake_09.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/rake/rake_10.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/sickle/sickle_01.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/sickle/sickle_02.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/sickle/sickle_03.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/sickle/sickle_04.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/sickle/sickle_05.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/sickle/sickle_06.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/sickle/sickle_07.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/sickle/sickle_08.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/sickle/sickle_09.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/sickle/sickle_10.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/knife/knife_01.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/knife/knife_02.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/knife/knife_03.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/knife/knife_04.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/knife/knife_05.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/knife/knife_06.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/knife/knife_07.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/knife/knife_08.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/knife/knife_09.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/knife/knife_10.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/saw/saw_01.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/saw/saw_02.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/saw/saw_03.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/saw/saw_04.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/saw/saw_05.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/saw/saw_06.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/saw/saw_07.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/saw/saw_08.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/saw/saw_09.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/saw/saw_10.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/spear/spear_01.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/spear/spear_02.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/spear/spear_03.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/spear/spear_04.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/spear/spear_05.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/spear/spear_06.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/spear/spear_07.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/spear/spear_08.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/spear/spear_09.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/spear/spear_10.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/shield/shield_01.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/shield/shield_02.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/shield/shield_03.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/shield/shield_04.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/shield/shield_05.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/shield/shield_06.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/shield/shield_07.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/shield/shield_08.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/shield/shield_09.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/shield/shield_10.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/barrel/barrel_01.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/barrel/barrel_02.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/barrel/barrel_03.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/barrel/barrel_04.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/barrel/barrel_05.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/barrel/barrel_06.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/barrel/barrel_07.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/barrel/barrel_08.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/barrel/barrel_09.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/barrel/barrel_10.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/bucket/bucket_01.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/bucket/bucket_02.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/bucket/bucket_03.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/bucket/bucket_04.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/bucket/bucket_05.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/bucket/bucket_06.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/bucket/bucket_07.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/bucket/bucket_08.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/bucket/bucket_09.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/bucket/bucket_10.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/basket/basket_01.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/basket/basket_02.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/basket/basket_03.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/basket/basket_04.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/basket/basket_05.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/basket/basket_06.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/basket/basket_07.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/basket/basket_08.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/basket/basket_09.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/basket/basket_10.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/sack/sack_01.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/sack/sack_02.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/sack/sack_03.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/sack/sack_04.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/sack/sack_05.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/sack/sack_06.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/sack/sack_07.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/sack/sack_08.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/sack/sack_09.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/sack/sack_10.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/pot/pot_01.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/pot/pot_02.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/pot/pot_03.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/pot/pot_04.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/pot/pot_05.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/pot/pot_06.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/pot/pot_07.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/pot/pot_08.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/pot/pot_09.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/pot/pot_10.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/cauldron/cauldron_01.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/cauldron/cauldron_02.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/cauldron/cauldron_03.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/cauldron/cauldron_04.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/cauldron/cauldron_05.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/cauldron/cauldron_06.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/cauldron/cauldron_07.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/cauldron/cauldron_08.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/cauldron/cauldron_09.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/cauldron/cauldron_10.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/mug/mug_01.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/mug/mug_02.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/mug/mug_03.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/mug/mug_04.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/mug/mug_05.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/mug/mug_06.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/mug/mug_07.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/mug/mug_08.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/mug/mug_09.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/mug/mug_10.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/bowl/bowl_01.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/bowl/bowl_02.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/bowl/bowl_03.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/bowl/bowl_04.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/bowl/bowl_05.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/bowl/bowl_06.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/bowl/bowl_07.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/bowl/bowl_08.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/bowl/bowl_09.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/bowl/bowl_10.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/plate/plate_01.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/plate/plate_02.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/plate/plate_03.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/plate/plate_04.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/plate/plate_05.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/plate/plate_06.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/plate/plate_07.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/plate/plate_08.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/plate/plate_09.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/plate/plate_10.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/torch/torch_01.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/torch/torch_02.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/torch/torch_03.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/torch/torch_04.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/torch/torch_05.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/torch/torch_06.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/torch/torch_07.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/torch/torch_08.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/torch/torch_09.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/torch/torch_10.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/lantern/lantern_01.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/lantern/lantern_02.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/lantern/lantern_03.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/lantern/lantern_04.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/lantern/lantern_05.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/lantern/lantern_06.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/lantern/lantern_07.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/lantern/lantern_08.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/lantern/lantern_09.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/lantern/lantern_10.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/log/log_01.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/log/log_02.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/log/log_03.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/log/log_04.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/log/log_05.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/log/log_06.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/log/log_07.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/log/log_08.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/log/log_09.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/log/log_10.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/logpile/logpile_01.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/logpile/logpile_02.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/logpile/logpile_03.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/logpile/logpile_04.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/logpile/logpile_05.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/logpile/logpile_06.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/logpile/logpile_07.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/logpile/logpile_08.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/logpile/logpile_09.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/logpile/logpile_10.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/stump/stump_01.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/stump/stump_02.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/stump/stump_03.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/stump/stump_04.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/stump/stump_05.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/stump/stump_06.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/stump/stump_07.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/stump/stump_08.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/stump/stump_09.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/stump/stump_10.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/stone/stone_01.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/stone/stone_02.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/stone/stone_03.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/stone/stone_04.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/stone/stone_05.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/stone/stone_06.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/stone/stone_07.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/stone/stone_08.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/stone/stone_09.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/stone/stone_10.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/fern/fern_01.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/fern/fern_02.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/fern/fern_03.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/fern/fern_04.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/fern/fern_05.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/fern/fern_06.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/fern/fern_07.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/fern/fern_08.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/fern/fern_09.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/fern/fern_10.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/grass/grass_01.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/grass/grass_02.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/grass/grass_03.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/grass/grass_04.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/grass/grass_05.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/grass/grass_06.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/grass/grass_07.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/grass/grass_08.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/grass/grass_09.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/grass/grass_10.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/mushroom/mushroom_01.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/mushroom/mushroom_02.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/mushroom/mushroom_03.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/mushroom/mushroom_04.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/mushroom/mushroom_05.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/mushroom/mushroom_06.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/mushroom/mushroom_07.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/mushroom/mushroom_08.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/mushroom/mushroom_09.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/mushroom/mushroom_10.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/flower/flower_01.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/flower/flower_02.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/flower/flower_03.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/flower/flower_04.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/flower/flower_05.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/flower/flower_06.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/flower/flower_07.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/flower/flower_08.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/flower/flower_09.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/flower/flower_10.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/rope/rope_01.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/rope/rope_02.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/rope/rope_03.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/rope/rope_04.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/rope/rope_05.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/rope/rope_06.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/rope/rope_07.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/rope/rope_08.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/rope/rope_09.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  },
+  {
+    "id": "props/rope/rope_10.png",
+    "type": "prop_concept",
+    "size": 128,
+    "alpha": true
+  }
+]

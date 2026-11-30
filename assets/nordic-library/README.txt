@@ -1,0 +1,1 @@
+400 procedural material variants x 3 maps = 1200 PNGs; 300 transparent schematic prop concepts = 1500 PNGs. Not hand painted; prop concepts are not 3D models or UV textures. Review seams and mobile performance before use. Color maps sRGB; normal and roughness linear. Load only selected materials. Artistic direction: stylized Nordic fantasy.
