@@ -7,9 +7,9 @@ const root='assets/imported/', manifest=await fetch(root+'manifest.json').then(r
 const textures=new Map();
 async function load(p){try{let t=await Assets.load(root+p);t.source.scaleMode='nearest';textures.set(p,t);return t}catch{return null}}
 const deco=manifest.filter(a=>a.path.startsWith('decorations_candidates/'));
-await Promise.all(deco.map(a=>load(a.path)));
-function classify(a){let t=textures.get(a.path);if(!t)return '';let im=t.source.resource;if(!im)return '';let c=document.createElement('canvas');c.width=48;c.height=48;let q=c.getContext('2d',{willReadFrequently:true});q.drawImage(im,0,0,48,48);let d=q.getImageData(0,0,48,48).data,green=0,gray=0,n=0,opaque=0;for(let i=0;i<d.length;i+=4){if(d[i+3]<100)continue;n++;if(d[i+3]>240)opaque++;let r=d[i],g=d[i+1],b=d[i+2];if(g>r*1.12&&g>b*1.1)green++;if(Math.max(r,g,b)-Math.min(r,g,b)<28&&r>55)gray++}if(n<100||opaque>2200)return '';if(green/n>.24&&a.height>a.width*.8&&a.height>65)return 'tree';if(gray/n>.40&&a.width>65)return 'rock';return 'plant'}
-let groups={tree:[],rock:[],plant:[]};for(let a of deco){let k=classify(a);if(k)groups[k].push(a.path)}
+await Promise.all(deco.slice(0,65).map(a=>load(a.path)));
+function classify(a){let t=textures.get(a.path);if(!t)return '';let im=t.source.resource;if(!im)return '';let c=document.createElement('canvas');c.width=48;c.height=48;let q=c.getContext('2d',{willReadFrequently:true});try{q.drawImage(im,0,0,48,48)}catch{return ''}let d=q.getImageData(0,0,48,48).data,green=0,gray=0,n=0,opaque=0;for(let i=0;i<d.length;i+=4){if(d[i+3]<100)continue;n++;if(d[i+3]>240)opaque++;let r=d[i],g=d[i+1],b=d[i+2];if(g>r*1.12&&g>b*1.1)green++;if(Math.max(r,g,b)-Math.min(r,g,b)<28&&r>55)gray++}if(n<100||opaque>2200)return '';if(green/n>.24&&a.height>a.width*.8&&a.height>65)return 'tree';if(gray/n>.40&&a.width>65)return 'rock';return 'plant'}
+let groups={tree:[],rock:[],plant:[]};for(let a of deco){let k='';try{k=classify(a)}catch{}if(k)groups[k].push(a.path)}
 const atlas=await Assets.load('sven-assets.png');atlas.source.scaleMode='nearest';
 const {Rectangle}=await import('https://cdn.jsdelivr.net/npm/pixi.js@8.9.2/dist/pixi.mjs');
 let buildingTextures=[0,1,8].map(n=>new Texture({source:atlas.source,frame:new Rectangle(n%4*128,Math.floor(n/4)*128,128,128)}));
@@ -36,4 +36,4 @@ engine={draw,resize(){app.renderer.resize(ww,hh);draw()}};
 for(const [i,name] of ['sven','astrid'].entries()){let im=document.createElement('img');im.src=root+'portraits/'+name+'.png';$('people').children[i].replaceChildren(im)}
 app.ticker.maxFPS=30;app.ticker.add(()=>{let t=performance.now()/1000;for(let o of animated)o.a.rotation=Math.sin(t*.9+o.phase)*.008;waves.clear();for(let i=0;i<70;i++){let x=(24+hash(i,71)*11)*T,y=(3+hash(i,81)*11)*T;if((x/T-29.5)**2/35+(y/T-8.5)**2/30<.78)waves.rect(x+Math.sin(t+i)*3,y,4+hash(i,9)*8,1)}waves.fill({color:0xb5d7c5,alpha:.22})});
 draw();resize();console.info('Pixi asset groups',Object.fromEntries(Object.entries(groups).map(([k,v])=>[k,v.length])));
-}catch(e){$('log').textContent='Ошибка графического движка: '+e.message;console.error(e)}
+}catch(e){$('log').textContent='Ошибка WebGL: '+e.message;console.error(e);throw e}
