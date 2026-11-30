@@ -10,8 +10,9 @@ try{const a=JSON.parse(localStorage.getItem('sven-v2'));if(a&&a.tiles?.length===
 let selected=15*W+18,tab='land',person='',zoom=1,cx=18.5*T,cy=15.5*T,ww=1,hh=1;
 const canvas=$('map'),g=canvas.getContext('2d');g.imageSmoothingEnabled=false;
 function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+const atlas=new Image();atlas.onload=()=>draw();atlas.src='sven-assets.png';function sprite(n,x,y,w,h){g.drawImage(atlas,n%4*128,Math.floor(n/4)*128,128,128,x,y,w,h)}
 function tile(t,x,y,i){const winter=season()===3,base=winter?['#c7d7d3','#b6cac8']:season()===2?['#8b8750','#929254']:['#64884c','#6c9050'];rect(x,y,32,32,base[i%2]);for(let j=0;j<5;j++){let a=Math.floor(hash(i,j)*29),b=Math.floor(hash(j,i+3)*29);rect(x+a,y+b,2,2,winter?'#a2b9b9':'#789a57')}
-if(t.type==='water'){rect(x,y,32,32,'#386d83');for(let j=0;j<3;j++)rect(x+3+j*8,y+5+j*8,7,2,'#70a5ae')}
+if(atlas.complete&&atlas.naturalWidth&&season()!==3){let n=({house:0,store:1,forest:i%2?2:3,mountain:4,field:t.age>=3?6:5,road:7,dock:8,mill:1,bakery:0})[t.type];if(n!==undefined){if(t.type==='field')rect(x,y,32,32,'#785335');if(t.type==='dock')rect(x,y,32,32,'#386d83');sprite(n,x,y,32,32);return}if(t.type==='grass'&&i%5===0){sprite(10,x,y,32,32);return}}if(t.type==='water'){rect(x,y,32,32,'#386d83');for(let j=0;j<3;j++)rect(x+3+j*8,y+5+j*8,7,2,'#70a5ae')}
 if(t.type==='road'){rect(x,y+10,32,14,'#ad946b');rect(x,y+12,32,2,'#c4ac80')}
 if(t.type==='forest'){for(let j=0;j<2;j++){let a=x+4+j*12,b=y+2+j*5;rect(a+5,b+15,3,10,'#61452f');rect(a+4,b,5,5,'#244b36');rect(a+2,b+5,9,6,'#315f3c');rect(a,b+11,13,7,'#244b36');rect(a+3,b+6,3,7,'#4e8050')}}
 if(t.type==='mountain'){rect(x+2,y+20,28,12,'#626e70');rect(x+6,y+13,22,9,'#788789');rect(x+10,y+6,15,9,'#a1ada9');rect(x+14,y+1,7,8,'#e1e5d9');rect(x+20,y+10,5,20,'#505f65')}
