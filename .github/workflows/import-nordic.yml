@@ -1,0 +1,21 @@
+name: Import Nordic sprites
+on:
+  push:
+    paths:
+      - 'sven_nordic_sprites.zip'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p assets/nordic
+          unzip -o sven_nordic_sprites.zip -d assets/nordic
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/nordic
+          git diff --cached --quiet || git commit -m "Import Nordic sprite pack"
+          git push
