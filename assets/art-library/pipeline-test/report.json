@@ -1,6 +1,6 @@
 {
-  "status": "technical_probe_only",
-  "glb_bytes": 1992,
+  "status": "asset_prototype_only",
+  "glb_bytes": 298060,
   "render": "render.png",
   "visual_qa": "not_reviewed"
 }
