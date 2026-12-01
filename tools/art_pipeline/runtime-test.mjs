@@ -16,6 +16,7 @@ try {
  browser=await chromium.launch({headless:true,args:['--no-sandbox','--enable-unsafe-swiftshader']});
  const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1});
  await page.goto('http://127.0.0.1:8080/');
+ await page.evaluate(()=>{if(!document.body)document.documentElement.appendChild(document.createElement('body'));});
  const root='assets/art-library/staging';
  for(const batch of fs.readdirSync(root)){
   const dir=path.join(root,batch);if(!fs.statSync(dir).isDirectory())continue;
@@ -23,7 +24,7 @@ try {
   for(const file of fs.readdirSync(dir).filter(x=>x.endsWith('.glb'))){
    try{
     const result=await page.evaluate(async url=>{
-     const T=await import('three');const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
+     const T=await import('/node_modules/three/build/three.module.js');const {GLTFLoader}=await import('/node_modules/three/examples/jsm/loaders/GLTFLoader.js');
      const g=await new GLTFLoader().loadAsync(url);const scene=new T.Scene();scene.background=new T.Color(0x777b75);scene.add(g.scene);
      const b=new T.Box3().setFromObject(g.scene);const center=b.getCenter(new T.Vector3());const size=b.getSize(new T.Vector3()).length();if(!(size>0))throw Error('Empty bounds');
      const camera=new T.OrthographicCamera(-size,size,size,-size,.01,1000);camera.position.copy(center).add(new T.Vector3(2,3,4).multiplyScalar(size));camera.lookAt(center);
