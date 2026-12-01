@@ -1,7 +1,8 @@
 [
   {
     "id": "barrel_v6.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 1144,
+    "drawCalls": 4
   }
 ]

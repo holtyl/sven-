@@ -1,252 +1,302 @@
 [
   {
     "id": "01_crate.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 684,
+    "drawCalls": 2
   },
   {
     "id": "02_chest.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 816,
+    "drawCalls": 3
   },
   {
     "id": "03_bucket.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 768,
+    "drawCalls": 3
   },
   {
     "id": "04_tub.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 684,
+    "drawCalls": 2
   },
   {
     "id": "05_trough.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 684,
+    "drawCalls": 2
   },
   {
     "id": "06_stool.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 308,
+    "drawCalls": 2
   },
   {
     "id": "07_bench.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 308,
+    "drawCalls": 2
   },
   {
     "id": "08_table.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 308,
+    "drawCalls": 2
   },
   {
     "id": "09_shelf.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 484,
+    "drawCalls": 2
   },
   {
     "id": "10_ladder.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 308,
+    "drawCalls": 2
   },
   {
     "id": "11_fence.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 176,
+    "drawCalls": 2
   },
   {
     "id": "12_gate.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 204,
+    "drawCalls": 2
   },
   {
     "id": "13_woodpile.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 624,
+    "drawCalls": 2
   },
   {
     "id": "14_plank_stack.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 264,
+    "drawCalls": 2
   },
   {
     "id": "15_log_stack.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 624,
+    "drawCalls": 2
   },
   {
     "id": "16_stump.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 120,
+    "drawCalls": 2
   },
   {
     "id": "17_rock.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 80,
+    "drawCalls": 1
   },
   {
     "id": "18_boulder.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 80,
+    "drawCalls": 1
   },
   {
     "id": "19_cairn.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 240,
+    "drawCalls": 1
   },
   {
     "id": "20_millstone.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 152,
+    "drawCalls": 2
   },
   {
     "id": "21_mortar.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 336,
+    "drawCalls": 1
   },
   {
     "id": "22_pestle.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 88,
+    "drawCalls": 1
   },
   {
     "id": "23_clay_pot.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 336,
+    "drawCalls": 1
   },
   {
     "id": "24_jug.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 672,
+    "drawCalls": 1
   },
   {
     "id": "25_bowl.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 336,
+    "drawCalls": 1
   },
   {
     "id": "26_cup.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 672,
+    "drawCalls": 1
   },
   {
     "id": "27_plate.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 336,
+    "drawCalls": 1
   },
   {
     "id": "28_basket.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 672,
+    "drawCalls": 2
   },
   {
     "id": "29_sack.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 396,
+    "drawCalls": 2
   },
   {
     "id": "30_hay_bale.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 944,
+    "drawCalls": 2
   },
   {
     "id": "31_wheat_bundle.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 508,
+    "drawCalls": 2
   },
   {
     "id": "32_flax_bundle.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 508,
+    "drawCalls": 2
   },
   {
     "id": "33_rope_coil.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 1152,
+    "drawCalls": 1
   },
   {
     "id": "34_cart.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 1212,
+    "drawCalls": 2
   },
   {
     "id": "35_wheel.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 512,
+    "drawCalls": 2
   },
   {
     "id": "36_handcart.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 1124,
+    "drawCalls": 2
   },
   {
     "id": "37_plow.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 1168,
+    "drawCalls": 3
   },
   {
     "id": "38_rake.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 292,
+    "drawCalls": 3
   },
   {
     "id": "39_hoe.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 72,
+    "drawCalls": 2
   },
   {
     "id": "40_shovel.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 72,
+    "drawCalls": 2
   },
   {
     "id": "41_axe.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 84,
+    "drawCalls": 2
   },
   {
     "id": "42_hammer.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 72,
+    "drawCalls": 2
   },
   {
     "id": "43_anvil.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 252,
+    "drawCalls": 2
   },
   {
     "id": "44_forge.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 516,
+    "drawCalls": 3
   },
   {
     "id": "45_well.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 1692,
+    "drawCalls": 3
   },
   {
     "id": "46_drying_rack.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 308,
+    "drawCalls": 3
   },
   {
     "id": "47_workbench.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 352,
+    "drawCalls": 2
   },
   {
     "id": "48_signpost.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 220,
+    "drawCalls": 2
   },
   {
     "id": "49_torch.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 88,
+    "drawCalls": 2
   },
   {
     "id": "50_lantern.glb",
-    "pass": false,
-    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    "pass": true,
+    "triangles": 324,
+    "drawCalls": 2
   }
 ]
