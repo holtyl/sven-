@@ -1,0 +1,499 @@
+[
+  {
+    "id": "01_crate",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 684,
+    "bytes": 1059252,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "02_chest",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 816,
+    "bytes": 1474628,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "03_bucket",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 768,
+    "bytes": 1446636,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "04_tub",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 684,
+    "bytes": 1059256,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "05_trough",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 684,
+    "bytes": 1059256,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "06_stool",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 308,
+    "bytes": 858348,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "07_bench",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 308,
+    "bytes": 858364,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "08_table",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 308,
+    "bytes": 858332,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "09_shelf",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 484,
+    "bytes": 871708,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "10_ladder",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 308,
+    "bytes": 858344,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "11_fence",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 176,
+    "bytes": 847680,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "12_gate",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 204,
+    "bytes": 850040,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "13_woodpile",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 624,
+    "bytes": 1054636,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "14_plank_stack",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 264,
+    "bytes": 904412,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "15_log_stack",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 624,
+    "bytes": 1054636,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "16_stump",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 120,
+    "bytes": 1026928,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "17_rock",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 80,
+    "bytes": 526808,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "18_boulder",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 80,
+    "bytes": 526812,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "19_cairn",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 240,
+    "bytes": 543152,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "20_millstone",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 152,
+    "bytes": 932600,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "21_mortar",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 336,
+    "bytes": 526716,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "22_pestle",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 88,
+    "bytes": 434844,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "23_clay_pot",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 336,
+    "bytes": 507976,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "24_jug",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 672,
+    "bytes": 528424,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "25_bowl",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 336,
+    "bytes": 507976,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "26_cup",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 672,
+    "bytes": 528428,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "27_plate",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 336,
+    "bytes": 507976,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "28_basket",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 672,
+    "bytes": 1014564,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "29_sack",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 396,
+    "bytes": 997532,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "30_hay_bale",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 944,
+    "bytes": 1197220,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "31_wheat_bundle",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 508,
+    "bytes": 987612,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "32_flax_bundle",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 508,
+    "bytes": 1016820,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "33_rope_coil",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 1152,
+    "bytes": 649504,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "34_cart",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 1212,
+    "bytes": 910100,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "35_wheel",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 512,
+    "bytes": 865916,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "36_handcart",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 1124,
+    "bytes": 903424,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "37_plow",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 1168,
+    "bytes": 1486240,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "38_rake",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 292,
+    "bytes": 1436280,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "39_hoe",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 72,
+    "bytes": 1014212,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "40_shovel",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 72,
+    "bytes": 1014212,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "41_axe",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 84,
+    "bytes": 1015052,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "42_hammer",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 72,
+    "bytes": 1014208,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "43_anvil",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 252,
+    "bytes": 1002116,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "44_forge",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 516,
+    "bytes": 1546896,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "45_well",
+    "technical_pass": false,
+    "visual": "pending",
+    "runtime": "pending",
+    "error": "Budget or validity check failed"
+  },
+  {
+    "id": "46_drying_rack",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 308,
+    "bytes": 1437908,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "47_workbench",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 352,
+    "bytes": 860496,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "48_signpost",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 220,
+    "bytes": 851672,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "49_torch",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 88,
+    "bytes": 1015052,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "50_lantern",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 324,
+    "bytes": 1183496,
+    "meshes": 1,
+    "category": "prop"
+  }
+]
