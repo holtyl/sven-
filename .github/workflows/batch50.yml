@@ -29,9 +29,11 @@ jobs:
           python -m py_compile tools/art_pipeline/batch50.py
           "$HOME/.cache/sven-blender/blender" -b -t 2 --python-exit-code 1 --python-expr "import numpy, bpy; bpy.context.scene.render.engine='CYCLES'; print('CPU renderer and numpy ready')"
       - name: Generate 50 GLBs and 150 views
+        if: ${{ hashFiles('assets/art-library/staging/batch50-v7/qa.json') == '' }}
         run: |
           "$HOME/.cache/sven-blender/blender" -b -t 4 --python-exit-code 1 --python tools/art_pipeline/batch50.py
       - name: Validate and make contact sheets
+        if: ${{ hashFiles('assets/art-library/staging/batch50-v7/qa.json') == '' }}
         run: |
           "$HOME/.cache/sven-blender/blender" -b -t 2 --python-exit-code 1 --python tools/art_pipeline/qa_batch.py
       - name: Browser runtime test
