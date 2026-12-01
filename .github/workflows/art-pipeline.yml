@@ -4,7 +4,8 @@ on:
   push:
     branches: [main]
     paths:
-      - 'tools/art_pipeline/probe.py'
+      - 'tools/art_pipeline/**'
+      - 'assets/art-library/staging/**'
       - '.github/workflows/art-pipeline.yml'
 permissions:
   contents: write
@@ -40,17 +41,26 @@ jobs:
         timeout-minutes: 5
         run: |
           "$HOME/.cache/sven-blender/blender" -b -t 2 --python-exit-code 1 --python-expr "import numpy; print('NumPy:', numpy.__version__)" --python tools/art_pipeline/probe.py
+      - name: Batch QA and contact sheets
+        timeout-minutes: 5
+        run: |
+          mkdir -p assets/art-library/staging/barrel-test
+          for f in assets/art-library/pipeline-test/barrel_v6.glb assets/art-library/pipeline-test/barrel_v6_{front,back,game}.png; do
+            cp "$f" assets/art-library/staging/barrel-test/
+          done
+          echo '{"category":"prop"}' > assets/art-library/staging/barrel-test/barrel_v6.json
+          "$HOME/.cache/sven-blender/blender" -b -t 2 --python-exit-code 1 --python tools/art_pipeline/qa_batch.py
       - uses: actions/upload-artifact@v4
         with:
           name: art-pipeline-probe
-          path: assets/art-library/pipeline-test/
+          path: assets/art-library/
           if-no-files-found: error
       - name: Publish technical probe
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/art-library/pipeline-test/
+          git add assets/art-library/pipeline-test/ assets/art-library/staging/
           if ! git diff --cached --quiet; then
             git commit -m "Publish art pipeline technical probe"
             git pull --rebase origin main
