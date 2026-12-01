@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "style": "Stylized Nordic mobile 3D, aged muted materials, readable at gameplay scale",
+  "budgets": {
+    "prop": {
+      "triangles": 1500,
+      "bytes": 2500000
+    },
+    "tree": {
+      "triangles": 3500,
+      "bytes": 3000000
+    },
+    "building": {
+      "triangles": 12000,
+      "bytes": 8000000
+    }
+  },
+  "texture_sizes": [
+    256,
+    512,
+    1024
+  ],
+  "required_views": [
+    "front",
+    "back",
+    "game"
+  ],
+  "states": [
+    "draft",
+    "technical_pass",
+    "visual_pass",
+    "runtime_pass",
+    "approved"
+  ],
+  "approval": "Only explicit visual and runtime review may approve; automated checks alone never approve."
+}
