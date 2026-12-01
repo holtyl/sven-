@@ -34,15 +34,20 @@ jobs:
       - name: Validate and make contact sheets
         run: |
           "$HOME/.cache/sven-blender/blender" -b -t 2 --python-exit-code 1 --python tools/art_pipeline/qa_batch.py
+      - name: Browser runtime test
+        run: |
+          npm install --no-save three@0.180.0 playwright@1.56.1
+          npx playwright install --with-deps chromium
+          node tools/art_pipeline/runtime-test.mjs batch50-v7
       - uses: actions/upload-artifact@v4
         with:
           name: batch50
-          path: assets/art-library/staging/batch50-v6/
+          path: assets/art-library/staging/batch50-v7/
       - name: Publish draft batch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/art-library/staging/batch50-v6/
+          git add assets/art-library/staging/batch50-v7/
           git commit -m "Publish 50 draft Nordic assets and renders"
           git pull --rebase origin main
           git push origin HEAD:main
