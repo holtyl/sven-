@@ -1,0 +1,7 @@
+[
+  {
+    "id": "barrel_v6.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier 'three'\n    at eval (eval at evaluate (:290:30), <anonymous>:2:14)\n    at UtilityScript.evaluate (<anonymous>:292:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  }
+]
