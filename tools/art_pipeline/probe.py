@@ -109,7 +109,7 @@ for name,pos in [('front',(2,-3,1.8)),('back',(-2,3,1.8)),('game',(2,-3,4))]:
 (root/"barrel_v6_report.json").write_text(json.dumps({"status":"export_reimport_passed","bytes":len(data),"triangles":triangles,"mesh_objects":len(objects),"visual_qa":"pending","game_runtime":"not_tested"},indent=2))
 
 # Independent batch of farm props, shared materials and camera.
-batch=root.parent/"staging"/"farm-props-01";batch.mkdir(parents=True,exist_ok=True)
+batch=root.parent/"staging"/"farm-props-50";batch.mkdir(parents=True,exist_ok=True)
 def cube(name,loc,scale,material,bevel=.015):
     bpy.ops.mesh.primitive_cube_add(size=1,location=loc);o=bpy.context.object;o.name=name;o.dimensions=scale;bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);o.data.materials.append(material)
     if bevel:
@@ -123,7 +123,11 @@ iron=bpy.data.materials.get("Oxidized forged iron") or iron
 cloth=mat("Coarse flax",(.29,.22,.13),.95)
 bark=mat("Weathered bark",(.12,.075,.04),.95)
 endwood=mat("Cut wood",(.42,.28,.15),.88)
-for asset in ["crate","bucket","sack","firewood"]:
+s.render.resolution_x=384;s.render.resolution_y=384;s.cycles.samples=8
+for idx in range(50):
+    asset=["crate","bucket","sack","firewood","barrel"][idx%5]
+    variant=idx//5
+    ident=f"{idx+1:02d}_{asset}"
     for o in list(bpy.context.scene.objects):
         if o.type=="MESH" and o.name!="Plane":bpy.data.objects.remove(o,do_unlink=True)
     if asset=="crate":
@@ -162,16 +166,24 @@ for asset in ["crate","bucket","sack","firewood"]:
         for p in o.data.polygons:p.use_smooth=True
         cylinder("Tied neck",(0,0,.56),.087,.035,wood)
         cylinder("Folded top",(0,0,.645),.108,.012,cloth)
-    else:
+    elif asset=="firewood":
         for row,n in enumerate([3,2,1]):
             for i in range(n):
                 xx=(i-(n-1)/2)*.22;zz=.11+row*.18
                 cylinder("Split log",(xx,0,zz),.112,.67,bark,9,(math.pi/2,0,0))
                 for side in [-1,1]:cylinder("Cut end",(xx,side*.337,zz),.105,.008,endwood,9,(math.pi/2,0,0))
+    else:
+        bpy.ops.import_scene.gltf(filepath=str(root/"barrel_v6.glb"))
+    # Vary proportions and construction scale, keeping material family consistent.
+    sx=1+((variant%5)-2)*.075;sy=1+((variant//5)*2-1)*.09;sz=1+((variant*3%7)-3)*.055
+    for o in bpy.context.scene.objects:
+        if o.type=="MESH" and o.name!="Plane":
+            o.location.x*=sx;o.location.y*=sy;o.location.z*=sz
+            o.scale.x*=sx;o.scale.y*=sy;o.scale.z*=sz
     bpy.ops.object.select_all(action="DESELECT")
     for o in bpy.context.scene.objects:
         if o.type=="MESH" and o.name!="Plane":o.select_set(True);bpy.context.view_layer.objects.active=o
-    bpy.ops.export_scene.gltf(filepath=str(batch/(asset+".glb")),export_format="GLB",use_selection=True)
-    (batch/(asset+".json")).write_text(json.dumps({"category":"prop"}))
+    bpy.ops.export_scene.gltf(filepath=str(batch/(ident+".glb")),export_format="GLB",use_selection=True)
+    (batch/(ident+".json")).write_text(json.dumps({"category":"prop"}))
     for name,pos in [('front',(2,-3,1.8)),('back',(-2,3,1.8)),('game',(2,-3,4))]:
-        cam.location=pos;cam.rotation_euler=(Vector((0,0,.32))-cam.location).to_track_quat('-Z','Y').to_euler();s.render.filepath=str(batch/(asset+"_"+name+".png"));bpy.ops.render.render(write_still=True)
+        cam.location=pos;cam.rotation_euler=(Vector((0,0,.32))-cam.location).to_track_quat('-Z','Y').to_euler();s.render.filepath=str(batch/(ident+"_"+name+".png"));bpy.ops.render.render(write_still=True)
