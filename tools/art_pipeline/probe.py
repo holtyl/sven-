@@ -18,7 +18,7 @@ for cx,cy in [(.24,.32),(.72,.68),(.48,.13)]:
     r=np.sqrt(((x-cx)*2.8)**2+((y-cy)*.55)**2)
     knots+=np.exp(-r*18)*(.5+.5*np.cos(r*180))
 noise=rng.random((N,N))
-g=np.clip(.49-.095*grain+.018*fine+.19*wear-.30*knots+.035*noise-.19*np.exp(-y*8)-.10*np.exp(-(1-y)*14),.09,.85)
+g=np.clip(.49-.045*grain+.009*fine+.24*wear-.38*knots+.035*noise-.19*np.exp(-y*8)-.10*np.exp(-(1-y)*14),.09,.85)
 def image(name,arr,linear=False):
     im=bpy.data.images.new(name,width=N,height=N,alpha=True)
     if linear: im.colorspace_settings.name='Non-Color'
@@ -33,12 +33,12 @@ def mat(name,color,rough,metal=0,tex=None,normal=None):
     return m
 def normalmap(name,h,strength):
     dy,dx=np.gradient(h);v=np.stack([-dx*strength,-dy*strength,np.ones_like(h)],axis=-1);v/=np.linalg.norm(v,axis=-1,keepdims=True);return image(name,v*.5+.5,True)
-woodtex=image("barrel_v3_oak_color",g[:,:,None]*np.array([.34,.235,.145]))
-woodnorm=normalmap("barrel_v3_oak_normal",g,1.3)
+woodtex=image("barrel_v4_oak_color",g[:,:,None]*np.array([.34,.235,.145]))
+woodnorm=normalmap("barrel_v4_oak_normal",g,1.3)
 wood=mat("Aged oak",(.2,.1,.05),.86,tex=woodtex,normal=woodnorm)
 rust=np.clip(.5+.24*np.sin(x*37+y*24)*np.sin(y*45-x*21)+.18*noise,0,1)
-irontex=image("barrel_v3_iron_color",np.stack([.12+rust*.12,.13+rust*.045,.13+rust*.015],axis=-1))
-iron=mat("Oxidized forged iron",(.12,.12,.12),.67,.8,irontex,normalmap("barrel_v3_iron_normal",noise,1.2))
+irontex=image("barrel_v4_iron_color",np.stack([.12+rust*.12,.13+rust*.045,.13+rust*.015],axis=-1))
+iron=mat("Oxidized forged iron",(.12,.12,.12),.67,.8,irontex,normalmap("barrel_v4_iron_normal",noise,1.2))
 dark=mat("Dark seams",(.045,.025,.012),.95)
 def mesh(name,v,f,uv,material):
     me=bpy.data.meshes.new(name);me.from_pydata(v,[],f);me.update();ob=bpy.data.objects.new(name,me);bpy.context.collection.objects.link(ob);me.materials.append(material)
@@ -48,37 +48,37 @@ def mesh(name,v,f,uv,material):
     return ob
 def radius(z):return .34+.105*math.sin(math.pi*z)**.85
 for i in range(22):
-    a=2*math.pi*i/22;d=math.pi/22-.001
+    a=2*math.pi*i/22;d=math.pi/22+.0004
     v=[];uv=[]
-    for j in range(17):
-        z=j/16
-        for k in range(5):
-            t=k/4;ang=a+(2*t-1)*d;r=radius(z)+.001*math.sin(i*4+j*.3)
+    for j in range(9):
+        z=j/8
+        for k in range(3):
+            t=k/2;ang=a+(2*t-1)*d;r=radius(z)
             v.append((r*math.cos(ang),r*math.sin(ang),z));uv.append((t*.27+(i*.137)% .70,z))
-    ob=mesh("Oak stave %02d"%i,v,[(j*5+k,j*5+k+1,(j+1)*5+k+1,(j+1)*5+k) for j in range(16) for k in range(4)],uv,wood)
+    ob=mesh("Oak stave %02d"%i,v,[(j*3+k,j*3+k+1,(j+1)*3+k+1,(j+1)*3+k) for j in range(8) for k in range(2)],uv,wood)
     for p in ob.data.polygons:p.use_smooth=True
     m=ob.modifiers.new("Solid oak","SOLIDIFY");m.thickness=.026
-    m=ob.modifiers.new("Worn edges","BEVEL");m.width=.003;m.segments=2
+    m=ob.modifiers.new("Worn edges","BEVEL");m.width=.003;m.segments=1
 for z in [.10,.31,.69,.90]:
     v=[];uv=[]
     for j in range(2):
         zz=z+(j-.5)*.073
-        for k in range(97):
-            a=k/96*2*math.pi;r=radius(zz)+.012+.0015*math.sin(a*17)
+        for k in range(49):
+            a=k/48*2*math.pi;r=radius(zz)+.012+.0015*math.sin(a*17)
             v.append((r*math.cos(a),r*math.sin(a),zz));uv.append((k/96*3,j))
-    ob=mesh("Wide flat forged hoop",v,[(k,k+1,k+98,k+97) for k in range(96)],uv,iron)
+    ob=mesh("Wide flat forged hoop",v,[(k,k+1,k+50,k+49) for k in range(48)],uv,iron)
     for p in ob.data.polygons:p.use_smooth=True
     m=ob.modifiers.new("Iron thickness","SOLIDIFY");m.thickness=.012
     m=ob.modifiers.new("Rounded edge","BEVEL");m.width=.003;m.segments=2
     for a in [.3,3.44]:
         r=radius(z)+.024
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=12,ring_count=6,radius=.013,location=(r*math.cos(a),r*math.sin(a),z))
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=8,ring_count=4,radius=.013,location=(r*math.cos(a),r*math.sin(a),z))
         ob=bpy.context.object;ob.scale=(1,1,.8);ob.data.materials.append(iron)
 # Recessed lid with separate fitted boards and UVs aligned along grain
 bpy.ops.mesh.primitive_cylinder_add(vertices=64,radius=.323,depth=.035,location=(0,0,.953))
 bpy.context.object.data.materials.append(dark)
 for i in range(7):
-    x0=-.315+i*.09+.002;x1=x0+.086
+    x0=-.315+i*.09;x1=x0+.09
     v=[];uv=[]
     for xx in [x0,x1]:
         yy=math.sqrt(max(0,.321**2-xx**2))
@@ -89,10 +89,10 @@ for i in range(7):
 v=[];uv=[]
 for j in range(17):
     z=j/16
-    for k in range(65):
-        a=k/64*2*math.pi;r=radius(z)-.012
+    for k in range(33):
+        a=k/32*2*math.pi;r=radius(z)-.012
         v.append((r*math.cos(a),r*math.sin(a),z));uv.append((k/64,z))
-mesh("Sealed barrel interior",v,[(j*65+k,j*65+k+1,(j+1)*65+k+1,(j+1)*65+k) for j in range(16) for k in range(64)],uv,dark)
+mesh("Sealed barrel interior",v,[(j*33+k,j*33+k+1,(j+1)*33+k+1,(j+1)*33+k) for j in range(16) for k in range(32)],uv,dark)
 # Apply geometry and consolidate into one mesh while preserving materials.
 bpy.ops.object.select_all(action='DESELECT')
 for ob in list(bpy.context.scene.objects):
@@ -102,12 +102,12 @@ for ob in list(bpy.context.scene.objects):
         ob.select_set(True)
 bpy.ops.object.join()
 bpy.context.object.name="Aged Nordic barrel"
-bpy.ops.export_scene.gltf(filepath=str(root/"barrel_v3.glb"),export_format="GLB")
-data=(root/"barrel_v3.glb").read_bytes()
+bpy.ops.export_scene.gltf(filepath=str(root/"barrel_v4.glb"),export_format="GLB")
+data=(root/"barrel_v4.glb").read_bytes()
 magic,version,length=struct.unpack_from('<4sII',data);assert magic==b'glTF' and version==2 and length==len(data)
 # Reimport actual exported asset before rendering, so textures and geometry are tested.
 bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
-bpy.ops.import_scene.gltf(filepath=str(root/"barrel_v3.glb"))
+bpy.ops.import_scene.gltf(filepath=str(root/"barrel_v4.glb"))
 objects=[o for o in bpy.context.scene.objects if o.type=='MESH']
 assert objects and any(m and m.use_nodes and any(n.type=='TEX_IMAGE' for n in m.node_tree.nodes) for o in objects for m in o.data.materials)
 triangles=sum(len(o.data.loop_triangles) for o in objects if not o.data.calc_loop_triangles())
@@ -118,5 +118,5 @@ for pos,power,size in [((2,-3,4),450,3),((-3,-1,2),160,3),((1,3,3),300,2)]:
     bpy.ops.object.light_add(type='AREA',location=pos);o=bpy.context.object;o.data.energy=power;o.data.size=size;o.rotation_euler=(Vector((0,0,.5))-o.location).to_track_quat('-Z','Y').to_euler()
 bpy.ops.object.camera_add();cam=bpy.context.object;cam.data.type='ORTHO';cam.data.ortho_scale=1.55;s.camera=cam
 for name,pos in [('front',(2,-3,1.8)),('back',(-2,3,1.8)),('game',(2,-3,4))]:
-    cam.location=pos;cam.rotation_euler=(Vector((0,0,.5))-cam.location).to_track_quat('-Z','Y').to_euler();s.render.filepath=str(root/("barrel_v3_"+name+".png"));bpy.ops.render.render(write_still=True)
-(root/"barrel_v3_report.json").write_text(json.dumps({"status":"export_reimport_passed","bytes":len(data),"triangles":triangles,"mesh_objects":len(objects),"visual_qa":"pending","game_runtime":"not_tested"},indent=2))
+    cam.location=pos;cam.rotation_euler=(Vector((0,0,.5))-cam.location).to_track_quat('-Z','Y').to_euler();s.render.filepath=str(root/("barrel_v4_"+name+".png"));bpy.ops.render.render(write_still=True)
+(root/"barrel_v4_report.json").write_text(json.dumps({"status":"export_reimport_passed","bytes":len(data),"triangles":triangles,"mesh_objects":len(objects),"visual_qa":"pending","game_runtime":"not_tested"},indent=2))
