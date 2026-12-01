@@ -1,6 +1,6 @@
 import bpy, math, pathlib, json, random
 from mathutils import Vector
-root=pathlib.Path("assets/art-library/staging/batch50-v2")
+root=pathlib.Path("assets/art-library/staging/batch50-v3")
 root.mkdir(parents=True,exist_ok=True)
 names=["crate","chest","bucket","tub","trough","stool","bench","table","shelf","ladder","fence","gate","woodpile","plank_stack","log_stack","stump","rock","boulder","cairn","millstone","mortar","pestle","clay_pot","jug","bowl","cup","plate","basket","sack","hay_bale","wheat_bundle","flax_bundle","rope_coil","cart","wheel","handcart","plow","rake","hoe","shovel","axe","hammer","anvil","forge","well","drying_rack","workbench","signpost","torch","lantern"]
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -8,21 +8,24 @@ def material(name,c,metal=0):
  m=bpy.data.materials.new(name);m.diffuse_color=(*c,1);m.use_nodes=True;p=m.node_tree.nodes.get("Principled BSDF");p.inputs["Base Color"].default_value=(*c,1);p.inputs["Roughness"].default_value=.85;p.inputs["Metallic"].default_value=metal;return m
 wood=material("Oak",(.25,.13,.065));dark=material("Dark oak",(.105,.055,.028));iron=material("Iron",(.12,.13,.13),.65);stone=material("Stone",(.26,.27,.25));clay=material("Clay",(.36,.17,.09));flax=material("Flax",(.43,.35,.22));hay=material("Straw",(.48,.36,.12))
 # Bake portable textured materials using deterministic pixel patterns.
-for mat,kind in [(wood,"wood"),(dark,"wood"),(iron,"metal"),(stone,"stone"),(clay,"clay"),(flax,"cloth"),(hay,"hay")]:
+bark=material("Rough bark",(.13,.075,.038));endwood=material("Growth rings",(.43,.25,.12));aged=material("Weathered boards",(.24,.20,.15));fresh=material("Fresh timber",(.38,.23,.12))
+for mat,kind in [(bark,"bark"),(endwood,"rings"),(aged,"wood"),(fresh,"wood"),(wood,"wood"),(dark,"wood"),(iron,"metal"),(stone,"stone"),(clay,"clay"),(flax,"cloth"),(hay,"hay")]:
  import numpy as np
- rng=np.random.default_rng(42)
+ rng=np.random.default_rng(sum(ord(ch) for ch in mat.name))
  n=256
  y,x=np.mgrid[0:n,0:n]/n
  noise=rng.random((n,n))
- if kind=="wood": pattern=.72+.19*np.sin(75*x+2*np.sin(12*y)+.7*np.sin(31*y))+ .13*noise
- elif kind=="hay":pattern=.65+.25*np.sin(140*x+35*y+2*np.sin(30*y))+.22*noise
+ if kind=="bark": pattern=.48+.28*np.abs(np.sin(62*x+4*np.sin(9*y)+2*np.sin(19*x)))+.23*noise
+ elif kind=="rings": pattern=.75+.18*np.sin(95*np.sqrt((x-.48)**2+(y-.52)**2)+2*np.sin(11*x))+.12*noise
+ elif kind=="wood": pattern=.72+.19*np.sin(75*x+2*np.sin(12*y)+.7*np.sin(31*y))+ .13*noise
+ elif kind=="hay":pattern=.52+.32*rng.random((n,n))+.16*np.sin(210*x+8*np.sin(7*y))
  elif kind=="cloth":pattern=.75+.12*np.sin(180*x)*np.sin(180*y)+.18*noise
  else:pattern=.72+.15*np.sin(35*x+7*np.sin(20*y))*np.sin(29*y)+.22*noise
  base=np.array(mat.diffuse_color[:3]); pixels=np.ones((n,n,4),dtype=np.float32);pixels[:,:,:3]=np.clip(pattern[:,:,None]*base[None,None,:]*1.6,0,1)
  img=bpy.data.images.new(mat.name+" texture",width=n,height=n);img.pixels.foreach_set(pixels.ravel());img.pack()
  nodes=mat.node_tree.nodes;tex=nodes.new("ShaderNodeTexImage");tex.image=img;mat.node_tree.links.new(tex.outputs["Color"],nodes.get("Principled BSDF").inputs["Base Color"])
 def box(loc,dim,m,rot=0):
- bpy.ops.mesh.primitive_cube_add(size=1,location=loc);o=bpy.context.object;o.dimensions=dim;o.rotation_euler.y=rot;bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);o.data.materials.append(m);mod=o.modifiers.new("Worn edges","BEVEL");mod.width=min(dim)*.09;mod.segments=2;bpy.ops.object.modifier_apply(modifier=mod.name);return o
+ bpy.ops.mesh.primitive_cube_add(size=1,location=loc);o=bpy.context.object;o.dimensions=dim;o.rotation_euler.y=rot;bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);o.data.materials.append(m);mod=o.modifiers.new("Worn edges","BEVEL");mod.width=min(dim)*.09;mod.segments=1;bpy.ops.object.modifier_apply(modifier=mod.name);return o
 def cyl(loc,r,d,m,n=16,rot=(0,0,0)):
  bpy.ops.mesh.primitive_cylinder_add(vertices=n,radius=r,depth=d,location=loc,rotation=rot);o=bpy.context.object;o.data.materials.append(m);return o
 def rod(a,b,r,m,n=8):
@@ -82,13 +85,13 @@ def build(k):
   if k=="drying_rack":
    for x in [-.25,0,.25]:box((x,0,.65),(.14,.035,.32),flax)
  elif k in ["woodpile","plank_stack","log_stack","stump"]:
-  if k=="stump":cyl((0,0,.18),.28,.36,dark,12);cyl((0,0,.365),.26,.015,wood,12)
+  if k=="stump":cyl((0,0,.18),.28,.36,bark,16);cyl((0,0,.365),.26,.015,endwood,16)
   else:
    for j in range(3):
     for i in range(3-j):
      x=(i-(2-j)/2)*.2
-     if k=="plank_stack":box((x,0,.045+j*.08),(.19,.8,.075),wood)
-     else:cyl((x,0,.11+j*.17),.105,.65,dark,10,(math.pi/2,0,0));cyl((x,-.328,.11+j*.17),.098,.008,wood,10,(math.pi/2,0,0))
+     if k=="plank_stack":box((x,0,.045+j*.08),(.19,.8,.075),fresh if i%2 else aged)
+     else:cyl((x,0,.11+j*.17),.105,.65,bark,14,(math.pi/2,0,0));cyl((x,-.328,.11+j*.17),.098,.008,endwood,14,(math.pi/2,0,0))
  elif k in ["rock","boulder","cairn","millstone"]:
   if k=="millstone":cyl((0,0,.12),.4,.24,stone,24);cyl((0,0,.25),.06,.12,dark)
   else:
@@ -96,7 +99,14 @@ def build(k):
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=1,location=(0,0,.18+j*.22));o=bpy.context.object;o.scale=(.4/(1+j*.3),.29/(1+j*.3),.25/(1+j*.3));o.data.materials.append(stone)
  elif k in ["sack","hay_bale","wheat_bundle","flax_bundle","rope_coil"]:
   if k=="sack":vessel([(0,0),(0,.2),(.12,.29),(.35,.27),(.5,.12),(.55,.07),(.6,.11),(.62,0)],flax);cyl((0,0,.55),.08,.025,dark)
-  elif k=="hay_bale":box((0,0,.22),(.7,.45,.44),hay);[box((x,0,.225),(.035,.46,.45),dark) for x in [-.22,.22]]
+  elif k=="hay_bale":
+   box((0,0,.22),(.7,.45,.44),hay)
+   rng=random.Random(71)
+   for i in range(65):
+    x=rng.uniform(-.33,.33);y=rng.uniform(-.21,.21)
+    rod((x,y,.438),(x+rng.uniform(-.035,.035),y+rng.uniform(-.035,.035),.45+rng.uniform(0,.025)),.006,hay,4)
+   for x in [-.22,.22]:
+    for a,b in [((x,-.23,.03),(x,-.23,.44)),((x,-.23,.44),(x,.23,.44)),((x,.23,.44),(x,.23,.03))]:rod(a,b,.012,flax,6)
   elif k=="rope_coil":
    for j in range(4):
     bpy.ops.mesh.primitive_torus_add(major_segments=24,minor_segments=6,location=(0,0,.025+j*.035),major_radius=.22-j*.025,minor_radius=.024);bpy.context.object.data.materials.append(flax)
@@ -138,7 +148,16 @@ def build(k):
      a=i*math.tau/12;o=box((.42*math.cos(a),.42*math.sin(a),.08+j*.15),(.15,.24,.145),stone);o.rotation_euler.z=a+j*.08
    for x in [-.47,.47]:box((x,0,.65),(.09,.09,1.3),wood)
    rod((-.47,0,1.05),(.47,0,1.05),.06,dark)
-  elif k=="forge":box((0,0,.24),(.8,.65,.48),stone);box((0,0,.5),(.55,.4,.06),dark);box((0,.22,.85),(.3,.25,.65),stone)
+  elif k=="forge":
+   box((0,0,.18),(.8,.65,.36),stone)
+   box((0,0,.37),(.68,.53,.06),dark)
+   for x in [-.33,.33]:box((x,0,.48),(.12,.58,.22),stone)
+   box((0,.25,.55),(.7,.13,.36),stone)
+   box((0,.22,.82),(.38,.29,.3),stone)
+   box((0,.22,1.02),(.25,.24,.22),stone)
+   for i in range(9):
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=.065,location=((i%3-1)*.12,(i//3-1)*.1,.42));bpy.context.object.data.materials.append(dark)
+   rod((.38,0,.45),(.67,0,.45),.035,iron,8)
   else:
    box((0,0,.05),(.25,.25,.1),iron);box((0,0,.38),(.25,.25,.07),iron)
    for x in [-.1,.1]:
@@ -159,7 +178,8 @@ for idx,k in enumerate(names,1):
  for o in objs:o.select_set(True)
  bpy.context.view_layer.objects.active=objs[0];bpy.ops.object.join()
  o=bpy.context.object;bpy.context.view_layer.update()
- bpy.ops.object.mode_set(mode="EDIT");bpy.ops.mesh.select_all(action="SELECT");bpy.ops.uv.smart_project(island_margin=.02);bpy.ops.object.mode_set(mode="OBJECT")
+ if k not in ["woodpile","log_stack","stump"]: 
+  bpy.ops.object.mode_set(mode="EDIT");bpy.ops.mesh.select_all(action="SELECT");bpy.ops.uv.smart_project(island_margin=.02);bpy.ops.object.mode_set(mode="OBJECT")
  pts=[o.matrix_world@Vector(p) for p in o.bound_box];lo=Vector(tuple(min(p[i] for p in pts) for i in range(3)));hi=Vector(tuple(max(p[i] for p in pts) for i in range(3)));center=(lo+hi)/2
  ident=f"{idx:02d}_{k}"
  bpy.ops.export_scene.gltf(filepath=str(root/(ident+".glb")),export_format="GLB",use_selection=True)
