@@ -1,0 +1,44 @@
+name: Nordic 50 asset batch
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/art_pipeline/batch50.py', '.github/workflows/batch50.yml']
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/sven-blender
+          key: sven-blender-linux-x64-4.5.3-v1
+      - name: Install Blender
+        run: |
+          dir="$HOME/.cache/sven-blender"
+          if [ ! -x "$dir/blender" ]; then
+            mkdir -p "$dir"
+            curl -fL --retry 2 https://download.blender.org/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz -o /tmp/blender.tar.xz
+            tar -xJf /tmp/blender.tar.xz --strip-components=1 -C "$dir"
+          fi
+      - name: Generate 50 GLBs and 150 views
+        run: |
+          "$HOME/.cache/sven-blender/blender" -b -t 4 --python-exit-code 1 --python tools/art_pipeline/batch50.py
+      - name: Validate and make contact sheets
+        run: |
+          "$HOME/.cache/sven-blender/blender" -b -t 2 --python-exit-code 1 --python tools/art_pipeline/qa_batch.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: batch50
+          path: assets/art-library/staging/batch50-v1/
+      - name: Publish draft batch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/art-library/staging/batch50-v1/
+          git commit -m "Publish 50 draft Nordic assets and renders"
+          git pull --rebase origin main
+          git push origin HEAD:main
