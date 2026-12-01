@@ -13,8 +13,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y blender
-      - run: blender -b -t 2 --python-exit-code 1 --python tools/art_pipeline/probe.py
+      - run: sudo apt-get update && sudo apt-get install -y blender python3-numpy
+      - run: blender -b -t 2 --python-use-system-env --python-exit-code 1 --python-expr "import numpy; print(numpy.__version__)" --python tools/art_pipeline/probe.py
       - uses: actions/upload-artifact@v4
         with:
           name: art-pipeline-probe
