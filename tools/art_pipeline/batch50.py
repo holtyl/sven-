@@ -1,6 +1,6 @@
 import bpy, math, pathlib, json, random
 from mathutils import Vector
-root=pathlib.Path("assets/art-library/staging/batch50-v6")
+root=pathlib.Path("assets/art-library/staging/batch50-v7")
 root.mkdir(parents=True,exist_ok=True)
 names=["crate","chest","bucket","tub","trough","stool","bench","table","shelf","ladder","fence","gate","woodpile","plank_stack","log_stack","stump","rock","boulder","cairn","millstone","mortar","pestle","clay_pot","jug","bowl","cup","plate","basket","sack","hay_bale","wheat_bundle","flax_bundle","rope_coil","cart","wheel","handcart","plow","rake","hoe","shovel","axe","hammer","anvil","forge","well","drying_rack","workbench","signpost","torch","lantern"]
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -31,11 +31,11 @@ for mat,kind in [(wood,"wood"),(dark,"wood"),(aged,"wood"),(fresh,"wood"),(bark,
   r=np.sqrt(((x-cx)*2.8)**2+((y-cy)*.55)**2);knots+=np.exp(-r*18)*(.5+.5*np.cos(r*180))
  g=np.clip(.49-.045*grain+.009*fine+.24*wear-.38*knots+.035*noise-.19*np.exp(-y*8)-.10*np.exp(-(1-y)*14),.09,.85)
  if kind=="wood":
-  tint={"Oak":[.40,.28,.18],"Dark oak":[.26,.18,.11],"Weathered boards":[.38,.34,.27],"Fresh timber":[.53,.36,.20]}.get(mat.name,[.40,.28,.18]);rgb=g[:,:,None]*np.array(tint)
+  tint={"Oak":[.40,.28,.18],"Dark oak":[.26,.18,.11],"Weathered boards":[.38,.34,.27],"Fresh timber":[.53,.36,.20]}.get(mat.name,[.40,.28,.18]);rgb=g[:,:,None]*np.array(tint)*1.25
  elif kind=="rings":
-  r=np.sqrt((x-.5)**2+(y-.5)**2);g=.55+.13*np.sin(2*np.pi*(r*25+.35*np.sin(r*38)))+.04*noise;rgb=g[:,:,None]*np.array([.64,.43,.24])
+  r=np.sqrt((x-.5)**2+(y-.5)**2);g=.55+.16*np.sin(2*np.pi*(r*25+.35*np.sin(r*38)+.12*np.sin(x*19+y*13)))+.04*noise;rgb=g[:,:,None]*np.array([.64,.43,.24])
  elif kind=="bark":
-  g=np.clip(.35+.14*wear-.22*grain+.09*noise+.12*np.sin(warp*83+np.sin(y*17)),.08,.8);rgb=g[:,:,None]*np.array([.37,.25,.16])
+  g=np.clip(.39+.19*wear-.30*grain+.09*noise+.12*np.sin(warp*83+np.sin(y*17))-.16*np.power(.5+.5*np.sin(2*np.pi*(warp*13+.4*np.sin(y*9))),12),.06,.85);rgb=g[:,:,None]*np.array([.37,.25,.16])
  elif kind=="metal":
   rust=np.clip(.5+.24*np.sin(x*37+y*24)*np.sin(y*45-x*21)+.18*noise,0,1);rgb=np.stack([.12+rust*.12,.13+rust*.045,.13+rust*.015],axis=-1);g=noise
  else:
@@ -54,11 +54,11 @@ for mat,kind in [(wood,"wood"),(dark,"wood"),(aged,"wood"),(fresh,"wood"),(bark,
    else:
     u=x-cx-.012*np.sin((y-cy)*35);mark=np.exp(-(u/.002)**2)*np.exp(-((y-cy)/length)**4)
    marks=np.maximum(marks,mark)
-  rgb=np.clip(rgb*(1-.22*marks[:,:,None]),0,1);g=np.clip(g-.12*marks,0,1)
+  rgb=np.clip(rgb*(1-.48*marks[:,:,None]),0,1);g=np.clip(g-.25*marks,0,1)
  nodes=mat.node_tree.nodes;links=mat.node_tree.links;p=nodes.get("Principled BSDF")
  t=attach(mat,"color",rgb);links.new(t.outputs["Color"],p.inputs["Base Color"])
  dy,dx=np.gradient(g);v=np.stack([-dx*1.5,-dy*1.5,np.ones_like(g)],axis=-1);v/=np.linalg.norm(v,axis=-1,keepdims=True)
- t=attach(mat,"normal",v*.5+.5,True);b=nodes.new("ShaderNodeNormalMap");links.new(t.outputs["Color"],b.inputs["Color"]);links.new(b.outputs["Normal"],p.inputs["Normal"])
+ t=attach(mat,"normal",v*.5+.5,True);b=nodes.new("ShaderNodeNormalMap");b.inputs["Strength"].default_value=1.25 if kind=="bark" else .8;links.new(t.outputs["Color"],b.inputs["Color"]);links.new(b.outputs["Normal"],p.inputs["Normal"])
  rough=np.clip(.83+.12*(g-.5),.4,.98) if kind!="metal" else np.clip(.67+.18*(g-.5),.4,.95)
  t=attach(mat,"roughness",np.repeat(rough[:,:,None],3,axis=2),True);links.new(t.outputs["Color"],p.inputs["Roughness"])
 def box(loc,dim,m,rot=0):
@@ -200,7 +200,12 @@ def build(k):
     for i in range(10):
      a=i*math.tau/10;o=box((.42*math.cos(a),.42*math.sin(a),.08+j*.15),(.15,.29,.145),stone);o.rotation_euler.z=a+j*.08
    for x in [-.47,.47]:box((x,0,.65),(.09,.09,1.3),wood)
-   rod((-.47,0,1.05),(.47,0,1.05),.06,dark)
+   rod((-.47,0,1.05),(.47,0,1.05),.075,dark)
+   rod((.47,0,1.05),(.58,0,1.05),.035,iron)
+   rod((.58,0,1.05),(.58,0,.87),.025,iron)
+   rod((0,0,1.05),(0,0,.53),.012,flax)
+   cyl((0,0,.48),.095,.11,wood,12)
+   cyl((0,0,.055),.32,.035,dark,24)
   elif k=="forge":
    box((0,0,.18),(.8,.65,.36),stone)
    box((0,0,.37),(.68,.53,.06),dark)
