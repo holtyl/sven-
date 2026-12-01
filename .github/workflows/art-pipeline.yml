@@ -2,29 +2,57 @@ name: Art pipeline smoke test
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - 'tools/art_pipeline/probe.py'
       - '.github/workflows/art-pipeline.yml'
 permissions:
   contents: write
+concurrency:
+  group: art-pipeline-probe
+  cancel-in-progress: true
 jobs:
   probe:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      BLENDER_VERSION: '4.5.3'
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y blender python3-numpy
-      - run: blender -b -t 2 --python-use-system-env --python-exit-code 1 --python-expr "import numpy; print(numpy.__version__)" --python tools/art_pipeline/probe.py
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/sven-blender
+          key: sven-blender-linux-x64-4.5.3-v1
+      - name: Install official Blender bundle
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="$HOME/.cache/sven-blender"
+          if [ ! -x "$dir/blender" ]; then
+            mkdir -p "$dir"
+            archive="$RUNNER_TEMP/blender.tar.xz"
+            curl --fail --location --retry 2 --retry-max-time 220 --connect-timeout 15 --max-time 100 "https://download.blender.org/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz" -o "$archive"
+            tar -xJf "$archive" --strip-components=1 -C "$dir"
+          fi
+          "$dir/blender" --version
+      - name: Verify bundled NumPy and render GLB
+        timeout-minutes: 5
+        run: |
+          "$HOME/.cache/sven-blender/blender" -b -t 2 --python-exit-code 1 --python-expr "import numpy; print('NumPy:', numpy.__version__)" --python tools/art_pipeline/probe.py
       - uses: actions/upload-artifact@v4
         with:
           name: art-pipeline-probe
           path: assets/art-library/pipeline-test/
+          if-no-files-found: error
       - name: Publish technical probe
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/art-library/pipeline-test/
           if ! git diff --cached --quiet; then
             git commit -m "Publish art pipeline technical probe"
+            git pull --rebase origin main
             git push origin HEAD:main
           fi
