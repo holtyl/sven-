@@ -4,7 +4,7 @@ import http from 'node:http';
 import path from 'node:path';
 const server=http.createServer((req,res)=>{
  const p=path.resolve('.'+decodeURIComponent(req.url.split('?')[0]));
- if(!p.startsWith(process.cwd()+'/')){res.writeHead(403);return res.end();}
+ if(req.url!=='/'&&!p.startsWith(process.cwd()+'/')){res.writeHead(403);return res.end();}
  const types={'.js':'text/javascript','.glb':'model/gltf-binary','.html':'text/html'};
  if(req.url==='/'){res.setHeader('Content-Type','text/html');return res.end('<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>');}
  if(!fs.existsSync(p)||!fs.statSync(p).isFile()){res.writeHead(404);return res.end();}
