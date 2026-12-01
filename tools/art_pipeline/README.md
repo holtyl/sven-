@@ -1,0 +1,2 @@
+# Sven art production
+Create independent batches under assets/art-library/staging/<batch>. Each asset has GLB, three PNG views and category. Run technical QA and review contact sheet at gameplay scale. Reject or revise failed assets. Record visual and runtime review separately; never auto-promote. Only approved assets may enter production manifest. Preserve previous versions. Mobile props target <=1500 triangles, one mesh where practical, shared textures. Dark aged oak, muted forged iron, natural stone; no neon moss. User approves direction, not individual drafts.
