@@ -107,3 +107,71 @@ bpy.ops.object.camera_add();cam=bpy.context.object;cam.data.type='ORTHO';cam.dat
 for name,pos in [('front',(2,-3,1.8)),('back',(-2,3,1.8)),('game',(2,-3,4))]:
     cam.location=pos;cam.rotation_euler=(Vector((0,0,.5))-cam.location).to_track_quat('-Z','Y').to_euler();s.render.filepath=str(root/("barrel_v6_"+name+".png"));bpy.ops.render.render(write_still=True)
 (root/"barrel_v6_report.json").write_text(json.dumps({"status":"export_reimport_passed","bytes":len(data),"triangles":triangles,"mesh_objects":len(objects),"visual_qa":"pending","game_runtime":"not_tested"},indent=2))
+
+# Independent batch of farm props, shared materials and camera.
+batch=root.parent/"staging"/"farm-props-01";batch.mkdir(parents=True,exist_ok=True)
+def cube(name,loc,scale,material,bevel=.015):
+    bpy.ops.mesh.primitive_cube_add(size=1,location=loc);o=bpy.context.object;o.name=name;o.dimensions=scale;bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);o.data.materials.append(material)
+    if bevel:
+        m=o.modifiers.new("Worn edges","BEVEL");m.width=bevel;m.segments=1
+    return o
+def cylinder(name,loc,r,depth,material,vertices=16,rotation=(0,0,0)):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=vertices,radius=r,depth=depth,location=loc,rotation=rotation);o=bpy.context.object;o.name=name;o.data.materials.append(material);return o
+# Reuse imported barrel materials, not orphaned original datablocks.
+wood=bpy.data.materials.get("Aged fitted oak") or wood
+iron=bpy.data.materials.get("Oxidized forged iron") or iron
+cloth=mat("Coarse flax",(.29,.22,.13),.95)
+bark=mat("Weathered bark",(.12,.075,.04),.95)
+endwood=mat("Cut wood",(.42,.28,.15),.88)
+for asset in ["crate","bucket","sack","firewood"]:
+    for o in list(bpy.context.scene.objects):
+        if o.type=="MESH" and o.name!="Plane":bpy.data.objects.remove(o,do_unlink=True)
+    if asset=="crate":
+        for i in range(4):
+            z=.085+i*.15
+            for side in [-1,1]:
+                cube("Side plank",(0,side*.34,z),(.72,.055,.145),wood)
+                cube("End plank",(side*.34,0,z),(.055,.62,.145),wood)
+        cube("Base",(0,0,.035),(.68,.68,.07),wood)
+        for a in [-1,1]:
+            for b in [-1,1]:cube("Corner brace",(a*.32,b*.32,.31),(.085,.085,.62),wood)
+    elif asset=="bucket":
+        v=[];uv=[]
+        for z,r in [(0,.23),(.45,.30),(.45,.265),(.045,.20)]:
+            for k in range(25):
+                a=k*math.tau/24;v.append((r*math.cos(a),r*math.sin(a),z));uv.append((k/24,z))
+        mesh("Hollow bucket",v,[(j*25+k,j*25+k+1,(j+1)*25+k+1,(j+1)*25+k) for j in range(3) for k in range(24)],uv,wood)
+        cylinder("Bottom",(0,0,.025),.23,.05,wood,24)
+        for z in [.09,.37]:
+            v=[];uv=[]
+            for j in range(2):
+                zz=z+(j-.5)*.045;r=.23+.07*zz/.45+.002
+                for k in range(25):
+                    a=k*math.tau/24;v.append((r*math.cos(a),r*math.sin(a),zz));uv.append((k/24,j))
+            mesh("Hoop",v,[(k,k+1,k+26,k+25) for k in range(24)],uv,iron)
+        cu=bpy.data.curves.new("Bail","CURVE");cu.dimensions="3D";cu.bevel_depth=.014;cu.bevel_resolution=1;sp=cu.splines.new("POLY");sp.points.add(16)
+        for i,p in enumerate(sp.points):
+            a=math.pi*i/16;p.co=(.30*math.cos(a),0,.40+.31*math.sin(a),1)
+        o=bpy.data.objects.new("Iron handle",cu);bpy.context.collection.objects.link(o);o.data.materials.append(iron);bpy.context.view_layer.objects.active=o;o.select_set(True);bpy.ops.object.convert(target="MESH")
+    elif asset=="sack":
+        v=[];uv=[]
+        for j,(z,r) in enumerate([(0,.12),(.04,.24),(.18,.29),(.36,.27),(.50,.19),(.56,.08),(.61,.12),(.65,.11)]):
+            for k in range(25):
+                a=k*math.tau/24;rr=r*(1+.055*math.sin(a*5+j*.4));v.append((rr*math.cos(a),rr*.82*math.sin(a),z));uv.append((k/24,z))
+        o=mesh("Gathered linen sack",v,[(j*25+k,j*25+k+1,(j+1)*25+k+1,(j+1)*25+k) for j in range(7) for k in range(24)],uv,cloth)
+        for p in o.data.polygons:p.use_smooth=True
+        cylinder("Tied neck",(0,0,.56),.087,.035,wood)
+        cylinder("Folded top",(0,0,.645),.108,.012,cloth)
+    else:
+        for row,n in enumerate([3,2,1]):
+            for i in range(n):
+                xx=(i-(n-1)/2)*.22;zz=.11+row*.18
+                cylinder("Split log",(xx,0,zz),.112,.67,bark,9,(math.pi/2,0,0))
+                for side in [-1,1]:cylinder("Cut end",(xx,side*.337,zz),.105,.008,endwood,9,(math.pi/2,0,0))
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in bpy.context.scene.objects:
+        if o.type=="MESH" and o.name!="Plane":o.select_set(True);bpy.context.view_layer.objects.active=o
+    bpy.ops.export_scene.gltf(filepath=str(batch/(asset+".glb")),export_format="GLB",use_selection=True)
+    (batch/(asset+".json")).write_text(json.dumps({"category":"prop"}))
+    for name,pos in [('front',(2,-3,1.8)),('back',(-2,3,1.8)),('game',(2,-3,4))]:
+        cam.location=pos;cam.rotation_euler=(Vector((0,0,.32))-cam.location).to_track_quat('-Z','Y').to_euler();s.render.filepath=str(batch/(asset+"_"+name+".png"));bpy.ops.render.render(write_still=True)
