@@ -1,0 +1,8 @@
+{
+  "status": "export_reimport_passed",
+  "bytes": 2206308,
+  "triangles": 4810,
+  "mesh_objects": 42,
+  "visual_qa": "pending",
+  "game_runtime": "not_tested"
+}
