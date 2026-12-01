@@ -1,6 +1,6 @@
 import bpy, math, pathlib, json, random
 from mathutils import Vector
-root=pathlib.Path("assets/art-library/staging/batch50-v5")
+root=pathlib.Path("assets/art-library/staging/batch50-v6")
 root.mkdir(parents=True,exist_ok=True)
 names=["crate","chest","bucket","tub","trough","stool","bench","table","shelf","ladder","fence","gate","woodpile","plank_stack","log_stack","stump","rock","boulder","cairn","millstone","mortar","pestle","clay_pot","jug","bowl","cup","plate","basket","sack","hay_bale","wheat_bundle","flax_bundle","rope_coil","cart","wheel","handcart","plow","rake","hoe","shovel","axe","hammer","anvil","forge","well","drying_rack","workbench","signpost","torch","lantern"]
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -15,7 +15,9 @@ y,x=np.mgrid[0:N,0:N]/N
 def attach(mat,name,arr,linear=False):
  im=bpy.data.images.new(mat.name+" "+name,width=N,height=N,alpha=True)
  if linear:im.colorspace_settings.name="Non-Color"
- rgba=np.ones((N,N,4),dtype=np.float32);rgba[:,:,:3]=arr;im.pixels.foreach_set(rgba.ravel());im.pack()
+ rgba=np.ones((N,N,4),dtype=np.float32);rgba[:,:,:3]=arr;im.pixels.foreach_set(rgba.ravel());
+ if linear:im.scale(256,256)
+ im.pack()
  nodes=mat.node_tree.nodes;t=nodes.new("ShaderNodeTexImage");t.image=im;return t
 for mat,kind in [(wood,"wood"),(dark,"wood"),(aged,"wood"),(fresh,"wood"),(bark,"bark"),(endwood,"rings"),(iron,"metal"),(stone,"stone"),(clay,"clay"),(flax,"cloth"),(hay,"hay")]:
  rng=np.random.default_rng(52+sum(ord(ch) for ch in mat.name));noise=rng.random((N,N))
@@ -41,43 +43,36 @@ for mat,kind in [(wood,"wood"),(dark,"wood"),(aged,"wood"),(fresh,"wood"),(bark,
   if kind=="hay":g=np.clip(.48+.17*np.sin(2*np.pi*(warp*95+.5*np.sin(y*13)))+.09*noise,.1,.9)
   if kind=="cloth":g=.5+.12*np.sin(x*600)*np.sin(y*600)+.06*noise
   rgb=g[:,:,None]*np.array(mat.diffuse_color[:3])*1.6
+ # Fine irregular scratches and cracks, rather than uniform sinusoidal stripes.
+ if kind in ["wood","bark","rings","metal"]:
+  marks=np.zeros_like(x)
+  for i in range(22 if kind=="metal" else 12):
+   cx,cy=rng.uniform(.05,.95,2);length=rng.uniform(.025,.17)
+   if kind=="rings":
+    ang=rng.uniform(0,math.tau);u=(x-.5)*np.cos(ang)+(y-.5)*np.sin(ang);w=-(x-.5)*np.sin(ang)+(y-.5)*np.cos(ang)
+    mark=np.exp(-(w/.0025)**2)*((u>.27)&(u<.49))
+   else:
+    u=x-cx-.012*np.sin((y-cy)*35);mark=np.exp(-(u/.002)**2)*np.exp(-((y-cy)/length)**4)
+   marks=np.maximum(marks,mark)
+  rgb=np.clip(rgb*(1-.22*marks[:,:,None]),0,1);g=np.clip(g-.12*marks,0,1)
  nodes=mat.node_tree.nodes;links=mat.node_tree.links;p=nodes.get("Principled BSDF")
  t=attach(mat,"color",rgb);links.new(t.outputs["Color"],p.inputs["Base Color"])
  dy,dx=np.gradient(g);v=np.stack([-dx*1.5,-dy*1.5,np.ones_like(g)],axis=-1);v/=np.linalg.norm(v,axis=-1,keepdims=True)
  t=attach(mat,"normal",v*.5+.5,True);b=nodes.new("ShaderNodeNormalMap");links.new(t.outputs["Color"],b.inputs["Color"]);links.new(b.outputs["Normal"],p.inputs["Normal"])
  rough=np.clip(.83+.12*(g-.5),.4,.98) if kind!="metal" else np.clip(.67+.18*(g-.5),.4,.95)
  t=attach(mat,"roughness",np.repeat(rough[:,:,None],3,axis=2),True);links.new(t.outputs["Color"],p.inputs["Roughness"])
-# Replace selected procedural surfaces with licensed ambientCG maps.
-import urllib.request, zipfile, io
-cache=pathlib.Path("/tmp/sven-pbr");cache.mkdir(exist_ok=True)
-sources={"Oak":"Wood049","Dark oak":"Wood037","Weathered boards":"Wood037","Fresh timber":"Wood048","Iron":"Metal008"}
-for mat in [wood,dark,aged,fresh,iron]:
- asset=sources[mat.name];folder=cache/asset
- if not folder.exists():
-  req=urllib.request.Request("https://ambientcg.com/get?file="+asset+"_1K-JPG.zip",headers={"User-Agent":"SvenGame/1.0"})
-  data=urllib.request.urlopen(req,timeout=90).read()
-  with zipfile.ZipFile(io.BytesIO(data)) as z:
-   folder.mkdir(exist_ok=True)
-   for entry in z.namelist():
-    if entry.lower().endswith(".jpg") and any(tag in entry for tag in ["_Color","_NormalGL","_Roughness"]):
-     (folder/pathlib.Path(entry).name).write_bytes(z.read(entry))
- nodes=mat.node_tree.nodes;links=mat.node_tree.links;p=nodes.get("Principled BSDF")
- for node in list(nodes):
-  if node.type in ["TEX_IMAGE","NORMAL_MAP"]:nodes.remove(node)
- for tag in ["Color","NormalGL","Roughness"]:
-  files=list(folder.glob("*_"+tag+".jpg"));assert files,(asset,tag)
-  im=bpy.data.images.load(str(files[0]),check_existing=False)
-  if tag!="Color":im.colorspace_settings.name="Non-Color"
-  im.scale(512 if tag=="Color" else 256,512 if tag=="Color" else 256)
-  im.pack()
-  t=nodes.new("ShaderNodeTexImage");t.image=im
-  if tag=="Color":links.new(t.outputs["Color"],p.inputs["Base Color"])
-  elif tag=="Roughness":links.new(t.outputs["Color"],p.inputs["Roughness"])
-  else:
-   n=nodes.new("ShaderNodeNormalMap");n.inputs["Strength"].default_value=.65;links.new(t.outputs["Color"],n.inputs["Color"]);links.new(n.outputs["Normal"],p.inputs["Normal"])
-(root/"material-sources.json").write_text(json.dumps({"license":"CC0","provider":"ambientCG","materials":sources},indent=2))
 def box(loc,dim,m,rot=0):
- bpy.ops.mesh.primitive_cube_add(size=1,location=loc);o=bpy.context.object;o.dimensions=dim;o.rotation_euler.y=rot;bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);o.data.materials.append(m);mod=o.modifiers.new("Worn edges","BEVEL");mod.width=min(dim)*.09;mod.segments=1;bpy.ops.object.modifier_apply(modifier=mod.name);return o
+ bpy.ops.mesh.primitive_cube_add(size=1,location=loc);o=bpy.context.object;o.dimensions=dim;o.rotation_euler.y=rot;bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);o.data.materials.append(m);mod=o.modifiers.new("Worn edges","BEVEL");mod.width=min(dim)*.09;mod.segments=1;bpy.ops.object.modifier_apply(modifier=mod.name)
+ if m in [wood,dark,aged,fresh]:
+  uv=o.data.uv_layers.active
+  axis=max(range(3),key=lambda i:dim[i])
+  shift=random.Random(str(loc)+str(dim)).random()*.8
+  for p in o.data.polygons:
+   for li in p.loop_indices:
+    v=o.data.vertices[o.data.loops[li].vertex_index].co
+    cross=max([i for i in range(3) if i!=axis],key=lambda i:abs(v[i]))
+    uv.data[li].uv=(v[cross]*2.1+shift,v[axis]*1.2+shift*.3)
+ return o
 def cyl(loc,r,d,m,n=16,rot=(0,0,0)):
  bpy.ops.mesh.primitive_cylinder_add(vertices=n,radius=r,depth=d,location=loc,rotation=rot);o=bpy.context.object;o.data.materials.append(m)
  if m==endwood:
@@ -202,8 +197,8 @@ def build(k):
   elif k=="well":
    vessel([(0,.32),(0,.46),(.46,.46),(.46,.32),(0,.32)],stone,32)
    for j in range(3):
-    for i in range(12):
-     a=i*math.tau/12;o=box((.42*math.cos(a),.42*math.sin(a),.08+j*.15),(.15,.24,.145),stone);o.rotation_euler.z=a+j*.08
+    for i in range(10):
+     a=i*math.tau/10;o=box((.42*math.cos(a),.42*math.sin(a),.08+j*.15),(.15,.29,.145),stone);o.rotation_euler.z=a+j*.08
    for x in [-.47,.47]:box((x,0,.65),(.09,.09,1.3),wood)
    rod((-.47,0,1.05),(.47,0,1.05),.06,dark)
   elif k=="forge":
@@ -231,6 +226,11 @@ for idx,k in enumerate(names,1):
  for o in list(s.objects):
   if o.type=="MESH":bpy.data.objects.remove(o,do_unlink=True)
  build(k)
+ if k in ["crate","chest","trough","tub"]:
+  w=.9 if k=="trough" else .65
+  for x in [-w*.43,w*.43]:
+   for z in [.15,.38]:
+    cyl((x,-.266,z),.012,.012,iron,8,(math.pi/2,0,0))
  objs=[o for o in s.objects if o.type=="MESH"];assert objs
  bpy.ops.object.select_all(action="DESELECT")
  for o in objs:o.select_set(True)
