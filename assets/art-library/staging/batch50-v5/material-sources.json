@@ -1,0 +1,11 @@
+{
+  "license": "CC0",
+  "provider": "ambientCG",
+  "materials": {
+    "Oak": "Wood049",
+    "Dark oak": "Wood037",
+    "Weathered boards": "Wood037",
+    "Fresh timber": "Wood048",
+    "Iron": "Metal008"
+  }
+}
