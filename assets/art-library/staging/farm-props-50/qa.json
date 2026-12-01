@@ -1,0 +1,502 @@
+[
+  {
+    "id": "01_crate",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 252,
+    "bytes": 711092,
+    "meshes": 21,
+    "category": "prop"
+  },
+  {
+    "id": "02_bucket",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 524,
+    "bytes": 1810184,
+    "meshes": 5,
+    "category": "prop"
+  },
+  {
+    "id": "03_sack",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 456,
+    "bytes": 695484,
+    "meshes": 3,
+    "category": "prop"
+  },
+  {
+    "id": "04_firewood",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 576,
+    "bytes": 47676,
+    "meshes": 18,
+    "category": "prop"
+  },
+  {
+    "id": "05_barrel",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 1144,
+    "bytes": 2124080,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "06_crate",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 252,
+    "bytes": 710732,
+    "meshes": 21,
+    "category": "prop"
+  },
+  {
+    "id": "07_bucket",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 524,
+    "bytes": 1810108,
+    "meshes": 5,
+    "category": "prop"
+  },
+  {
+    "id": "08_sack",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 456,
+    "bytes": 695436,
+    "meshes": 3,
+    "category": "prop"
+  },
+  {
+    "id": "09_firewood",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 576,
+    "bytes": 47352,
+    "meshes": 18,
+    "category": "prop"
+  },
+  {
+    "id": "10_barrel",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 1144,
+    "bytes": 2124064,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "11_crate",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 252,
+    "bytes": 710744,
+    "meshes": 21,
+    "category": "prop"
+  },
+  {
+    "id": "12_bucket",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 524,
+    "bytes": 1810112,
+    "meshes": 5,
+    "category": "prop"
+  },
+  {
+    "id": "13_sack",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 456,
+    "bytes": 695436,
+    "meshes": 3,
+    "category": "prop"
+  },
+  {
+    "id": "14_firewood",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 576,
+    "bytes": 47364,
+    "meshes": 18,
+    "category": "prop"
+  },
+  {
+    "id": "15_barrel",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 1144,
+    "bytes": 2124064,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "16_crate",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 252,
+    "bytes": 711100,
+    "meshes": 21,
+    "category": "prop"
+  },
+  {
+    "id": "17_bucket",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 524,
+    "bytes": 1810200,
+    "meshes": 5,
+    "category": "prop"
+  },
+  {
+    "id": "18_sack",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 456,
+    "bytes": 695488,
+    "meshes": 3,
+    "category": "prop"
+  },
+  {
+    "id": "19_firewood",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 576,
+    "bytes": 47676,
+    "meshes": 18,
+    "category": "prop"
+  },
+  {
+    "id": "20_barrel",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 1144,
+    "bytes": 2124080,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "21_crate",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 252,
+    "bytes": 711080,
+    "meshes": 21,
+    "category": "prop"
+  },
+  {
+    "id": "22_bucket",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 524,
+    "bytes": 1810192,
+    "meshes": 5,
+    "category": "prop"
+  },
+  {
+    "id": "23_sack",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 456,
+    "bytes": 695488,
+    "meshes": 3,
+    "category": "prop"
+  },
+  {
+    "id": "24_firewood",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 576,
+    "bytes": 47648,
+    "meshes": 18,
+    "category": "prop"
+  },
+  {
+    "id": "25_barrel",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 1144,
+    "bytes": 2124080,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "26_crate",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 252,
+    "bytes": 711080,
+    "meshes": 21,
+    "category": "prop"
+  },
+  {
+    "id": "27_bucket",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 524,
+    "bytes": 1810192,
+    "meshes": 5,
+    "category": "prop"
+  },
+  {
+    "id": "28_sack",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 456,
+    "bytes": 695488,
+    "meshes": 3,
+    "category": "prop"
+  },
+  {
+    "id": "29_firewood",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 576,
+    "bytes": 47656,
+    "meshes": 18,
+    "category": "prop"
+  },
+  {
+    "id": "30_barrel",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 1144,
+    "bytes": 2124080,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "31_crate",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 252,
+    "bytes": 711084,
+    "meshes": 21,
+    "category": "prop"
+  },
+  {
+    "id": "32_bucket",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 524,
+    "bytes": 1810188,
+    "meshes": 5,
+    "category": "prop"
+  },
+  {
+    "id": "33_sack",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 456,
+    "bytes": 695484,
+    "meshes": 3,
+    "category": "prop"
+  },
+  {
+    "id": "34_firewood",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 576,
+    "bytes": 47644,
+    "meshes": 18,
+    "category": "prop"
+  },
+  {
+    "id": "35_barrel",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 1144,
+    "bytes": 2124080,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "36_crate",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 252,
+    "bytes": 710736,
+    "meshes": 21,
+    "category": "prop"
+  },
+  {
+    "id": "37_bucket",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 524,
+    "bytes": 1810108,
+    "meshes": 5,
+    "category": "prop"
+  },
+  {
+    "id": "38_sack",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 456,
+    "bytes": 695436,
+    "meshes": 3,
+    "category": "prop"
+  },
+  {
+    "id": "39_firewood",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 576,
+    "bytes": 47348,
+    "meshes": 18,
+    "category": "prop"
+  },
+  {
+    "id": "40_barrel",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 1144,
+    "bytes": 2124064,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "41_crate",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 252,
+    "bytes": 710736,
+    "meshes": 21,
+    "category": "prop"
+  },
+  {
+    "id": "42_bucket",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 524,
+    "bytes": 1810108,
+    "meshes": 5,
+    "category": "prop"
+  },
+  {
+    "id": "43_sack",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 456,
+    "bytes": 695436,
+    "meshes": 3,
+    "category": "prop"
+  },
+  {
+    "id": "44_firewood",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 576,
+    "bytes": 47352,
+    "meshes": 18,
+    "category": "prop"
+  },
+  {
+    "id": "45_barrel",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 1144,
+    "bytes": 2124064,
+    "meshes": 1,
+    "category": "prop"
+  },
+  {
+    "id": "46_crate",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 252,
+    "bytes": 711084,
+    "meshes": 21,
+    "category": "prop"
+  },
+  {
+    "id": "47_bucket",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 524,
+    "bytes": 1810188,
+    "meshes": 5,
+    "category": "prop"
+  },
+  {
+    "id": "48_sack",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 456,
+    "bytes": 695484,
+    "meshes": 3,
+    "category": "prop"
+  },
+  {
+    "id": "49_firewood",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 576,
+    "bytes": 47628,
+    "meshes": 18,
+    "category": "prop"
+  },
+  {
+    "id": "50_barrel",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 1144,
+    "bytes": 2124080,
+    "meshes": 1,
+    "category": "prop"
+  }
+]

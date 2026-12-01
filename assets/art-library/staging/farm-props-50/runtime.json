@@ -1,0 +1,252 @@
+[
+  {
+    "id": "01_crate.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "02_bucket.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "03_sack.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "04_firewood.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "05_barrel.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "06_crate.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "07_bucket.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "08_sack.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "09_firewood.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "10_barrel.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "11_crate.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "12_bucket.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "13_sack.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "14_firewood.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "15_barrel.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "16_crate.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "17_bucket.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "18_sack.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "19_firewood.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "20_barrel.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "21_crate.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "22_bucket.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "23_sack.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "24_firewood.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "25_barrel.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "26_crate.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "27_bucket.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "28_sack.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "29_firewood.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "30_barrel.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "31_crate.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "32_bucket.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "33_sack.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "34_firewood.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "35_barrel.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "36_crate.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "37_bucket.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "38_sack.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "39_firewood.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "40_barrel.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "41_crate.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "42_bucket.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "43_sack.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "44_firewood.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "45_barrel.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "46_crate.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "47_bucket.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "48_sack.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "49_firewood.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  },
+  {
+    "id": "50_barrel.glb",
+    "pass": false,
+    "error": "Error: page.evaluate: TypeError: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+  }
+]
