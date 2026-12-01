@@ -114,7 +114,7 @@ def build(k):
     for y in [-.1,.1]:box((x,y,.22),(.025,.025,.32),iron)
    cyl((0,0,.15),.06,.17,flax)
  else:raise ValueError(k)
-s=bpy.context.scene;s.render.engine="BLENDER_EEVEE_NEXT";s.render.resolution_x=384;s.render.resolution_y=384;s.render.resolution_percentage=100
+s=bpy.context.scene;s.render.engine="CYCLES";s.cycles.device="CPU";s.cycles.samples=8;s.cycles.use_denoising=True;s.render.resolution_x=384;s.render.resolution_y=384;s.render.resolution_percentage=100
 s.world=bpy.data.worlds.new("World");s.world.color=(.3,.3,.3)
 for pos,power in [((3,-4,5),650),((-3,2,4),450)]:
  bpy.ops.object.light_add(type="AREA",location=pos);o=bpy.context.object;o.data.energy=power;o.data.size=4;o.rotation_euler=(-o.location).to_track_quat("-Z","Y").to_euler()
