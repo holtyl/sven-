@@ -18,7 +18,7 @@ try {
  await page.goto('http://127.0.0.1:8080/');
  await page.evaluate(()=>{if(!document.body)document.documentElement.appendChild(document.createElement('body'));});
  const root='assets/art-library/staging';
- for(const batch of fs.readdirSync(root)){
+ for(const batch of (process.argv[2]?[process.argv[2]]:fs.readdirSync(root))){
   const dir=path.join(root,batch);if(!fs.statSync(dir).isDirectory())continue;
   const report=[];
   for(const file of fs.readdirSync(dir).filter(x=>x.endsWith('.glb'))){
@@ -29,7 +29,7 @@ try {
      const b=new T.Box3().setFromObject(g.scene);const center=b.getCenter(new T.Vector3());const size=b.getSize(new T.Vector3()).length();if(!(size>0))throw Error('Empty bounds');
      const camera=new T.OrthographicCamera(-size,size,size,-size,.01,1000);camera.position.copy(center).add(new T.Vector3(2,3,4).multiplyScalar(size));camera.lookAt(center);
      scene.add(new T.HemisphereLight(0xffffff,0x554433,2));const light=new T.DirectionalLight(0xffffff,3);light.position.set(3,5,2);scene.add(light);
-     const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setSize(390,390);document.body.replaceChildren(renderer.domElement);renderer.render(scene,camera);
+     if(window.oldRenderer){window.oldRenderer.dispose();window.oldRenderer.forceContextLoss();} const renderer=window.oldRenderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setSize(390,390);document.body.replaceChildren(renderer.domElement);renderer.render(scene,camera);
      const gl=renderer.getContext();if(gl.getError()!==gl.NO_ERROR||renderer.info.render.triangles===0)throw Error('WebGL render failed');
      return {triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls};
     },'/'+dir+'/'+file);
