@@ -1,33 +1,62 @@
 import bpy, math, pathlib, json, random
 from mathutils import Vector
-root=pathlib.Path("assets/art-library/staging/batch50-v3")
+root=pathlib.Path("assets/art-library/staging/batch50-v4")
 root.mkdir(parents=True,exist_ok=True)
 names=["crate","chest","bucket","tub","trough","stool","bench","table","shelf","ladder","fence","gate","woodpile","plank_stack","log_stack","stump","rock","boulder","cairn","millstone","mortar","pestle","clay_pot","jug","bowl","cup","plate","basket","sack","hay_bale","wheat_bundle","flax_bundle","rope_coil","cart","wheel","handcart","plow","rake","hoe","shovel","axe","hammer","anvil","forge","well","drying_rack","workbench","signpost","torch","lantern"]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 def material(name,c,metal=0):
  m=bpy.data.materials.new(name);m.diffuse_color=(*c,1);m.use_nodes=True;p=m.node_tree.nodes.get("Principled BSDF");p.inputs["Base Color"].default_value=(*c,1);p.inputs["Roughness"].default_value=.85;p.inputs["Metallic"].default_value=metal;return m
 wood=material("Oak",(.25,.13,.065));dark=material("Dark oak",(.105,.055,.028));iron=material("Iron",(.12,.13,.13),.65);stone=material("Stone",(.26,.27,.25));clay=material("Clay",(.36,.17,.09));flax=material("Flax",(.43,.35,.22));hay=material("Straw",(.48,.36,.12))
-# Bake portable textured materials using deterministic pixel patterns.
+# Use the approved barrel V6 material algorithm, with distinct material families.
+import numpy as np
 bark=material("Rough bark",(.13,.075,.038));endwood=material("Growth rings",(.43,.25,.12));aged=material("Weathered boards",(.24,.20,.15));fresh=material("Fresh timber",(.38,.23,.12))
-for mat,kind in [(bark,"bark"),(endwood,"rings"),(aged,"wood"),(fresh,"wood"),(wood,"wood"),(dark,"wood"),(iron,"metal"),(stone,"stone"),(clay,"clay"),(flax,"cloth"),(hay,"hay")]:
- import numpy as np
- rng=np.random.default_rng(sum(ord(ch) for ch in mat.name))
- n=256
- y,x=np.mgrid[0:n,0:n]/n
- noise=rng.random((n,n))
- if kind=="bark": pattern=.48+.28*np.abs(np.sin(62*x+4*np.sin(9*y)+2*np.sin(19*x)))+.23*noise
- elif kind=="rings": pattern=.75+.18*np.sin(95*np.sqrt((x-.48)**2+(y-.52)**2)+2*np.sin(11*x))+.12*noise
- elif kind=="wood": pattern=.72+.19*np.sin(75*x+2*np.sin(12*y)+.7*np.sin(31*y))+ .13*noise
- elif kind=="hay":pattern=.52+.32*rng.random((n,n))+.16*np.sin(210*x+8*np.sin(7*y))
- elif kind=="cloth":pattern=.75+.12*np.sin(180*x)*np.sin(180*y)+.18*noise
- else:pattern=.72+.15*np.sin(35*x+7*np.sin(20*y))*np.sin(29*y)+.22*noise
- base=np.array(mat.diffuse_color[:3]); pixels=np.ones((n,n,4),dtype=np.float32);pixels[:,:,:3]=np.clip(pattern[:,:,None]*base[None,None,:]*1.6,0,1)
- img=bpy.data.images.new(mat.name+" texture",width=n,height=n);img.pixels.foreach_set(pixels.ravel());img.pack()
- nodes=mat.node_tree.nodes;tex=nodes.new("ShaderNodeTexImage");tex.image=img;mat.node_tree.links.new(tex.outputs["Color"],nodes.get("Principled BSDF").inputs["Base Color"])
+N=512
+y,x=np.mgrid[0:N,0:N]/N
+def attach(mat,name,arr,linear=False):
+ im=bpy.data.images.new(mat.name+" "+name,width=N,height=N,alpha=True)
+ if linear:im.colorspace_settings.name="Non-Color"
+ rgba=np.ones((N,N,4),dtype=np.float32);rgba[:,:,:3]=arr;im.pixels.foreach_set(rgba.ravel());im.pack()
+ nodes=mat.node_tree.nodes;t=nodes.new("ShaderNodeTexImage");t.image=im;return t
+for mat,kind in [(wood,"wood"),(dark,"wood"),(aged,"wood"),(fresh,"wood"),(bark,"bark"),(endwood,"rings"),(iron,"metal"),(stone,"stone"),(clay,"clay"),(flax,"cloth"),(hay,"hay")]:
+ rng=np.random.default_rng(52+sum(ord(ch) for ch in mat.name));noise=rng.random((N,N))
+ warp=x+.012*np.sin(y*11+x*17)+.004*np.sin(y*39+x*30)
+ phase=warp*32+1.5*np.sin(warp*13)+.3*np.sin(y*8)
+ grain=np.power(.5+.5*np.sin(2*np.pi*phase),9)
+ fine=np.sin(2*np.pi*(warp*91+.5*np.sin(y*15)))
+ wear=.5+.5*np.sin(x*19+y*8)*np.sin(y*14-x*7)
+ knots=np.zeros_like(x)
+ for cx,cy in rng.uniform(.1,.9,(3,2)):
+  r=np.sqrt(((x-cx)*2.8)**2+((y-cy)*.55)**2);knots+=np.exp(-r*18)*(.5+.5*np.cos(r*180))
+ g=np.clip(.49-.045*grain+.009*fine+.24*wear-.38*knots+.035*noise-.19*np.exp(-y*8)-.10*np.exp(-(1-y)*14),.09,.85)
+ if kind=="wood":
+  tint={"Oak":[.40,.28,.18],"Dark oak":[.26,.18,.11],"Weathered boards":[.38,.34,.27],"Fresh timber":[.53,.36,.20]}.get(mat.name,[.40,.28,.18]);rgb=g[:,:,None]*np.array(tint)
+ elif kind=="rings":
+  r=np.sqrt((x-.5)**2+(y-.5)**2);g=.55+.13*np.sin(2*np.pi*(r*25+.35*np.sin(r*38)))+.04*noise;rgb=g[:,:,None]*np.array([.64,.43,.24])
+ elif kind=="bark":
+  g=np.clip(.35+.14*wear-.22*grain+.09*noise+.12*np.sin(warp*83+np.sin(y*17)),.08,.8);rgb=g[:,:,None]*np.array([.37,.25,.16])
+ elif kind=="metal":
+  rust=np.clip(.5+.24*np.sin(x*37+y*24)*np.sin(y*45-x*21)+.18*noise,0,1);rgb=np.stack([.12+rust*.12,.13+rust*.045,.13+rust*.015],axis=-1);g=noise
+ else:
+  g=np.clip(.48+.14*wear+.09*noise+.05*np.sin(x*173+y*83)*np.sin(y*117),.1,.9)
+  if kind=="hay":g=np.clip(.48+.17*np.sin(2*np.pi*(warp*95+.5*np.sin(y*13)))+.09*noise,.1,.9)
+  if kind=="cloth":g=.5+.12*np.sin(x*600)*np.sin(y*600)+.06*noise
+  rgb=g[:,:,None]*np.array(mat.diffuse_color[:3])*1.6
+ nodes=mat.node_tree.nodes;links=mat.node_tree.links;p=nodes.get("Principled BSDF")
+ t=attach(mat,"color",rgb);links.new(t.outputs["Color"],p.inputs["Base Color"])
+ dy,dx=np.gradient(g);v=np.stack([-dx*1.5,-dy*1.5,np.ones_like(g)],axis=-1);v/=np.linalg.norm(v,axis=-1,keepdims=True)
+ t=attach(mat,"normal",v*.5+.5,True);b=nodes.new("ShaderNodeNormalMap");links.new(t.outputs["Color"],b.inputs["Color"]);links.new(b.outputs["Normal"],p.inputs["Normal"])
+ rough=np.clip(.83+.12*(g-.5),.4,.98) if kind!="metal" else np.clip(.67+.18*(g-.5),.4,.95)
+ t=attach(mat,"roughness",np.repeat(rough[:,:,None],3,axis=2),True);links.new(t.outputs["Color"],p.inputs["Roughness"])
 def box(loc,dim,m,rot=0):
  bpy.ops.mesh.primitive_cube_add(size=1,location=loc);o=bpy.context.object;o.dimensions=dim;o.rotation_euler.y=rot;bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);o.data.materials.append(m);mod=o.modifiers.new("Worn edges","BEVEL");mod.width=min(dim)*.09;mod.segments=1;bpy.ops.object.modifier_apply(modifier=mod.name);return o
 def cyl(loc,r,d,m,n=16,rot=(0,0,0)):
- bpy.ops.mesh.primitive_cylinder_add(vertices=n,radius=r,depth=d,location=loc,rotation=rot);o=bpy.context.object;o.data.materials.append(m);return o
+ bpy.ops.mesh.primitive_cylinder_add(vertices=n,radius=r,depth=d,location=loc,rotation=rot);o=bpy.context.object;o.data.materials.append(m)
+ if m==endwood:
+  uv=o.data.uv_layers.active
+  for p in o.data.polygons:
+   for li in p.loop_indices:
+    v=o.data.vertices[o.data.loops[li].vertex_index].co;uv.data[li].uv=(.5+v.x/(2*r),.5+v.y/(2*r))
+ return o
 def rod(a,b,r,m,n=8):
  a,b=Vector(a),Vector(b);o=cyl((a+b)/2,r,(b-a).length,m,n);o.rotation_euler=(b-a).to_track_quat("Z","Y").to_euler();return o
 def vessel(profile,m,n=24):
@@ -164,7 +193,7 @@ def build(k):
     for y in [-.1,.1]:box((x,y,.22),(.025,.025,.32),iron)
    cyl((0,0,.15),.06,.17,flax)
  else:raise ValueError(k)
-s=bpy.context.scene;s.render.engine="CYCLES";s.cycles.device="CPU";s.cycles.samples=8;s.cycles.use_denoising=True;s.render.resolution_x=384;s.render.resolution_y=384;s.render.resolution_percentage=100
+s=bpy.context.scene;s.render.engine="CYCLES";s.cycles.device="CPU";s.cycles.samples=12;s.cycles.use_denoising=True;s.render.resolution_x=384;s.render.resolution_y=384;s.render.resolution_percentage=100
 s.world=bpy.data.worlds.new("World");s.world.color=(.3,.3,.3)
 for pos,power in [((3,-4,5),650),((-3,2,4),450)]:
  bpy.ops.object.light_add(type="AREA",location=pos);o=bpy.context.object;o.data.energy=power;o.data.size=4;o.rotation_euler=(-o.location).to_track_quat("-Z","Y").to_euler()
@@ -178,7 +207,7 @@ for idx,k in enumerate(names,1):
  for o in objs:o.select_set(True)
  bpy.context.view_layer.objects.active=objs[0];bpy.ops.object.join()
  o=bpy.context.object;bpy.context.view_layer.update()
- if k not in ["woodpile","log_stack","stump"]: 
+ if k in ["axe"]: 
   bpy.ops.object.mode_set(mode="EDIT");bpy.ops.mesh.select_all(action="SELECT");bpy.ops.uv.smart_project(island_margin=.02);bpy.ops.object.mode_set(mode="OBJECT")
  pts=[o.matrix_world@Vector(p) for p in o.bound_box];lo=Vector(tuple(min(p[i] for p in pts) for i in range(3)));hi=Vector(tuple(max(p[i] for p in pts) for i in range(3)));center=(lo+hi)/2
  ident=f"{idx:02d}_{k}"
