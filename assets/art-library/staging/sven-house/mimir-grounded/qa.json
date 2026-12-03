@@ -1,0 +1,16 @@
+{
+  "triangles": 11950,
+  "bytes": 1122812,
+  "primitives": 9,
+  "embedded_maps": 11,
+  "model_grade_z": 0.078,
+  "review_terrain_in_glb": false,
+  "chimney_opening_m": [
+    0.262,
+    0.268
+  ],
+  "glb_roundtrip": true,
+  "browser": "not tested",
+  "ios": "not tested",
+  "tested_clear_depth_from_cap_m": 0.428
+}
