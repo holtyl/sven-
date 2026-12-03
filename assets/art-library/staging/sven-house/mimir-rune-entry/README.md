@@ -10,5 +10,5 @@ Staging candidate following `../mimir-grounded/`. This change does not replace t
 
 Build from repository root:
 ```sh
-SVEN_SAMPLES=56 blender -b -t 12 --python-exit-code 1 --python tools/art_pipeline/mimir_log_rune_entry.py
+SVEN_QA_VIEWS=1 SVEN_SAMPLES=48 blender -b -t 12 --python-exit-code 1 --python tools/art_pipeline/mimir_log_rune_entry.py
 ```

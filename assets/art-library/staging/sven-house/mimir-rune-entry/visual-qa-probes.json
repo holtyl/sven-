@@ -1,0 +1,73 @@
+{
+  "mesh_count": 1,
+  "nonfinite_positions": 0,
+  "degenerate_triangles": 0,
+  "door_rays": {
+    "left": [
+      "Oak | incised good harvest and peace",
+      [
+        1.433,
+        -1.14,
+        0.91
+      ]
+    ],
+    "right": [
+      "Oak | incised good harvest and peace",
+      [
+        1.433,
+        -0.214,
+        0.91
+      ]
+    ],
+    "lintel": [
+      "Oak | incised good harvest and peace",
+      [
+        1.433,
+        -0.68,
+        1.63
+      ]
+    ],
+    "door": [
+      "Pine | weathered grain",
+      [
+        1.3515,
+        -0.68,
+        0.97
+      ]
+    ]
+  },
+  "window_corner_rays": {
+    "lower_left": [
+      "Oak | dark frames",
+      [
+        1.311,
+        0.339,
+        0.985
+      ]
+    ],
+    "upper_left": [
+      "Oak | dark frames",
+      [
+        1.311,
+        0.339,
+        1.384
+      ]
+    ],
+    "lower_right": [
+      "Oak | dark frames",
+      [
+        1.311,
+        0.701,
+        0.985
+      ]
+    ],
+    "upper_right": [
+      "Oak | dark frames",
+      [
+        1.311,
+        0.701,
+        1.384
+      ]
+    ]
+  }
+}

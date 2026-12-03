@@ -109,9 +109,10 @@ def insert(op):
  q(0,.067,mid,(w0+.106,.051,h+.113),1,.65)
  q(0,.037,mid,(w0-.003,.033,h-.012),5,.82)
  for t in (-1,1):
-  q(t*(w0*.5-.025),.016,mid,(.053,.066,h+.026),1,.94)
- for z0a in (z0+.027,z1-.023):
-  q(0,.016,z0a,(w0-.033,.066,.054),1,.85,0)
+  q(t*(w0*.5-.011),.014,mid,(.073,.070,h+.038),1,.91)
+ # Rails butt into the stiles instead of sharing coincident front faces.
+ for z0a in (z0+.016,z1-.016):
+  q(0,.014,z0a,(w0-.095,.070,.061),1,.86,0)
  if role=="shutter_window":
   for i in range(3):q((i-1)*w0*.257,.003,mid,(w0*.249,.033,h-.104),0,R(.67,.93))
  else:
@@ -315,6 +316,8 @@ bpy.ops.object.camera_add();cam=bpy.context.object;sc.camera=cam;cam.data.type="
 m.save_view(sc,cam,(7.8,-9.8,8),7.65,800,out,"game")
 if not os.getenv("SVEN_QUICK"):
  m.save_view(sc,cam,(-7,10,7),7.6,680,out,"back")
+ if os.getenv("SVEN_QA_VIEWS"):
+  m.save_view(sc,cam,(-7,-9,5),7.5,620,out,"opposite")
  # Closer, lower view of the actual entrance and side columns for comparison.
  target=Vector((1.40,-.68,1.08));cam.location=(6.75,-2.49,2.07);cam.rotation_euler=(target-cam.location).to_track_quat("-Z","Y").to_euler();cam.data.ortho_scale=3.16
  sc.render.resolution_x=720;sc.render.resolution_y=628;sc.render.filepath=str(out/"joinery.png");bpy.ops.render.render(write_still=True)
