@@ -4,26 +4,50 @@ window.startFarm2D=async function(){
  if(document.documentElement.dataset.svenReady)return;
  const data=await fetch('./assets/visual-v18/farm-projection.json').then(r=>{if(!r.ok)throw Error('нет карты грядок');return r.json()});
  const pict=new Image();pict.src='./assets/visual-v18/farm-visual.jpg';await pict.decode();
- const cvs=document.createElement('canvas');cvs.id='farm-2d';cvs.setAttribute('aria-label','Двор Свена и пятнадцать грядок');
- cvs.style.cssText='position:fixed;inset:0;width:100vw;height:100dvh;touch-action:none';document.body.prepend(cvs);
- const ctx=cvs.getContext('2d');if(!ctx)throw Error('Canvas недоступен');
  const by=s=>document.querySelector(s),info=by('#info'),pbutton=by('#plant'),hud=by('#hint');
+ const stage=document.createElement('div');stage.id='farm-2d-stage';
+ stage.style.cssText='position:fixed;left:0;right:0;overflow:hidden;background:#20271a;touch-action:none;overscroll-behavior:none';
+ const cvs=document.createElement('canvas');cvs.id='farm-2d';cvs.setAttribute('aria-label','Двор Свена и пятнадцать грядок');
+ cvs.style.cssText='position:absolute;inset:0;width:100%;height:100%;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none';
+ pict.alt='';pict.draggable=false;
+ pict.style.cssText='position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;user-select:none;-webkit-user-select:none;width:'+data.width+'px;height:'+data.height+'px;max-width:none';
+ stage.append(pict,cvs);document.body.prepend(stage);
+ const ctx=cvs.getContext('2d');if(!ctx)throw Error('Canvas недоступен');
  const plots=data.plots.map(d=>({...d,userData:{planted:0,stage:-1}}));const duration=30000;
- let mode='view',harvest=0,selected=null,zoom=1,pan={x:0,y:0},metric=null,drag=null;
+ let mode='view',harvest=0,selected=null,zoom=1,pan={x:0,y:0},metric=null,drag=null,frameId=0,growthTimer=0;
  function showStage(p,s){p.userData.stage=s}
- function grow(p){if(p.userData.planted)return;p.userData.planted=Date.now();showStage(p,0)}
- function collect(p){if(!p.userData.planted||Date.now()-p.userData.planted<duration)return;p.userData.planted=0;p.userData.stage=-1;by('#count').textContent=++harvest}
+ function grow(p){if(p.userData.planted)return;p.userData.planted=Date.now();showStage(p,0);hud.textContent='Посеяно. Урожай созреет за 30 секунд.';drawSoon();planGrowth()}
+ function collect(p){if(!p.userData.planted||Date.now()-p.userData.planted<duration)return;p.userData.planted=0;p.userData.stage=-1;by('#count').textContent=++harvest;hud.textContent='Урожай собран.';drawSoon();planGrowth()}
  function options(m){mode=mode===m?'view':m;info.style.display='none';by('#sow').classList.toggle('active',mode==='sow');by('#reap').classList.toggle('active',mode==='reap');hud.textContent=mode==='sow'?'Проведи пальцем по свободной земле':mode==='reap'?'Проведи пальцем по золотой пшенице':'Выбери посев или сбор'}
+ const limit=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+ function drawSoon(){if(!frameId)frameId=requestAnimationFrame(frame)}
+ function planGrowth(){
+  clearTimeout(growthTimer);
+  const now=Date.now();let wait=Infinity;
+  for(const p of plots){if(!p.userData.planted)continue;
+   const age=now-p.userData.planted;
+   if(age<duration)wait=Math.min(wait,(Math.floor(age/10000)+1)*10000-age);
+  }
+  if(Number.isFinite(wait))growthTimer=setTimeout(()=>{drawSoon();planGrowth()},Math.max(20,wait+10));
+ }
  function frame(){
-  const css=cvs.getBoundingClientRect(),w=css.width,h=css.height,d=Math.min(1.7,devicePixelRatio||1);
-  if(cvs.width!==Math.round(w*d)||cvs.height!==Math.round(h*d)){cvs.width=Math.round(w*d);cvs.height=Math.round(h*d)}
-  ctx.setTransform(d,0,0,d,0,0);
-  ctx.fillStyle='#20271a';ctx.fillRect(0,0,w,h);
-  ctx.save();ctx.filter='blur(18px) brightness(.40)';ctx.drawImage(pict,-8,-8,w+16,h+16);ctx.restore();
-  const yTop=by('header').getBoundingClientRect().bottom,yBottom=by('footer').getBoundingClientRect().top;
-  const s=Math.min(w/data.width,(yBottom-yTop)/data.height)*zoom;
-  const a=(w-data.width*s)/2+pan.x,b=(Math.max(yTop,(yBottom+yTop-data.height*s)/2))+pan.y;
-  metric={s,a,b};ctx.translate(a,b);ctx.scale(s,s);ctx.drawImage(pict,0,0);
+  frameId=0;
+  const top=by('header').getBoundingClientRect().bottom,bottom=by('footer').getBoundingClientRect().top;
+  stage.style.top=top+'px';stage.style.height=Math.max(1,bottom-top)+'px';
+  const {width:w,height:h}=cvs.getBoundingClientRect(),d=Math.min(1.20,devicePixelRatio||1);
+  if(!w||!h)return;
+  const pw=Math.max(1,Math.round(w*d)),ph=Math.max(1,Math.round(h*d));
+  if(cvs.width!==pw||cvs.height!==ph){cvs.width=pw;cvs.height=ph}
+  // Draw the static farm exactly once as a single DOM image. The small
+  // transparent canvas only draws crops, on demand, without any full-scene filter.
+  const scale=Math.min(w/data.width,h/data.height)*zoom;
+  const ex=Math.max(0,(data.width*scale-w)/2),ey=Math.max(0,(data.height*scale-h)/2);
+  pan.x=limit(pan.x,-ex,ex);pan.y=limit(pan.y,-ey,ey);
+  const a=(w-data.width*scale)/2+pan.x,b=(h-data.height*scale)/2+pan.y;
+  metric={s:scale,a,b};
+  pict.style.transform='translate('+a+'px,'+b+'px) scale('+scale+')';
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,pw,ph);
+  ctx.setTransform(d*scale,0,0,d*scale,d*a,d*b);
   for(const p of plots){if(!p.userData.planted)continue;const n=Math.min(3,Math.floor((Date.now()-p.userData.planted)/10000));showStage(p,n);
    const colors=['#829a41','#94a24e','#a5ab52','#d8a64b'];
    p.stems.forEach(([x,y],i)=>{
@@ -37,24 +61,48 @@ window.startFarm2D=async function(){
     }
    });
   }
-  requestAnimationFrame(frame);
  }
- function over(x,y){if(!metric)return null;x=(x-metric.a)/metric.s;y=(y-metric.b)/metric.s;
+ function over(x,y){if(!metric)return null;const rect=cvs.getBoundingClientRect();x=(x-rect.left-metric.a)/metric.s;y=(y-rect.top-metric.b)/metric.s;
   return plots.find(p=>{let hit=false;for(let i=0,j=p.poly.length-1;i<p.poly.length;j=i++){const [xi,yi]=p.poly[i],[xj,yj]=p.poly[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)hit=!hit}return hit})
  }
  function act(p){if(!p)return;if(mode==='sow')grow(p);if(mode==='reap')collect(p)}
  function pick(p){if(!p){info.style.display='none';return}selected=p;by('#objectName').textContent='Пшеница';by('#objectDesc').textContent=p.userData.planted?(p.userData.stage===3?'Готова к сбору':'Растёт…'):'Свободная земля';pbutton.hidden=!!p.userData.planted&&p.userData.stage!==3;pbutton.textContent=p.userData.planted?'Собрать':'Посадить';info.style.display='block'}
- cvs.onpointerdown=e=>{cvs.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,a:e.clientX,b:e.clientY};if(mode!=='view')act(over(e.clientX,e.clientY))};
- cvs.onpointermove=e=>{if(!drag)return;const x=e.clientX,y=e.clientY;if(mode==='view'){pan.x+=x-drag.x;pan.y+=y-drag.y;}else{const n=Math.max(1,Math.ceil(Math.hypot(x-drag.x,y-drag.y)/5));for(let k=1;k<=n;k++)act(over(drag.x+(x-drag.x)*k/n,drag.y+(y-drag.y)*k/n));}drag.x=x;drag.y=y};
- cvs.onpointerup=e=>{if(drag&&mode==='view'&&Math.hypot(e.clientX-drag.a,e.clientY-drag.b)<7)pick(over(e.clientX,e.clientY));drag=null};cvs.onpointercancel=()=>drag=null;
+ cvs.onpointerdown=e=>{
+  if(drag||e.isPrimary===false)return;
+  try{cvs.setPointerCapture(e.pointerId)}catch{}
+  drag={x:e.clientX,y:e.clientY,a:e.clientX,b:e.clientY,id:e.pointerId,moved:false};
+  if(mode!=='view')act(over(e.clientX,e.clientY));
+ };
+ cvs.onpointermove=e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  const x=e.clientX,y=e.clientY;
+  if(mode==='view'){
+   if(!drag.moved&&Math.hypot(x-drag.a,y-drag.b)<8)return;
+   drag.moved=true;pan.x+=x-drag.x;pan.y+=y-drag.y;drawSoon();
+  }else{
+   const n=Math.max(1,Math.ceil(Math.hypot(x-drag.x,y-drag.y)/6));
+   for(let k=1;k<=n;k++)act(over(drag.x+(x-drag.x)*k/n,drag.y+(y-drag.y)*k/n));
+  }
+  drag.x=x;drag.y=y;
+ };
+ cvs.onpointerup=e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  if(mode==='view'&&!drag.moved&&Math.hypot(e.clientX-drag.a,e.clientY-drag.b)<8)pick(over(e.clientX,e.clientY));
+  drag=null;
+ };
+ cvs.onpointercancel=e=>{if(drag?.id===e.pointerId)drag=null};cvs.onlostpointercapture=cvs.onpointercancel;
  pbutton.onclick=()=>{if(selected?.userData.planted)collect(selected);else if(selected)grow(selected);info.style.display='none'};
  by('#closeInfo').onclick=()=>{info.style.display='none'};
  by('#sow').onclick=()=>options('sow');by('#reap').onclick=()=>options('reap');
- by('#home').onclick=()=>{zoom=1;pan={x:0,y:0};info.style.display='none'};
- by('#plus').onclick=()=>{zoom=Math.min(2.25,zoom*1.20)};
- by('#minus').onclick=()=>{zoom=Math.max(.81,zoom/1.20)};
+ by('#home').onclick=()=>{zoom=1;pan={x:0,y:0};info.style.display='none';drawSoon()};
+ by('#plus').onclick=()=>{zoom=Math.min(2.25,zoom*1.20);drawSoon()};
+ by('#minus').onclick=()=>{zoom=Math.max(1,zoom/1.20);drawSoon()};
  by('#full').onclick=async()=>{try{if(document.fullscreenElement){await document.exitFullscreen();return}if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen();return}}catch{}hud.textContent='На iPhone: Safari → Поделиться → На экран «Домой»'};
  const label=document.createElement('span');label.textContent=' · режим 2D';label.title='Тот же двор, камера без поворота';by('header>small')?.append(label);
  by('#status').textContent='';document.documentElement.dataset.svenReady='1';document.documentElement.dataset.svenMode='2d';
- requestAnimationFrame(frame);
+ hud.textContent='Нажми «Посев», затем коснись грядки';
+ if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(drawSoon);observer.observe(by('header'));observer.observe(by('footer'))}
+ window.addEventListener('resize',drawSoon,{passive:true});window.visualViewport?.addEventListener('resize',drawSoon,{passive:true});
+ document.addEventListener('visibilitychange',()=>{drawSoon();planGrowth()});
+ drawSoon();
 };
