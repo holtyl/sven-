@@ -1,0 +1,18 @@
+{
+  "triangles": 11982,
+  "bytes": 1149924,
+  "primitives": 9,
+  "embedded_maps": 13,
+  "model_grade_z": 0.078,
+  "review_terrain_in_glb": false,
+  "firewood_foundation_clearance_m": 0.103,
+  "trim_atlas_unique_uv": true,
+  "chimney_opening_m": [
+    0.262,
+    0.268
+  ],
+  "glb_roundtrip": true,
+  "browser": "not tested",
+  "ios": "not tested",
+  "tested_clear_depth_from_cap_m": 0.404
+}
