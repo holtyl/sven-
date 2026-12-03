@@ -205,57 +205,58 @@ def test_import(f):
  before=set(bpy.data.objects);bpy.ops.import_scene.gltf(filepath=str(f))
  objs=[q for q in bpy.data.objects if q not in before and q.type=='MESH'];assert len(objs)==1
  return objs[0]
-models=[];record=[]
-for n,(k,slug,title,fn,src,use) in enumerate(plans):
- m.rng=random.Random(211+n*47)
- if fn:
-  b=m.Builder();fn(b);o=b.obj(title)
-  ground=min(v.co.z for v in o.data.vertices)
-  for v in o.data.vertices:v.co.z-=ground
- else:o=rework(slug)
- o.name=k+' '+title;o['sven_id']=k;o['source']=src
- f=out/(k+'-'+slug+'.glb')
- export(o,f);bpy.data.objects.remove(o,do_unlink=True)
- raw=f.read_bytes();magic,ver,size,jl,tag=struct.unpack_from('<4sIII4s',raw);assert (magic,ver,size,tag)==(b'glTF',2,len(raw),b'JSON')
- g=json.loads(raw[20:20+jl]);assert len(g['meshes'])==1 and all('bufferView' in x for x in g.get('images',[]))
- o=test_import(f);o.data.calc_loop_triangles();tt=len(o.data.loop_triangles)
- assert tt<=1500 and len(raw)<2_500_000 and all(all(math.isfinite(v) for v in p.co) for p in o.data.vertices),(k,tt,len(raw))
- # The final GLB may not contain zero-area triangles.
- deg=sum(t.area < 1e-10 for t in o.data.loop_triangles)
- assert not deg,(k,deg)
- record.append(dict(id=k,name=title,source=src,style=use,file=f.name,triangles=tt,bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest(),images=len(g.get('images',[])),bbox=[round(x,3) for x in o.dimensions],origin_ground=round(min(v.co.z for v in o.data.vertices),5),v7_removed_degenerate_faces=o.get('v7_removed_degenerate_faces',0),reimport=True))
- models.append(o)
-(out/'manifest.json').write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n')
-print('FARM_QA',json.dumps(record,ensure_ascii=False),flush=True)
-if os.getenv('SVEN_PROPS_QA_ONLY'):sys.exit(0)
-from mimir_grounded_yard import yard
-sc=bpy.context.scene
-sc.render.engine='CYCLES';sc.cycles.samples=int(os.getenv('SVEN_SAMPLES','24'));sc.cycles.use_denoising=False
-sc.world.color=(.255,.255,.27);sc.view_settings.view_transform='AgX'
-sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGB';sc.render.resolution_percentage=100
+if __name__ == "__main__":
+ models=[];record=[]
+ for n,(k,slug,title,fn,src,use) in enumerate(plans):
+  m.rng=random.Random(211+n*47)
+  if fn:
+   b=m.Builder();fn(b);o=b.obj(title)
+   ground=min(v.co.z for v in o.data.vertices)
+   for v in o.data.vertices:v.co.z-=ground
+  else:o=rework(slug)
+  o.name=k+' '+title;o['sven_id']=k;o['source']=src
+  f=out/(k+'-'+slug+'.glb')
+  export(o,f);bpy.data.objects.remove(o,do_unlink=True)
+  raw=f.read_bytes();magic,ver,size,jl,tag=struct.unpack_from('<4sIII4s',raw);assert (magic,ver,size,tag)==(b'glTF',2,len(raw),b'JSON')
+  g=json.loads(raw[20:20+jl]);assert len(g['meshes'])==1 and all('bufferView' in x for x in g.get('images',[]))
+  o=test_import(f);o.data.calc_loop_triangles();tt=len(o.data.loop_triangles)
+  assert tt<=1500 and len(raw)<2_500_000 and all(all(math.isfinite(v) for v in p.co) for p in o.data.vertices),(k,tt,len(raw))
+  # The final GLB may not contain zero-area triangles.
+  deg=sum(t.area < 1e-10 for t in o.data.loop_triangles)
+  assert not deg,(k,deg)
+  record.append(dict(id=k,name=title,source=src,style=use,file=f.name,triangles=tt,bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest(),images=len(g.get('images',[])),bbox=[round(x,3) for x in o.dimensions],origin_ground=round(min(v.co.z for v in o.data.vertices),5),v7_removed_degenerate_faces=o.get('v7_removed_degenerate_faces',0),reimport=True))
+  models.append(o)
+ (out/'manifest.json').write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n')
+ print('FARM_QA',json.dumps(record,ensure_ascii=False),flush=True)
+ if os.getenv('SVEN_PROPS_QA_ONLY'):sys.exit(0)
+ from mimir_grounded_yard import yard
+ sc=bpy.context.scene
+ sc.render.engine='CYCLES';sc.cycles.samples=int(os.getenv('SVEN_SAMPLES','24'));sc.cycles.use_denoising=False
+ sc.world.color=(.255,.255,.27);sc.view_settings.view_transform='AgX'
+ sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGB';sc.render.resolution_percentage=100
 
-m.light('Key',(-4,-7,9),2040,6,(1,.87,.74));m.light('Sky fill',(5,-3,7),1340,8,(.78,.87,1));m.light('Rim',(0,6,6),1150,5,(1,.88,.75))
-bpy.ops.object.camera_add();cam=bpy.context.object;sc.camera=cam;cam.data.type='ORTHO'
-def view(name,target,offset,scale,w,h):
- t=Vector(target);cam.location=t+Vector(offset);cam.rotation_euler=(t-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.ortho_scale=scale
- sc.render.resolution_x=w;sc.render.resolution_y=h;sc.render.filepath=str(out/(name+'.png'));bpy.ops.render.render(write_still=True)
-# All ten assets share camera distance, yard, lighting and scale.
-poses={0:(2.22,-1.74),1:(2.05,.51),2:(2.68,1.14),3:(-.22,-2.78),4:(1.30,-2.91),5:(2.76,-1.92),6:(.68,-2.97),7:(-.24,-2.82),8:(1.92,-2.70),9:(2.71,1.86)}
-review_positions=[((n%5-2)*1.29,(n//5-.5)*1.37) for n in range(10)]
-reserve=[(x,y,.36,.36) for x,y in review_positions]+[(x,y,.36,.36) for x,y in poses.values()]+[(0,0,.73,.45)]
-yard(m,-.018,-.68,reserve)
-for pose,o in zip(review_positions,models):o.location=(*pose,-.020)
-view('collection',(0,0,.25),(0,-6.2,7.0),6.8,1250,680)
-view('rear',(0,0,.23),(0,6.2,6.3),6.8,1050,590)
-for o in models:o.location=(20,20,0)
-for i,o in enumerate(models):
- o.location=(0,0,-.020);largest=max(o.dimensions)
- view('detail-'+plans[i][0],(0,0,o.dimensions.z*.42),(2,-4,2.65),max(.50,largest*1.42),480,430)
- o.location=(20,20,0)
-# Visual proof in a small yard, with the approved-shaped house and only round-tripped GLBs.
-house=test_import(base/'assets/art-library/staging/sven-house/mimir-rune-entry/mimir_log_rune_entry.glb');house.location=(0,0,-.095)
-for i,o in enumerate(models):
- x,y=poses[i]
- o.location=(x,y,.618 if i==7 else -.020)
- o.rotation_mode='XYZ';o.rotation_euler.z=pi/2 if i==1 else random.Random(38+i).uniform(-.18,.18)
-view('yard-proof',(0.30,-.24,1.08),(8.0,-10.0,8.35),7.96,1050,1170)
+ m.light('Key',(-4,-7,9),2040,6,(1,.87,.74));m.light('Sky fill',(5,-3,7),1340,8,(.78,.87,1));m.light('Rim',(0,6,6),1150,5,(1,.88,.75))
+ bpy.ops.object.camera_add();cam=bpy.context.object;sc.camera=cam;cam.data.type='ORTHO'
+ def view(name,target,offset,scale,w,h):
+  t=Vector(target);cam.location=t+Vector(offset);cam.rotation_euler=(t-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.ortho_scale=scale
+  sc.render.resolution_x=w;sc.render.resolution_y=h;sc.render.filepath=str(out/(name+'.png'));bpy.ops.render.render(write_still=True)
+ # All ten assets share camera distance, yard, lighting and scale.
+ poses={0:(2.22,-1.74),1:(2.05,.51),2:(2.68,1.14),3:(-.22,-2.78),4:(1.30,-2.91),5:(2.76,-1.92),6:(.68,-2.97),7:(-.24,-2.82),8:(1.92,-2.70),9:(2.71,1.86)}
+ review_positions=[((n%5-2)*1.29,(n//5-.5)*1.37) for n in range(10)]
+ reserve=[(x,y,.36,.36) for x,y in review_positions]+[(x,y,.36,.36) for x,y in poses.values()]+[(0,0,.73,.45)]
+ yard(m,-.018,-.68,reserve)
+ for pose,o in zip(review_positions,models):o.location=(*pose,-.020)
+ view('collection',(0,0,.25),(0,-6.2,7.0),6.8,1250,680)
+ view('rear',(0,0,.23),(0,6.2,6.3),6.8,1050,590)
+ for o in models:o.location=(20,20,0)
+ for i,o in enumerate(models):
+  o.location=(0,0,-.020);largest=max(o.dimensions)
+  view('detail-'+plans[i][0],(0,0,o.dimensions.z*.42),(2,-4,2.65),max(.50,largest*1.42),480,430)
+  o.location=(20,20,0)
+ # Visual proof in a small yard, with the approved-shaped house and only round-tripped GLBs.
+ house=test_import(base/'assets/art-library/staging/sven-house/mimir-rune-entry/mimir_log_rune_entry.glb');house.location=(0,0,-.095)
+ for i,o in enumerate(models):
+  x,y=poses[i]
+  o.location=(x,y,.618 if i==7 else -.020)
+  o.rotation_mode='XYZ';o.rotation_euler.z=pi/2 if i==1 else random.Random(38+i).uniform(-.18,.18)
+ view('yard-proof',(0.30,-.24,1.08),(8.0,-10.0,8.35),7.96,1050,1170)

@@ -1,0 +1,206 @@
+[
+  {
+    "id": "B01",
+    "name": "Маслобойка",
+    "role": "dairy-churning",
+    "source": "new",
+    "file": "B01-plunge-churn.glb",
+    "triangles": 1270,
+    "bytes": 140556,
+    "images": 4,
+    "sha256": "ac44ead43da3bb78553dc2ad51f8ecbe187f01d9e40cd9e46c06ce835c08e62c",
+    "bbox": [
+      0.3698190152645111,
+      0.37564659118652344,
+      1.0412522554397583
+    ],
+    "reimport": true
+  },
+  {
+    "id": "B02",
+    "name": "Рычажный пресс",
+    "role": "dairy-pressing",
+    "source": "new",
+    "file": "B02-lever-cheese-press.glb",
+    "triangles": 408,
+    "bytes": 117516,
+    "images": 10,
+    "sha256": "e7d19b115c59de5ca0f9bb85fa5162b299debb6373407166c9d39d11f8fb74b8",
+    "bbox": [
+      1.0241689682006836,
+      0.46399998664855957,
+      0.6637580394744873
+    ],
+    "reimport": true
+  },
+  {
+    "id": "B03",
+    "name": "Сито для творога",
+    "role": "dairy-straining",
+    "source": "new",
+    "file": "B03-curd-strainer.glb",
+    "triangles": 728,
+    "bytes": 109920,
+    "images": 6,
+    "sha256": "53681bd359823940c090dc085edf75a4caefae357e8badd09e2703c7dcd2bea0",
+    "bbox": [
+      0.3867838382720947,
+      0.5111933946609497,
+      0.11898816376924515
+    ],
+    "reimport": true
+  },
+  {
+    "id": "B04",
+    "name": "Решётка для сырной головки",
+    "role": "dairy-draining",
+    "source": "new",
+    "file": "B04-cheese-draining-board.glb",
+    "triangles": 228,
+    "bytes": 47056,
+    "images": 4,
+    "sha256": "6f04c3ebf8c10825f54f5d3ea4e9e39682b11310f903060547a847c36a613d51",
+    "bbox": [
+      0.5123249888420105,
+      0.4269999861717224,
+      0.11900000274181366
+    ],
+    "reimport": true
+  },
+  {
+    "id": "B05",
+    "name": "Форма для масла",
+    "role": "dairy-moulding",
+    "source": "new",
+    "file": "B05-butter-mould.glb",
+    "triangles": 158,
+    "bytes": 42444,
+    "images": 4,
+    "sha256": "53e05bd17e62a87a286432ced5b5d4a0616a30287decc6af02cb53dc2000d8e2",
+    "bbox": [
+      0.29362499713897705,
+      0.2879999876022339,
+      0.11550000309944153
+    ],
+    "reimport": true
+  },
+  {
+    "id": "B06",
+    "name": "Соломенный улей",
+    "role": "beekeeping-skep",
+    "source": "new",
+    "file": "B06-straw-bee-skep.glb",
+    "triangles": 1278,
+    "bytes": 151676,
+    "images": 6,
+    "sha256": "ca1df3997296de273b3fb6331efa625ad192f99f3e49e45fda467a52a4eeb44b",
+    "bbox": [
+      0.4972269535064697,
+      0.5815188884735107,
+      0.49206921458244324
+    ],
+    "reimport": true
+  },
+  {
+    "id": "B07",
+    "name": "Ручное веретено",
+    "role": "textile-spinning",
+    "source": "new",
+    "file": "B07-drop-spindle.glb",
+    "triangles": 356,
+    "bytes": 79464,
+    "images": 6,
+    "sha256": "f12b39564f5e9321ec1d597a1db3970efa83c7559ea439d63b64704915e7f9a9",
+    "bbox": [
+      0.14829686284065247,
+      0.1493634581565857,
+      0.3747529983520508
+    ],
+    "reimport": true
+  },
+  {
+    "id": "B08",
+    "name": "Стоячая кудельница",
+    "role": "textile-fibre-holding",
+    "source": "new",
+    "file": "B08-standing-distaff.glb",
+    "triangles": 708,
+    "bytes": 121376,
+    "images": 8,
+    "sha256": "3849cfd81f912bfbb247ff331011addd6cca43a086ce550d7a74bc75061db389",
+    "bbox": [
+      0.35993021726608276,
+      0.3597780764102936,
+      0.8399999737739563
+    ],
+    "reimport": true
+  },
+  {
+    "id": "B09",
+    "name": "Вертикальный ткацкий станок",
+    "role": "textile-weaving",
+    "source": "new",
+    "file": "B09-upright-loom.glb",
+    "triangles": 864,
+    "bytes": 162004,
+    "images": 10,
+    "sha256": "a6082625f6ab859ab47c4bc4c5e68172b1ef763132c2f6ec1ea048057fbcb683",
+    "bbox": [
+      1.0534000396728516,
+      0.46111881732940674,
+      1.4256010055541992
+    ],
+    "reimport": true
+  },
+  {
+    "id": "B10",
+    "name": "Гребень для шерсти",
+    "role": "textile-combing",
+    "source": "new",
+    "file": "B10-wool-comb.glb",
+    "triangles": 424,
+    "bytes": 70480,
+    "images": 4,
+    "sha256": "d28db44a6e3a26022d35512dbff99a59d2076a28caab9b1809ac98cb2499d3f8",
+    "bbox": [
+      0.33412501215934753,
+      0.3338378071784973,
+      0.17358484864234924
+    ],
+    "reimport": true
+  },
+  {
+    "id": "B11",
+    "name": "Игольник",
+    "role": "textile-needle-storage",
+    "source": "new",
+    "file": "B11-needle-case.glb",
+    "triangles": 622,
+    "bytes": 108420,
+    "images": 8,
+    "sha256": "8cb85906d6a587fa1ab1cc2aee8d1db83396ad507b153f606c1769ebc353ee7d",
+    "bbox": [
+      0.11800527572631836,
+      0.08457496762275696,
+      0.22654615342617035
+    ],
+    "reimport": true
+  },
+  {
+    "id": "B12",
+    "name": "Подставка для ткацких грузиков",
+    "role": "textile-weight-storage",
+    "source": "new",
+    "file": "B12-warp-weight-keeper.glb",
+    "triangles": 440,
+    "bytes": 99448,
+    "images": 8,
+    "sha256": "d2721bcf12bb0eca4da2f6e33b4c44ff058503ba65aa05a5a5612a04e324af40",
+    "bbox": [
+      0.4059999883174896,
+      0.1809999942779541,
+      0.20187672972679138
+    ],
+    "reimport": true
+  }
+]
