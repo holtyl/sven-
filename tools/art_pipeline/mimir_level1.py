@@ -4,7 +4,6 @@ from pathlib import Path
 from mathutils import Vector
 from math import sin,cos,pi,sqrt
 out=Path(os.environ.get("SVEN_OUT",str(Path(__file__).resolve().parents[2]/"assets/art-library/staging/sven-house/mimir-level1")))
-out.mkdir(parents=True,exist_ok=True)
 bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False)
 bpy.context.preferences.filepaths.save_version=0
 N=256
@@ -349,31 +348,34 @@ def light(name,loc,power,size,col):
 def save_view(scene,cam,loc,scale,res,folder,name,z=1.35):
  cam.location=loc;cam.rotation_euler=(Vector((0,0,z))-cam.location).to_track_quat("-Z","Y").to_euler();cam.data.ortho_scale=scale
  scene.render.resolution_x=scene.render.resolution_y=res;scene.render.filepath=str(folder/(name+".png"));bpy.ops.render.render(write_still=True)
-report=[]
-for index,preset in enumerate(variants):
- if os.getenv("SVEN_ONLY") and os.getenv("SVEN_ONLY")!=preset[0]:continue
- rng=random.Random(865+index*151)
- bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False)
- name=preset[0]; folder=out/name;folder.mkdir(exist_ok=True)
- b=Builder();cottage(b,preset);o=b.obj(name)
- o["level"]=1;o["status"]="art-direction candidate, not production"
- bpy.ops.object.select_all(action="DESELECT");o.select_set(True);bpy.context.view_layer.objects.active=o
- o.data.calc_loop_triangles();count=len(o.data.loop_triangles)
- bpy.ops.export_scene.gltf(filepath=str(folder/(name+".glb")),export_format="GLB",use_selection=True,export_image_format="JPEG",export_jpeg_quality=88,export_extras=True,export_vertex_color="ACTIVE",export_all_vertex_colors=False)
- data=(folder/(name+".glb")).stat()
- print("COTTAGE",name,count,data.st_size,flush=True)
- if count>12000 or data.st_size>8000000:raise RuntimeError("Project budget exceeded")
- report.append(dict(name=name,triangles=count,bytes=data.st_size,dimensions=[round(x,3) for x in o.dimensions],budget_pass=True))
- sc=bpy.context.scene;sc.render.engine="CYCLES";sc.cycles.samples=int(os.getenv("SVEN_SAMPLES","24"));sc.cycles.use_denoising=False
- sc.world.color=(.25,.25,.28)
- sc.view_settings.view_transform="AgX"
- sc.render.image_settings.file_format="PNG";sc.render.image_settings.color_mode="RGB";sc.render.resolution_percentage=100
- rng=random.Random(217);yard()
- light("Warm afternoon",(-4,-5,8),1450,5,(1,.87,.72));light("Blue sky",(6,-1,7),950,7,(.74,.85,1));light("Soft rim",(-2,6,5),1150,5,(1,.83,.62));light("Front bounce",(1,-7,3.4),440,7,(1,.94,.79))
- bpy.ops.object.camera_add();cam=bpy.context.object;sc.camera=cam;cam.data.type="ORTHO"
- if index==0 and os.getenv("SVEN_BLEND"):bpy.ops.wm.save_as_mainfile(filepath=str(folder/(name+".blend")),compress=True)
- save_view(sc,cam,(7.8,-9.8,8),7.16,576,folder,name+"_game")
- if not os.getenv("SVEN_QUICK"):
-  save_view(sc,cam,(1.7,-10,3.4),6.15,382,folder,name+"_front")
-  save_view(sc,cam,(-7,10,7),7.16,382,folder,name+"_back")
-(out/"geometry.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
+if __name__ == "__main__":
+ out.mkdir(parents=True,exist_ok=True)
+ report=[]
+ for index,preset in enumerate(variants):
+  if os.getenv("SVEN_ONLY") and os.getenv("SVEN_ONLY")!=preset[0]:continue
+  rng=random.Random(865+index*151)
+  bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False)
+  name=preset[0]; folder=out/name;folder.mkdir(exist_ok=True)
+  b=Builder();cottage(b,preset);o=b.obj(name)
+  o["level"]=1;o["status"]="art-direction candidate, not production"
+  bpy.ops.object.select_all(action="DESELECT");o.select_set(True);bpy.context.view_layer.objects.active=o
+  o.data.calc_loop_triangles();count=len(o.data.loop_triangles)
+  bpy.ops.export_scene.gltf(filepath=str(folder/(name+".glb")),export_format="GLB",use_selection=True,export_image_format="JPEG",export_jpeg_quality=88,export_extras=True,export_vertex_color="ACTIVE",export_all_vertex_colors=False)
+  data=(folder/(name+".glb")).stat()
+  print("COTTAGE",name,count,data.st_size,flush=True)
+  if count>12000 or data.st_size>8000000:raise RuntimeError("Project budget exceeded")
+  report.append(dict(name=name,triangles=count,bytes=data.st_size,dimensions=[round(x,3) for x in o.dimensions],budget_pass=True))
+  sc=bpy.context.scene;sc.render.engine="CYCLES";sc.cycles.samples=int(os.getenv("SVEN_SAMPLES","24"));sc.cycles.use_denoising=False
+  sc.world.color=(.25,.25,.28)
+  sc.view_settings.view_transform="AgX"
+  sc.render.image_settings.file_format="PNG";sc.render.image_settings.color_mode="RGB";sc.render.resolution_percentage=100
+  rng=random.Random(217);yard()
+  light("Warm afternoon",(-4,-5,8),1450,5,(1,.87,.72));light("Blue sky",(6,-1,7),950,7,(.74,.85,1));light("Soft rim",(-2,6,5),1150,5,(1,.83,.62));light("Front bounce",(1,-7,3.4),440,7,(1,.94,.79))
+  bpy.ops.object.camera_add();cam=bpy.context.object;sc.camera=cam;cam.data.type="ORTHO"
+  if index==0 and os.getenv("SVEN_BLEND"):bpy.ops.wm.save_as_mainfile(filepath=str(folder/(name+".blend")),compress=True)
+  save_view(sc,cam,(7.8,-9.8,8),7.16,576,folder,name+"_game")
+  if not os.getenv("SVEN_QUICK"):
+   save_view(sc,cam,(1.7,-10,3.4),6.15,382,folder,name+"_front")
+   save_view(sc,cam,(-7,10,7),7.16,382,folder,name+"_back")
+ (out/"geometry.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
+ 

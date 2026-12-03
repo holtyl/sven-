@@ -1,0 +1,9 @@
+{
+  "triangles": 11870,
+  "bytes": 1113028,
+  "primitives": 9,
+  "embedded_maps": 11,
+  "glb_roundtrip": true,
+  "browser": "not tested",
+  "ios": "not tested"
+}
