@@ -2,8 +2,8 @@
    crop phase timings and sow/reap rules are unchanged. */
 window.startFarm2D=async function(){
  if(document.documentElement.dataset.svenReady)return;
- const data=await fetch('./assets/visual-v18/farm-projection-06.json').then(r=>{if(!r.ok)throw Error('нет карты грядок');return r.json()});
- const pict=new Image();pict.src='./assets/visual-v18/farm-visual-06.jpg';await pict.decode();
+ const data=await fetch('./assets/visual-v18/farm-projection-07.json').then(r=>{if(!r.ok)throw Error('нет карты грядок');return r.json()});
+ const pict=new Image();pict.src='./assets/visual-v18/farm-visual-07.jpg';await pict.decode();
  const by=s=>document.querySelector(s),info=by('#info'),pbutton=by('#plant'),hud=by('#hint');
  const stage=document.createElement('div');stage.id='farm-2d-stage';
  stage.style.cssText='position:fixed;left:0;right:0;overflow:hidden;background:#20271a;touch-action:none;overscroll-behavior:none';

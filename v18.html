@@ -14,7 +14,7 @@ footer button.active{background:#806635;border-color:#ebc76a;color:#fff2cb}
 #status{top:calc(84px + env(safe-area-inset-top));font:14px system-ui;color:#f4e6c3;text-shadow:0 1px 5px #14160e;z-index:3}
 #hint{bottom:calc(65px + env(safe-area-inset-bottom));margin:auto;max-width:360px;font:13px system-ui;color:#f4e6c3;background:#21261bdd;border:1px solid #ae93564d}
 @media(max-width:370px){footer{gap:3px;padding-inline:5px}footer button{padding:7px 5px;min-width:33px}h1{font-size:18px}}
-</style><header><h1>Земля Свена <small>ТЕСТ ГРАФИКИ · 06</small></h1><small>Стартовая ферма · Урожай: <span id='count'>0</span></small></header><div id="status">Загрузка стартовой фермы…</div><section id='info'><strong id='objectName'></strong><p id='objectDesc'></p><button id='plant' hidden>Посадить</button> <button id='closeInfo'>Закрыть</button></section><div id='hint'>Выбери посев или сбор</div><footer><button id="minus" aria-label="Отдалить">−</button><button id="home" aria-label="Вернуть ракурс">⌂</button><button id="sow">🌾 Посев</button><button id="reap">Сбор</button><button id="plus" aria-label="Приблизить">+</button><button id="full" aria-label="Полный экран">⛶</button></footer><script src='assets/visual-v18/farm-2d.js?v=6'></script><script>
+</style><header><h1>Земля Свена <small>ТЕСТ ГРАФИКИ · 07</small></h1><small>Стартовая ферма · Урожай: <span id='count'>0</span></small></header><div id="status">Загрузка стартовой фермы…</div><section id='info'><strong id='objectName'></strong><p id='objectDesc'></p><button id='plant' hidden>Посадить</button> <button id='closeInfo'>Закрыть</button></section><div id='hint'>Выбери посев или сбор</div><footer><button id="minus" aria-label="Отдалить">−</button><button id="home" aria-label="Вернуть ракурс">⌂</button><button id="sow">🌾 Посев</button><button id="reap">Сбор</button><button id="plus" aria-label="Приблизить">+</button><button id="full" aria-label="Полный экран">⛶</button></footer><script src='assets/visual-v18/farm-2d.js?v=7'></script><script>
 (async()=>{let pendingRenderer;try{if(new URLSearchParams(location.search).get('mode')==='2d'){await window.startFarm2D();return;}const T=await import('./vendor/three.module.js'); const { GLTFLoader }=await import('./assets/visual-v18/GLTFLoader.js');
 const scene=new T.Scene();scene.background=new T.Color(0x839d94);scene.fog=new T.FogExp2(0x839d94,.018);
 const mobile=matchMedia('(pointer:coarse)').matches||innerWidth<800;
@@ -110,7 +110,7 @@ async function loadApprovedHouse(){
 const approvedHouse=await loadApprovedHouse();
 main.rotation.y=-Math.PI/2; main.add(approvedHouse.scene);
 approvedHouse.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
-const showRoom={version:'v18-visual-06',house:'mimir_log_rune_entry',plots:15,walk:svenWalkEdit,houseGrade:-.078};
+const showRoom={version:'v18-visual-07',house:'mimir_log_rune_entry',plots:15,walk:svenWalkEdit,houseGrade:-.078};
 let barn=groupAt(4.35,0,-1.9,scene);barn.userData.pick='Амбар';barn.userData.entrance=[0,0,1.55];board(barn,0,.075,1.47,1.28,.15,.36,am('wood_dark'));
 masonry(barn,0,.01,0,2.7,2.55,.23);for(let i=0;i<17;i++){let x=-1.28+i*.16;for(let s of [-1,1])board(barn,x,.57,s*1.24,.155,.86,.12,am('planks',0xb49a78))}
 for(let s of [-1,1])for(let i=0;i<16;i++)board(barn,s*1.3,.48,-1.2+i*.16,.12,.68,.155,am('planks',0xb49a78));
@@ -264,7 +264,7 @@ for(let [x,z,size] of [[-8.1,-2.7,.22],[-7.7,-2.98,.14],[-6.9,5.9,.17],[-7.3,6.0
 for(let [x,z] of [[-6,-3],[-6,6],[7,-3],[6,7],[-4,8]])fern(x,z);
 // Soft drifting chimney smoke, using a shared procedural alpha sprite
 const smokeCanvas=document.createElement('canvas');smokeCanvas.width=smokeCanvas.height=64;const sc=smokeCanvas.getContext('2d'),sg=sc.createRadialGradient(32,32,2,32,32,30);sg.addColorStop(0,'rgba(225,230,222,.8)');sg.addColorStop(.45,'rgba(225,230,222,.35)');sg.addColorStop(1,'rgba(225,230,222,0)');sc.fillStyle=sg;sc.fillRect(0,0,64,64);const smokeTex=new T.CanvasTexture(smokeCanvas),smoke=[];for(let i=0;i<9;i++){let s=new T.Sprite(new T.SpriteMaterial({map:smokeTex,transparent:true,depthWrite:false,opacity:.25}));scene.add(s);smoke.push(s)}
-// Quiet short grass on a jittered regular lattice; no isolated patches or shadow-speckles.
+// Continuous meadow with graduated taller blades along paths and the forest edge.
 {
  const geo=new T.BufferGeometry(),xyz=[],faceColors=[];
  const base=new T.Color(0x879a60),tip=new T.Color(0xa8b67b);
@@ -308,7 +308,7 @@ const smokeCanvas=document.createElement('canvas');smokeCanvas.width=smokeCanvas
  }
  // Slight per-cell offset removes repetitive diagonals without grouping the
  // clumps into discrete swaths. Near the field/path footprints, the grass ends at the actual edge.
- const step=mobile?1.12:.92,dirs=Math.ceil(22/step),rows=Math.ceil(21/step),candidates=[];
+ const step=mobile?1.02:.87,dirs=Math.ceil(22/step),rows=Math.ceil(21/step),candidates=[];
  for(let row=0;row<rows;row++)for(let col=0;col<dirs;col++){
   const x=-11+(col+((row&1)?.85:.35)+(roll()-.5)*.53)*step;
   const z=-10.5+(row+.45+(roll()-.5)*.55)*step;
@@ -321,12 +321,20 @@ const smokeCanvas=document.createElement('canvas');smokeCanvas.width=smokeCanvas
  // Keep an even density across the entire area if device budget needs a trim.
  candidates.sort((a,b)=>a[5]-b[5]);
  for(const [x,z,shape,angle,glint] of candidates.slice(0,budget)){
-  const posture=.74+.34*shape;
+  const fade=(v,a,b)=>{let k=Math.max(0,Math.min(1,(v-a)/(b-a)));return k*k*(3-2*k)};
+  const roadDist=dist(x,z,-10.5,2.02,9.2,1.88)-.65;
+  const verge=fade(roadDist,.06,.30)*(1-fade(roadDist,.63,1.53));
+  const treeMargin=Math.min(dist(x,z,-9.7,-3.04,-4.7,-3.8),dist(x,z,-4.7,-3.8,-1.4,-5.31),
+    dist(x,z,-1.4,-5.31,4.25,-4.83),dist(x,z,4.25,-4.83,8.6,-2.95));
+  const forest=1-fade(treeMargin,.26,2.22);
+  const clearance=fade(Math.hypot(x+1.98,z-2.6),.47,1.05)*fade(Math.hypot(x-2.45,z-.65),.75,1.65);
+  const fringe=Math.max(verge*.90,forest*.91)*clearance*(.79+.11*Math.sin(x*.92-z*.73)+.07*Math.cos(x*1.28+z*.51));
+  const posture=.78+.31*shape;
   const outer=Math.max(0,Math.min(1,(Math.hypot(x,z)-4.8)/7));
   ob.position.set(x,elevation(x,z)-.001,z);ob.rotation.y=angle*6.283;
-  ob.scale.set(posture*(.94+.08*glint),posture,posture);ob.updateMatrix();
+  ob.scale.set(posture*(.99+.08*glint+.29*fringe),posture*(1.04+1.25*fringe),posture*(1+.18*fringe));ob.updateMatrix();
   grass.setMatrixAt(count,ob.matrix);
-  tone.lerpColors(muted,lit,.46+.13*outer+.14*(glint-.5));
+  tone.lerpColors(muted,lit,.42+.13*outer+.11*fringe+.12*(glint-.5));
   grass.setColorAt(count,tone);count++;
  }
  grass.count=count;grass.instanceMatrix.needsUpdate=true;if(grass.instanceColor)grass.instanceColor.needsUpdate=true;

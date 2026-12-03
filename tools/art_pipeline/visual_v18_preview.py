@@ -191,6 +191,42 @@ for j in range(176):
    if covered(X,Y) or road(X,Y)>.34:continue
    blade(X,Y,elevation(X,Y)-.012,H,L,rng.uniform(.008,.013),a0+n*2.38,
          greens[rng.randrange(len(greens))])
+# Blend the tall arcing blades of 05 into the short turf of 06.
+# All verges are continuous distance fields, tapered both ways, with no
+# independent randomly painted grass islands. The low turf remains beneath.
+saved_rng_state=rng.getstate()
+rng.seed(52793)
+verge_palette=[(.122,.204,.051),(.133,.222,.050),(.115,.192,.047),
+               (.129,.214,.054),(.148,.232,.062)]
+forest_edge=[((-9.8,3.10),(-4.7,3.8)),((-4.7,3.8),(-1.4,5.32)),
+             ((-1.4,5.32),(4.25,4.83)),((4.25,4.83),(8.6,2.95))]
+main_road=segments[:3]
+for j in range(111):
+ for i in range(136):
+  x=-12.7+i*.188+rng.uniform(-.086,.086);y=-11.1+j*.184+rng.uniform(-.084,.084)
+  if covered(x,y) or road(x,y)>.29:continue
+  d=min(dseg(x,y,a,c)-w for a,c,w in main_road)
+  fringe=decay(d,.12,.39)*(1-decay(d,.68,1.56))
+  treeline=1-decay(min(dseg(x,y,a,c) for a,c in forest_edge),.29,2.18)
+  # Gentle long variation without broken rings; away from these edges
+  # a thinner middle layer still connects the higher growth to the yard.
+  flutter=.77+.11*sin(x*.92+y*.73)+.08*cos(x*1.28-y*.51)
+  drift=min(1,max(fringe*.92,treeline*.92)*flutter)
+  # The farm entrance and well remain legible. No blades cross their footprint.
+  clearance=decay(math.hypot(x+1.98,y+2.6),.46,1.04)*decay(math.hypot(x-2.45,y+.65),.72,1.64)
+  drift*=clearance
+  edge_fade=1-decay(max(abs(x)-9.75,abs(y)-8.9),0,3.1)
+  if rng.random()>(.10+.67*drift)*edge_fade:continue
+  a0=rng.random()*2*pi
+  h=(.132+.26*drift)*rng.uniform(.78,1.20)
+  n=(3 if drift>.32 else 2)+int(rng.random()>.55)
+  for k in range(n):
+   an=a0+k*2.39+rng.uniform(-.13,.13)
+   X=x+rng.uniform(-.071,.071);Y=y+rng.uniform(-.071,.071)
+   if covered(X,Y) or road(X,Y)>.32:continue
+   blade(X,Y,elevation(X,Y)-.018,h*rng.uniform(.76,1.32),h*rng.uniform(.54,1.20),
+         rng.uniform(.009,.016),an,verge_palette[rng.randrange(len(verge_palette))])
+rng.setstate(saved_rng_state)
 gm=bpy.data.meshes.new('Swept meadow grasses');gm.from_pydata(verts,[],quads);gm.update()
 for f in gm.polygons:f.use_smooth=True
 l=gm.color_attributes.new(name='Blade tint',type='FLOAT_COLOR',domain='POINT')
@@ -262,5 +298,5 @@ for i in range(5):
   marks=[project(X,Y,bed_level(X,Y)+.004) for X in [x+(k-1.5)*furrow_pitch for k in range(4)] for Y in [y+(l-1)/3 for l in range(3)]]
   plots.append({'poly':poly,'stems':marks})
 out=Path(os.getenv('SVEN_VISUAL_OUT','dist/assets'));out.mkdir(parents=True,exist_ok=True)
-(out/'farm-projection-06.json').write_text(json.dumps({'width':1000,'height':1190,'plots':plots,'house':project(-1,2,1.2)},separators=(',',':')))
-sc.render.filepath=str((out/'farm-visual-06.jpg').resolve());bpy.ops.render.render(write_still=True)
+(out/'farm-projection-07.json').write_text(json.dumps({'width':1000,'height':1190,'plots':plots,'house':project(-1,2,1.2)},separators=(',',':')))
+sc.render.filepath=str((out/'farm-visual-07.jpg').resolve());bpy.ops.render.render(write_still=True)
