@@ -1,6 +1,7 @@
 """Coastal forms for the Sven building kit (front faces negative Y)."""
 from math import sin, cos, pi
-from mimir_building_kit import shell, roof, stone_base, wood, dark, stone, straw, iron, moss, cloth, tar, bark, line, deck
+from mimir_building_kit import m, shell, roof, stone_base, wood, dark, stone, straw, iron, moss, cloth, tar, bark, line, deck
+from mimir_farm_materials import make
 
 def beam(b,a,c,r=.06,mat=dark,n=8):
     line(b,a,c,r,mat,n)
@@ -54,6 +55,66 @@ def verge_mark(b,x,y,z,scale=1.0,contrast=.71):
         for a,c in zip(coords,coords[1:]+coords[:1]):
             b.stick(a,c,.007*scale,.0067*scale,tar,contrast,4)
 
+def fish_string(b,wall_y):
+    # Pegs are mortised into the front wall and end in visible tied rope loops.
+    y=wall_y-.236
+    xa,xb=.19,1.085
+    for x in (xa,xb):
+        beam(b,(x,wall_y+.042,1.387),(x,y-.036,1.394),.039,dark,7)
+        for u in (-.015,.015):
+            beam(b,(x+u,y-.012,1.366),(x+u,y-.008,1.419),.012,cloth,5)
+    def zz(t):
+        return 1.392-.058*sin(pi*t)
+    for i in range(12):
+        a,c=i/12,(i+1)/12
+        beam(b,(xa+(xb-xa)*a,y,zz(a)),(xa+(xb-xa)*c,y,zz(c)),.013,cloth,5)
+    mi=next((i for i,mat in enumerate(m.mats) if mat.name=='Fish | salt-cured warm silver'),None)
+    if mi is None:
+        mi=len(m.mats)
+        m.mats.append(make('Fish | salt-cured warm silver','soapstone',(.427,.359,.262),411,.93))
+    for t,L,lean,turn,tone,drop in (
+        (.19,.306,-.09,-.17,.87,.094),
+        (.50,.378,.08,.24,1.0,.079),
+        (.81,.326,-.07,-.31,.95,.107),
+    ):
+        X,Z=xa+(xb-xa)*t,zz(t)-drop
+        cy,sy=cos(turn),sin(turn)
+        def P(u,v,z):
+            return (X+u*cy-v*sy+lean*z*L,y+u*sy+v*cy,Z-z*L)
+        # Tail loop wraps the scaled peduncle; two angled cord legs reach the main rope.
+        for u in (-.012,.012):
+            beam(b,(X+u*.24,y,zz(t)+.009),P(u,-.006,.037),.008,cloth,5)
+        # Thickened, angular dried fillet: compressed profile, forked caudal fin,
+        # dorsal triangle, side fin and a tapered head with little inset eye marks.
+        stations=[(0,.029,.039),(.14,.077,.079),(.36,.154,.084),(.59,.181,.084),(.77,.139,.064),(.91,.073,.047),(1.0,.023,.021)]
+        rings=[]
+        for z,w,d in stations:
+            rings.append([P(w*L*cos(k*pi/3),d*L*sin(k*pi/3),z) for k in range(6)])
+        for j in range(len(rings)-1):
+            for k in range(6):
+                u=(k+1)%6
+                b.q([rings[j][k],rings[j][u],rings[j+1][u],rings[j+1][k]],mi,tone*(.78 if k in (0,5) else .99),
+                    [(k/6,j/6),((k+1)/6,j/6),((k+1)/6,(j+1)/6),(k/6,(j+1)/6)],True)
+        b.add(rings[0],tuple(range(6)),mi,tone*.79,[(.5+.42*cos(k*pi/3),.5+.42*sin(k*pi/3)) for k in range(6)])
+        b.add(rings[-1],tuple(reversed(range(6))),mi,tone*.90,[(.5+.42*cos(k*pi/3),.5+.42*sin(k*pi/3)) for k in range(6)])
+        def fin(points,shade):
+            front=[P(u*L,-.013*L,z) for u,z in points]
+            back=[P(u*L,.010*L,z) for u,z in points]
+            for side,verts in ((1,front),(-1,back)):
+                b.add(verts,(0,1,2) if side>0 else (2,1,0),mi,shade)
+        fin([(0,.05),(-.16,-.197),(0,-.120)],tone*.81)
+        fin([(0,.05),(0,-.120),(.16,-.197)],tone*.78)
+        fin([(.137,.31),(.254,.43),(.171,.59)],tone*.73)
+        fin([(-.139,.43),(-.221,.55),(-.164,.64)],tone*.83)
+        fin([(-.03,.58),(-.149,.74),(-.011,.72)],tone*.85)
+        # Small eye and gill accents on the visible face, not shiny painted dots.
+        for side in (-1,1):
+            e=P(-.045*L,side*.045*L,.82)
+            b.rock(e,(.018,.012,.018),tar,.79)
+            g0=P(.028*L,side*.084*L,.675)
+            g1=P(.051*L,side*.067*L,.770)
+            beam(b,g0,g1,.0041,tar,4)
+
 def fisherman(b):
     w,d=2.37,3.21
     shell(b,w,d,1.81,1.04,wall=wood,roofmat=straw,door=-.39,window=True,base=.305,over=.285,steps=False)
@@ -65,6 +126,7 @@ def fisherman(b):
             beam(b,(x,y,.092),(x,y,.251),.066,dark,8)
     steps(b,-.40,y0-.59,1.07,2)
     verge_mark(b,-.39,-d/2-.088,1.694)
+    fish_string(b,-d/2)
     wooden_crate(b,.67,y0-.092,.335)
     coil(b,.969,y0+.236,.345,.127)
     # A freestanding airing rack standing on two low sockets, neither attached to the
@@ -102,7 +164,13 @@ def fisherman(b):
 
 def seahouse(b):
     w,d=3.00,2.48
-    shell(b,w,d,1.64,.79,wall=dark,roofmat=straw,door=.40,window=True,base=.330,over=.20,steps=False,front_window=(-.90,.49))
+    # Same board geometry; a local washed honey-oak color leaves joinery and
+    # roof slate untouched. Do not recolor any other building.
+    warm=next((i for i,mat in enumerate(m.mats) if mat.name=='Oak | salt-weathered honey boards'),None)
+    if warm is None:
+        warm=len(m.mats)
+        m.mats.append(m.textured('Oak | salt-weathered honey boards','wood',(.322,.225,.154)))
+    shell(b,w,d,1.64,.79,wall=warm,roofmat=straw,door=.40,window=True,base=.330,over=.20,steps=False,front_window=(-.90,.49))
     # Low house sits on a continuous two-course plinth, with no exterior pile against its wall.
     y0=-d/2-.239
     deck(b,.41,y0,1.22,.52,.354,wood)

@@ -162,82 +162,113 @@ def dairy(b):
     moss_at(b,[(-.91,-2.331,0),(1.31,-2.155,pi/2),(1.44,1.91,pi/2),(-1.45,.77,pi/2)])
 
 def smithy(b):
-    """Stone hearth and dark, open work bay, built for ordinary village tools."""
-    # Rear service room with blackened plank wall; the front work area is open.
-    shell(b,2.74,2.62,1.94,.98,wall=tar,roofmat=straw,door=0.0,
-          window=False,base=.304,over=.23,steps=False)
-    chimney(b,.744,-1.91,1.72,2.897,.661,.634,.69)
-    for x in (-1.225,1.225):
-        pier(b,x,-2.961,.375,.259)
-        pole(b,(x,-2.961,.225),(x,-2.961,1.624),.101,dark)
-        pole(b,(x,-2.961,1.234),(x*.67,-2.961,1.601),.063,dark)
-    P(b,0,-2.961,1.604,2.63,.158,.151,dark,.894,grain=0)
-    for k in (-1,1):
-        P(b,k*1.23,-2.142,1.622,.151,1.79,.152,dark,.87,grain=1)
-    for k in (-1,1):
-        roofskin(b,0,k*1.429,-3.178,-1.371,2.437,1.680,17,.908)
-        pole(b,(0,-3.18,2.401),(k*1.429,-3.18,1.631),.049,dark)
-    pole(b,(0,-3.187,2.501),(0,-1.361,2.501),.050,straw)
-    # Sheltered modest soot lip under the forge eave, not a patch on the roof.
-    P(b,-.671,-3.03,1.603,.305,.039,.154,wood,.85,grain=0)
-    ring_at(b,-.667,-3.057,1.580,.047)
-    # Individual flat hearth pavers instead of raised, floating platform.
-    for i in range(6):
-        for j in range(3):
-            x=(i-2.5)*.452+.024*sin(j+i*7)
-            y=-2.88+j*.528+.018*cos(i*5+j)
-            b.rock((x,y,.106),(.53,.65,.146),stone,.59+.12*sin(i*3+j))
-    # Open firebox below the stack, with real dark cavity around its coal bed.
-    v0=len(b.v)
-    P(b,.75,-1.66,.29,.84,.56,.29,stone,.70)
-    P(b,.75,-1.58,.616,.79,.39,.095,stone,.62)
-    for x in (.42,1.08):
-        P(b,x,-1.69,.48,.22,.47,.32,stone,.66)
-    P(b,.75,-1.475,.484,.55,.078,.246,stone,.54)
-    # Sloped stone hood leads directly from the firebox into the above-roof stack.
-    for x in (.475,1.025):
-        P(b,x,-1.70,.954,.17,.44,.73,stone,.61)
+    """A small smith's store and a fully uncovered, round village forge hearth."""
+    shell(b,2.42,2.59,1.754,.866,wall=tar,roofmat=straw,door=-.51,
+          window=True,base=.293,over=.20,rear=True)
+    # Roof's closest edge is y=-1.495. The chimney stands entirely outside it.
+    cx,cy=.76,-2.845
+    coal=len(_m.mats)
+    _m.mats.append(_m.flat("Forge bed | cold charcoal and ash",(.08,.065,.052)))
+    ember=len(_m.mats)
+    heat=_m.flat("Forge bed | dim warm ember flecks",(.36,.10,.028))
+    node=heat.node_tree.nodes.get('Principled BSDF');node.inputs['Emission Color'].default_value=(1,.232,.037,1)
+    node.inputs['Emission Strength'].default_value=.46
+    _m.mats.append(heat)
+    # Irregular apron stones are sunk into grade, no separate floating platform.
+    for i in range(7):
+        for j in range(5):
+            x=-1.37+i*.436+.038*sin(i*3+j*6)
+            y=-3.807+j*.472+.057*sin(i*j+1.8)
+            if (i,j) in ((0,0),(0,4),(6,4),(5,4),(6,0)):continue
+            b.rock((x,y,.09),(.455+.038*cos(j*3),.484,.107+.013*sin(i+j)),stone,.76+.13*sin(i*2.4+j*.73))
+    # The lower course is round, with the higher inner bed retaining wall open to the work apron.
+    for j in range(13):
+        a=(j+.12)*2*pi/13
+        b.rock((cx+.611*cos(a),cy+.611*sin(a),.208),
+               (.386,.383,.326),stone,.77+.107*cos(j*2))
+    for i in range(11):
+        a=pi*.18+i*pi*.165
+        # The front-most lip is deliberately lower than the taller rear stonework.
+        z=.426+.036*sin(a)
+        b.rock((cx+.603*cos(a),cy+.603*sin(a),z),
+               (.338,.297,.210+.028*sin(i*2)),stone,.78+.13*sin(i*2.9))
+    # Open charcoal basin has deep texture and irregular warm glints (scenery only).
+    b.stick((cx,cy,.244),(cx,cy,.371),.552,.565,coal,.89,22)
+    for j in range(34):
+        a=j*2.3999632
+        r=.49*((j+.6)/34)**.5
+        x=cx+r*cos(a);y=cy+r*sin(a)
+        z=.393+.019*sin(j*19.1)+.013*cos(j*2.2)
+        b.rock((x,y,z),(.094+.05*sin(j*3.1)**2,.096+.035*cos(j*2)**2,.080),coal,.61+.22*sin(j*2)**2)
+        if j%3==0 or j%8==0:
+            b.rock((x+.011,y-.017,z+.031),(.045+.023*cos(j*4)**2,.041,.020),ember,.68+.31*cos(j*2)**2)
+    # Broad stone rear chamber, with no cover over the fire bed. The squat open flue
+    # sits on the chamber's two arches; lower front is physically open to the basin.
+    back=cy+.610
     for j in range(5):
-        P(b,.76,-1.73,1.317+j*.111,.60-.022*j,.46-.019*j,.112,
-          stone,.61+.037*sin(j*1.6),taper=.022)
-    P(b,.76,-1.76,1.865,.46,.374,.314,stone,.60)
-    for j in range(6):
-        b.rock((.57+j*.073,-1.789+.04*cos(j*2),.449),(.11,.133,.073),iron,.63)
-    for i in range(v0,len(b.v)):
-        x,y,z=b.v[i];b.v[i]=(x,y-.167,z)
-    # Bench-mounted folded bellows and a real pipe through the hearth cheek.
-    for x in (.026,.382):
-        P(b,x,-1.959,.283,.094,.111,.419,dark,.86,grain=2)
-    P(b,.206,-1.956,.485,.425,.267,.065,dark,.91,grain=0)
-    for j in range(4):
-        P(b,.222+j*.011,-1.968,.526+j*.031,.392-j*.045,.219-j*.013,.047,tar,.78+.035*sin(2*j),taper=.14)
-    pole(b,(.216,-1.962,.65),(-.154,-2.020,.65),.028,bark)
-    pole(b,(.339,-1.973,.563),(.657,-1.958,.543),.029,iron)
-    # Low traditional smith's anvil profile, tied onto a flat wooden block.
-    x,y=-.15,-2.33
-    b.stick((x,y,.16),(x,y,.56),.227,.202,bark,.88,10)
-    P(b,x,y,.574,.43,.241,.079,iron,.88)
-    P(b,x,y,.670,.256,.191,.143,iron,.83,taper=-.23)
-    P(b,x+.016,y,.762,.465,.194,.08,iron,.90)
-    # A drawn-out horn and a modest narrower tail, facing along the front beam.
-    ps=[(x-.211,y-.093,.721),(x-.211,y+.091,.721),(x-.365,y,.749)]
-    b.add(ps,(0,1,2),iron,.83,[(0,0),(0,1),(1,.5)])
-    b.add([(x-.211,y+.090,.801),(x-.211,y-.093,.801),(x-.365,y,.749)],
-          (0,1,2),iron,.91,[(0,1),(0,0),(1,.5)])
-    b.add([ps[0],(x-.211,y-.093,.801),ps[2]],(0,1,2),iron,.87,[(0,0),(0,1),(1,.5)])
-    b.add([ps[1],ps[2],(x-.211,y+.091,.801)],(0,1,2),iron,.85,[(0,0),(1,.5),(0,1)])
-    P(b,-.98,-2.31,.342,.16,.14,.41,wood,.8,grain=2)
-    P(b,-.98,-2.31,.567,.39,.29,.07,dark,.86)
-
-    # Pegs and hanging smith's tongs ought to stay beneath the cover.
-    P(b,-.865,-1.395,1.095,.552,.113,.097,dark,.89,grain=0)
+        z=.263+.142*j
+        for k in range(3):
+            x=cx+(k-1)*.296+.029*sin(j*3.3+k)
+            P(b,x,back+.238,z,.317,.293,.146,stone,.67+.101*sin(j*3+k),yaw=.014*sin(k+j),taper=.029)
+        for side in (-1,1):
+            P(b,cx+side*(.417-.012*j),back-.019,z,.218,.363,.147,stone,
+              .67+.106*cos(j*2+side),yaw=side*.037,taper=.045)
+    # Individual lintel blocks reveal a dark arch mouth, rather than a solid chimney stuck above it.
+    for j in range(7):
+        a=.21+j*(pi-.42)/6
+        x=cx+.38*cos(a)
+        z=.691+.232*sin(a)
+        P(b,x,back-.199,z,.146,.234,.177,stone,.66+.103*cos(j*5),yaw=.027*sin(j),taper=.072)
+    # Low, broad taper in successive bonded courses, narrowing into a live hollow opening.
+    low,high=.846,1.917
+    for j in range(8):
+        t=j/7;z=low+(j+.5)*(high-low)/8
+        W=.93-.34*t;D=.638-.068*t
+        Y=back+.027
+        H=(high-low)/8-.001
+        for side in (-1,1):
+            # Full-height continuous front and back inward faces meet the open flue.
+            for k in (-1,1):
+                joint=.011*sin(j*1.82)
+                P(b,cx+k*(W*.25+.001)+joint,Y+side*(D*.5-.061),z,
+                  W*.5-.003,.129,H,stone,
+                  (.65 if j<3 else .84)+.07*sin(j*2.6+k*7+side*2),taper=.044)
+            P(b,cx+side*(W*.5-.071),Y,z,.143,D-.244,H,stone,.73+.088*cos(j*1.95+side),taper=.029)
+    top_y=back+.027
+    for side in (-1,1):
+        P(b,cx+side*.263,top_y,1.938,.126,.630,.085,stone,.91)
+        P(b,cx,top_y+side*.256,1.938,.414,.120,.085,stone,.92)
+    # Proud, readable iron work anvil on a split timber stump. Both are outside the roof.
+    x,y=-.724,-3.10
+    b.stick((x,y,.106),(x,y,.502),.232,.211,bark,.96,11)
+    f=P
+    f(b,x,y,.294,.390,.019,.066,iron,.81)
+    f(b,x,y,.520,.454,.281,.074,iron,.91)
+    f(b,x,y,.623,.267,.199,.148,iron,.94,taper=-.22)
+    f(b,x+.018,y,.715,.476,.204,.078,iron,1.0)
+    a0=(x-.219,y-.100,.686);a1=(x-.219,y+.101,.686)
+    b0=(x-.219,y-.100,.752);b1=(x-.219,y+.101,.752)
+    tip=(x-.383,y,.716)
+    for m,n,shade in ((a0,a1,.86),(a1,b1,.91),(b1,b0,.97),(b0,a0,.91)):
+        b.add([m,n,tip],(0,1,2),iron,shade,[(0,0),(0,1),(1,.5)])
+    # Low bench stocked with tongs and scraps, a water tub and a spare log.
+    for u in (-1.292,-.713):
+        for v in (-2.134,-2.415):
+            P(b,u,v,.270,.091,.093,.365,dark,.85,grain=2)
+    P(b,-1.002,-2.275,.484,.711,.408,.095,wood,.91,grain=0)
     for j in range(3):
-        x=-1.009+j*.151
-        pole(b,(x,-1.396,1.103),(x,-1.563,1.127),.022,wood)
-        ring_at(b,x,-1.550,.995,.038)
-        pole(b,(x-.018,-1.551,.964),(x-.047,-1.553,.806),.013,iron)
-        pole(b,(x+.018,-1.551,.964),(x+.046,-1.553,.811),.013,iron)
-    moss_at(b,[(-1.45,-2.902,0),(1.51,-2.905,0),(1.54,.84,pi/2),(-1.49,.20,pi/2)])
+        xx=-1.193+.173*j
+        pole(b,(xx,-2.35,.550),(xx+.131,-2.293,.544),.017,iron)
+        pole(b,(xx,-2.35,.550),(xx+.122,-2.393,.548),.014,iron)
+    for j in range(3):
+        b.rock((-1.287+.10*j,-2.183,.545),(.081,.060,.048),iron,.75+.06*j)
+    water_x,water_y=-1.354,-3.429
+    b.stick((water_x,water_y,.118),(water_x,water_y,.368),.185,.198,wood,.92,14)
+    b.stick((water_x,water_y,.234),(water_x,water_y,.273),.196,.197,iron,.88,14)
+    b.stick((water_x,water_y,.367),(water_x,water_y,.396),.187,.201,dark,.89,14)
+    b.stick((water_x,water_y,.396),(water_x,water_y,.399),.158,.159,coal,.88,14)
+    moss_at(b,[(-1.41,-1.20,pi/2),(1.39,.87,pi/2),(1.461,-2.056,pi/2),(-1.51,-2.941,pi/2)])
+    # Delivered GLB has no smoke, ignition or operation simulation.
 
 def carpenter(b):
     """Wood joinery room with deep lean-to and hand-cut plank stock."""

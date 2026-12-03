@@ -133,19 +133,81 @@ def hunter(b):
     """Squat cabin, short porch and a separate working hide frame."""
     w,d=2.22,2.52
     shell(b,w,d,1.63,.94,wall=wood,roofmat=straw,door=-.31,base=.30,over=.25,window=True,rear=False)
-    # The entrance belongs to the common shell; never add footing under a tread.
-    # Subdued V-incisions on the oak header, not bright painted lettering.
-    for j in range(6):
-        x=-.31+(j-2.5)*.102
-        for sign in (-1,1):
-            b.stick((x+sign*.043,-1.393,1.461),(x,-1.394,1.437),.006,.005,tar,.57,5)
-    # Under-eave peg with a small dried bundle. Wall-hook has a visible root.
-    b.stick((.512,-1.319,1.222),(.512,-1.442,1.235),.019,.013,dark,.87,7)
-    b.stick((.512,-1.43,1.227),(.512,-1.435,1.121),.008,.007,cloth,.82,5)
-    for j in range(6):
-        x=.512+.047*sin(j*2.4); y=-1.433+.032*cos(j*2.4); z=1.028+.040*sin(j*1.71)
-        b.stick((.512,-1.435,1.144),(x,y,z),.009,.005,moss,.72+.09*sin(j),5)
-        b.stick((x,y,z+.037),(x+.025*sin(j*4),y-.027,z-.015),.012,.004,moss,.65,5)
+    # Set a ceremonial-but-practical front entrance around the same grounded
+    # treads. The deep timber surround has recessed fields, not bright glyphs.
+    dx=-.31; wy=-d/2
+    for side in (-1,1):
+        x=dx+side*.469
+        b.prism((x,wy-.069,.875),(.163,.155,1.246),dark,.91,grain=2,taper=.045)
+        for k in range(2):
+            zz=.74+k*.25
+            for f in (-1,1):
+                A=(x+.037*f,wy-.147,zz)
+                B=(x,wy-.149,zz-.040*f)
+                b.stick(A,B,.0065,.0053,tar,.64,5)
+    # Deep segmented lintel: five diamond-shaped valleys milled into the face.
+    # Wide outer shoulders cover the ends of the spanning beam.
+    zlo,zhi=1.43,1.595; ya,yf,yc=wy-.010,wy-.182,wy-.168
+    b.prism((dx,ya-.018,(zlo+zhi)*.5),(1.103,.121,zhi-zlo),dark,.84,grain=0,taper=.04)
+    x0=dx-.552; lane=1.104/11
+    for j in range(11):
+        lo=x0+j*lane; hi=lo+lane
+        if j%2==0 or j in (0,10):
+            b.q([(lo,yf,zlo),(hi,yf,zlo),(hi,yf,zhi),(lo,yf,zhi)],dark,.91,[(j*.12,.2),((j+1)*.12,.2),((j+1)*.12,.8),(j*.12,.8)])
+        else:
+            P=((lo+hi)*.5,yf,zlo+.032); R=(hi-.011,yf,(zlo+zhi)*.5)
+            S=((lo+hi)*.5,yf,zhi-.031); L=(lo+.011,yf,(zlo+zhi)*.5)
+            C=((lo+hi)*.5,yc,(zlo+zhi)*.5)
+            u=j*.12; U=(j+1)*.12
+            b.q([(lo,yf,zlo),(hi,yf,zlo),R,P],dark,.91)
+            b.q([(hi,yf,zlo),(hi,yf,zhi),S,R],dark,.90)
+            b.q([(hi,yf,zhi),(lo,yf,zhi),L,S],dark,.89)
+            b.q([(lo,yf,zhi),(lo,yf,zlo),P,L],dark,.91)
+            for X,Y,shade in ((P,R,.60),(R,S,.71),(S,L,.75),(L,P,.62)):
+                b.add([X,Y,C],(0,1,2),tar,shade,[(u,.25),(U,.25),((u+U)/2,.73)])
+    for zz in (zlo,zhi):
+        b.q([(x0,ya,zz),(x0,yf,zz),(x0+1.104,yf,zz),(x0+1.104,ya,zz)],dark,.89,reverse=zz==zlo)
+    for x in (x0,x0+1.104):
+        b.q([(x,ya,zlo),(x,yf,zlo),(x,yf,zhi),(x,ya,zhi)],dark,.84,reverse=x==x0+1.104)
+    # Short projecting timber brow, supported by two full knee braces.
+    # It stops well before the existing lowest tread, leaving the route open.
+    for s in (-1,1):
+        x=dx+s*.466
+        b.stick((x,wy-.099,1.330),(x,wy-.342,1.598),.043,.039,dark,.84,7)
+    b.prism((dx,wy-.287,1.619),(1.18,.130,.085),dark,.90,grain=0)
+    for i in range(7):
+        x=dx+(i-3)*.165
+        b.q([(x-.081,wy-.372,1.656),(x+.081,wy-.372,1.656),
+             (x+.081,wy+.019,1.749),(x-.081,wy+.019,1.749)],tar,.95-.034*sin(i*1.7),
+            [(0,0),(0,.28),(1,.28),(1,0)])
+        b.q([(x-.081,wy-.372,1.656),(x-.081,wy-.368,1.616),
+             (x+.081,wy-.368,1.616),(x+.081,wy-.372,1.656)],dark,.84)
+    b.q([(dx-.576,wy+.014,1.703),(dx+.576,wy+.014,1.703),
+         (dx+.576,wy-.369,1.616),(dx-.576,wy-.369,1.616)],dark,.74)
+    # Two small wooden runners stored on a pegrail beside the entrance.
+    # Curved tips and wide, muted bindings make them identity details, not torches.
+    rc=.667
+    b.prism((rc,wy-.085,.952),(.473,.149,.097),dark,.79,grain=0)
+    for i in range(2):
+        x=rc+(-.079 if i==0 else .077)
+        span=1.17+(.046 if i else -.021)
+        qs=[(x-.035,wy-.162,.313),(x,wy-.176,.704),
+            (x+.035,wy-.183,1.122),(x+.046,wy-.198,.313+span-.08),
+            (x+.039,wy-.238,.313+span)]
+        for j,(a,c) in enumerate(zip(qs,qs[1:])):
+            w=.037 if j<3 else .032
+            L=(a[0]-w,a[1],a[2]);R=(a[0]+w,a[1],a[2])
+            S=(c[0]+w,c[1],c[2]);T=(c[0]-w,c[1],c[2])
+            ps=[L,R,S,T]
+            b.q(ps,bark,.90+.04*i,[(0,0),(0,.23),(1,.23),(1,0)])
+            bs=[(u,v+.029,z) for u,v,z in ps]
+            b.q(bs,dark,.82,reverse=True)
+            b.q([L,T,bs[3],bs[0]],dark,.74)
+            b.q([R,bs[1],bs[2],S],dark,.82)
+            if j==0: b.q([L,bs[0],bs[1],R],dark,.77)
+            if j==3: b.q([T,S,bs[2],bs[3]],bark,.86)
+        b.prism((x+.022,wy-.197,.951),(.098,.036,.064),cloth,.68,taper=.07)
+    b.stick((rc-.201,wy-.079,.964),(rc-.201,wy-.228,.977),.018,.014,dark,.82,6)
     # Side woodshed tucks into the rear part of the right eave, giving the
     # cabin a distinct staggered silhouette without a second enclosed room.
     xa,xb=1.108,2.041; ya,yb=.53,1.46
