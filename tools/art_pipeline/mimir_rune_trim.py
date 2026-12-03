@@ -19,7 +19,7 @@ R={
 }
 N=512
 BOXES={'left':(8,9,68,494),'right':(94,9,68,494),'header':(186,214,312,70)}
-def atlas(oak):
+def atlas(oak, header_word=None):
  material=oak.copy();material.name="Oak | incised good harvest and peace"
  nt=material.node_tree
  src=next(n.image for n in oak.node_tree.nodes if n.type=="TEX_IMAGE" and " color" in n.image.name)
@@ -42,7 +42,8 @@ def atlas(oak):
   def glyph(c,cx,cy,gw,gh):
    for line in R[c]:stroke([(cx+(p-.5)*gw,cy+(q-.5)*gh) for p,q in line])
   if key=="header":
-   for i,c in enumerate('ars:uk'):glyph(c,54+41*i,34,24,36)
+   word=header_word or 'ars:uk'
+   for i,c in enumerate(word):glyph(c,54+41*i if header_word is None else 156+41*(i-(len(word)-1)/2),34,24,36)
    for x0 in (19,293):
     stroke([(x0-6,34),(x0,44),(x0+6,34),(x0,24),(x0-6,34)])
   else:

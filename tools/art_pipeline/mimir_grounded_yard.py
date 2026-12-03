@@ -1,13 +1,19 @@
 """Review terrain only; excluded from the house export."""
 import bpy, math, random
 from math import sin,cos,exp,pi
-def yard(m, grade, entry):
+def yard(m, grade, entry, reserve=()):
  r=random.Random(625)
+ def clear(x,y):return all(abs(x-u)>a or abs(y-v)>b for u,v,a,b in reserve)
  n=136; step=.235
  values=[]; points=[]; faces=[]
  def height(x,y):
   margin=max(abs(x)-1.35,abs(y)-2.09)
   strength=.28+.72*(1-exp(-max(0,margin)*1.6))
+  if reserve:
+   def falloff(u,v,a,b):
+    t=min(1,max(0,(max(abs(x-u)-a,abs(y-v)-b))/.28))
+    return t*t*(3-2*t)
+   strength*=min(falloff(*site) for site in reserve)
   return grade+strength*(.044*sin(x*1.4+y*.29)+.058*sin(y*1.6-x*.31)+.022*sin(x*3.8+y*3.2))
  def worn(x,y):
   turn=entry-.10*max(0,x-2)-.14*sin(max(0,x-1.9)*1.5)
@@ -46,7 +52,7 @@ def yard(m, grade, entry):
  b=m.Builder()
  for k in range(1400):
   x=r.uniform(-5.4,5.4);y=r.uniform(-5.4,5.4)
-  if abs(x)<1.58 and abs(y)<2.34 or worn(x,y)>.5:continue
+  if not clear(x,y) or abs(x)<1.58 and abs(y)<2.34 or worn(x,y)>.5:continue
   if sin(x*1.8)*sin(y*2.5)+.6*sin(x+y)<-.24 and r.random()<.77:continue
   for j in range(r.randint(4,7)):
    theta=r.uniform(0,2*pi);c=cos(theta);s=sin(theta)
@@ -55,6 +61,6 @@ def yard(m, grade, entry):
    b.add([(X-s*w,Y+c*w,z),(X+s*w,Y-c*w,z),(X+c*L,Y+s*L,z+H)],(0,1,2),4,r.uniform(.83,1.22),[(.12,.11),(.29,.11),(.24,.91)])
  for k in range(22):
   x=r.uniform(-3.6,4.1);y=r.uniform(-3.9,3.9)
-  if abs(x)<1.68 and abs(y)<2.45 or worn(x,y)>.53:continue
+  if not clear(x,y) or abs(x)<1.68 and abs(y)<2.45 or worn(x,y)>.53:continue
   b.rock((x,y,height(x,y)+.015),(r.uniform(.10,.26),r.uniform(.085,.20),r.uniform(.067,.12)),3,r.uniform(.63,.89))
  b.obj('Review meadow tufts and small stones')

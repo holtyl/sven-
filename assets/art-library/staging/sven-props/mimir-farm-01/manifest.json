@@ -1,0 +1,192 @@
+[
+  {
+    "id": "A01",
+    "name": "Кувшин",
+    "source": "V7:24_jug",
+    "style": "глина с узором, заново вылепленная ручка",
+    "file": "A01-jug.glb",
+    "triangles": 444,
+    "bytes": 44112,
+    "sha256": "351e1d538a7670bb76ede238ba49fdb4c663687411dc74ee242da5cea7174e0c",
+    "images": 4,
+    "bbox": [
+      0.543,
+      0.48,
+      0.7
+    ],
+    "origin_ground": 0.0,
+    "v7_removed_degenerate_faces": 0,
+    "reimport": true
+  },
+  {
+    "id": "A02",
+    "name": "Скамья",
+    "source": "V7:07_bench",
+    "style": "сосна сиденья и тёмный дуб опор",
+    "file": "A02-bench.glb",
+    "triangles": 308,
+    "bytes": 55288,
+    "sha256": "57a9c3bd6e4129b9a06d2d2bb22534001671a01bd65a6fec00b8d55c8c8b2ae4",
+    "images": 4,
+    "bbox": [
+      1.05,
+      0.331,
+      0.457
+    ],
+    "origin_ground": 0.0,
+    "v7_removed_degenerate_faces": 0,
+    "reimport": true
+  },
+  {
+    "id": "A03",
+    "name": "Сундук с ременной ручкой",
+    "source": "replacement:V7:02_chest",
+    "style": "потёртые доски, клёпки, кожа",
+    "file": "A03-storage-chest.glb",
+    "triangles": 488,
+    "bytes": 87528,
+    "sha256": "cc34e7176d2220f611eedb07eb89b75b8769d0103147e8daa16a2fb2e0802edf",
+    "images": 8,
+    "bbox": [
+      0.731,
+      0.532,
+      0.418
+    ],
+    "origin_ground": 0.0,
+    "v7_removed_degenerate_faces": 0,
+    "reimport": true
+  },
+  {
+    "id": "A04",
+    "name": "Приставная тумба",
+    "source": "new",
+    "style": "дуб, резьба, кожаная ручка",
+    "file": "A04-farm-cupboard.glb",
+    "triangles": 572,
+    "bytes": 97100,
+    "sha256": "bc52c3f2bdded43f5027543ab995ed9f7a231b0548f20389c58143b7bab110fd",
+    "images": 8,
+    "bbox": [
+      0.558,
+      0.514,
+      0.643
+    ],
+    "origin_ground": 0.0,
+    "v7_removed_degenerate_faces": 0,
+    "reimport": true
+  },
+  {
+    "id": "A05",
+    "name": "Корзина с крышкой",
+    "source": "new",
+    "style": "плетёная лоза и кожаный захват",
+    "file": "A05-lidded-hamper.glb",
+    "triangles": 1280,
+    "bytes": 146172,
+    "sha256": "3e7a0d7db402d02fdafaf065d71549bc974932761ed9a664be9de7b6e5e1bb0b",
+    "images": 6,
+    "bbox": [
+      0.522,
+      0.53,
+      0.454
+    ],
+    "origin_ground": 0.0,
+    "v7_removed_degenerate_faces": 0,
+    "reimport": true
+  },
+  {
+    "id": "A06",
+    "name": "Каменный таз",
+    "source": "new",
+    "style": "мягкий серый камень, чаша и два ушка",
+    "file": "A06-wash-basin.glb",
+    "triangles": 624,
+    "bytes": 62740,
+    "sha256": "de4719768200e509fbdd75bd0e925738b914b82f68470d04e45bb8a8e111d860",
+    "images": 2,
+    "bbox": [
+      0.548,
+      0.511,
+      0.166
+    ],
+    "origin_ground": 0.0,
+    "v7_removed_degenerate_faces": 0,
+    "reimport": true
+  },
+  {
+    "id": "A07",
+    "name": "Ящичек для соли",
+    "source": "new",
+    "style": "дуб, деревянная ручка и резьба",
+    "file": "A07-salt-box.glb",
+    "triangles": 216,
+    "bytes": 80864,
+    "sha256": "8d3dd283f8a9658514e935bcfd0c719b049f84a04c1d2204e217d97c01afcdab",
+    "images": 8,
+    "bbox": [
+      0.321,
+      0.239,
+      0.249
+    ],
+    "origin_ground": 0.0,
+    "v7_removed_degenerate_faces": 0,
+    "reimport": true
+  },
+  {
+    "id": "A08",
+    "name": "Подсвечник",
+    "source": "new",
+    "style": "тёмная бронза с патиной и неполированный воск",
+    "file": "A08-candlestick.glb",
+    "triangles": 736,
+    "bytes": 83768,
+    "sha256": "4d28c533e453fab5bbf73f4d8f0809f49d4d2ccde01fd9fc64d0f403bd616188",
+    "images": 4,
+    "bbox": [
+      0.309,
+      0.282,
+      0.326
+    ],
+    "origin_ground": 0.0,
+    "v7_removed_degenerate_faces": 0,
+    "reimport": true
+  },
+  {
+    "id": "A09",
+    "name": "Мерка для зерна",
+    "source": "new",
+    "style": "дерево и два железных обруча",
+    "file": "A09-grain-measure.glb",
+    "triangles": 804,
+    "bytes": 99536,
+    "sha256": "14100530fd13b2f1d5f62423d86baae903aecb975f90694d88cd69c413d619d6",
+    "images": 4,
+    "bbox": [
+      0.336,
+      0.449,
+      0.15
+    ],
+    "origin_ground": 0.0,
+    "v7_removed_degenerate_faces": 0,
+    "reimport": true
+  },
+  {
+    "id": "A10",
+    "name": "Горшок для очага",
+    "source": "replacement:V7:23_clay_pot",
+    "style": "копчёная глина, открытое горло и два ушка",
+    "file": "A10-hearth-crock.glb",
+    "triangles": 1120,
+    "bytes": 117736,
+    "sha256": "2ad56482a056dc16d9cdfdc6b8ecaa38e871ac33260b83218c99600492a8e626",
+    "images": 4,
+    "bbox": [
+      0.456,
+      0.357,
+      0.309
+    ],
+    "origin_ground": 0.0,
+    "v7_removed_degenerate_faces": 0,
+    "reimport": true
+  }
+]
