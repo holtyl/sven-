@@ -1,0 +1,57 @@
+{
+  "status": "pass",
+  "threeRevision": "160",
+  "models": [
+    {
+      "id": "D01",
+      "triangles": 8144,
+      "imagesDecoded": 12,
+      "ground": -0.053011588752269745
+    },
+    {
+      "id": "D02",
+      "triangles": 6012,
+      "imagesDecoded": 8,
+      "ground": -0.020198434591293335
+    },
+    {
+      "id": "D03",
+      "triangles": 6122,
+      "imagesDecoded": 13,
+      "ground": -0.025514500215649605
+    },
+    {
+      "id": "D04",
+      "triangles": 6742,
+      "imagesDecoded": 10,
+      "ground": -0.044296372681856155
+    },
+    {
+      "id": "D05",
+      "triangles": 5920,
+      "imagesDecoded": 10,
+      "ground": -0.047283973544836044
+    },
+    {
+      "id": "D06",
+      "triangles": 6546,
+      "imagesDecoded": 10,
+      "ground": -0.03873024880886078
+    },
+    {
+      "id": "D07",
+      "triangles": 2390,
+      "imagesDecoded": 8,
+      "ground": -0.02550840936601162
+    },
+    {
+      "id": "D08",
+      "triangles": 4612,
+      "imagesDecoded": 8,
+      "ground": -0.056453730911016464
+    }
+  ],
+  "webgl": "not tested",
+  "game": "not integrated",
+  "ios": "not tested"
+}

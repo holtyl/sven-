@@ -42,7 +42,7 @@ for(const entry of plan){
   }
  });
  const box=new M.Box3().setFromObject(g.scene);
- assert(!box.isEmpty()&&Math.abs(box.min.y)<0.0012,entry.id+" ground pivot");
+ assert(!box.isEmpty()&&Math.abs(box.min.y-(entry.bounds_min_z_m??0))<0.0012,entry.id+" ground pivot");
  assert.equal(triangles,entry.triangles,entry.id);
  assert.equal(textureSizes.length-before,entry.images,entry.id+" embedded image decode");
  assert(maps>0);

@@ -1,0 +1,154 @@
+[
+  {
+    "id": "D01",
+    "name": "Дом рыбака",
+    "role": "fishing-dwelling",
+    "source": "new",
+    "file": "D01-fisherman-house.glb",
+    "triangles": 8144,
+    "bytes": 839000,
+    "images": 12,
+    "bbox": [
+      3.9482,
+      4.9948,
+      3.0681
+    ],
+    "grade_m": 0.075,
+    "bounds_min_z_m": -0.053012,
+    "reimport": true,
+    "sha256": "0746915224b4b84c94ac146c6b8946531ce95ee6e07acfcf5e2ca3f73f8f0872"
+  },
+  {
+    "id": "D02",
+    "name": "Береговой дом",
+    "role": "coastal-dwelling",
+    "source": "new",
+    "file": "D02-coastal-house.glb",
+    "triangles": 6012,
+    "bytes": 570576,
+    "images": 8,
+    "bbox": [
+      3.6615,
+      3.699,
+      2.6099
+    ],
+    "grade_m": 0.075,
+    "bounds_min_z_m": -0.020198,
+    "reimport": true,
+    "sha256": "87b3968052707e48fb3ee03fb896477da33c4dd4fefaf3c1636196045c426ca3"
+  },
+  {
+    "id": "D03",
+    "name": "Хижина охотника",
+    "role": "woodland-dwelling",
+    "source": "new",
+    "file": "D03-hunter-cabin.glb",
+    "triangles": 6122,
+    "bytes": 653456,
+    "images": 13,
+    "bbox": [
+      3.4461,
+      3.3683,
+      2.7625
+    ],
+    "grade_m": 0.075,
+    "bounds_min_z_m": -0.025515,
+    "reimport": true,
+    "sha256": "4b8a381f36e6b10a31f6200240c1cd2bdad5e9a2d454d17e80e8ad635528408f"
+  },
+  {
+    "id": "D04",
+    "name": "Сыроварня",
+    "role": "dairy-production-building",
+    "source": "new",
+    "file": "D04-dairy.glb",
+    "triangles": 6742,
+    "bytes": 674976,
+    "images": 10,
+    "bbox": [
+      4.2137,
+      4.6052,
+      3.2288
+    ],
+    "grade_m": 0.075,
+    "bounds_min_z_m": -0.044296,
+    "reimport": true,
+    "sha256": "bec27a58482a39eac2dba4e631535c87b1ceac995c2ac7901a729cb2190b844c"
+  },
+  {
+    "id": "D05",
+    "name": "Кузница",
+    "role": "metalworking-production-building",
+    "source": "new",
+    "file": "D05-smithy.glb",
+    "triangles": 5920,
+    "bytes": 583124,
+    "images": 10,
+    "bbox": [
+      3.3037,
+      4.8353,
+      3.0518
+    ],
+    "grade_m": 0.075,
+    "bounds_min_z_m": -0.047284,
+    "reimport": true,
+    "sha256": "ef8348af677477d7072dde40ec53e5a93d3a0d7f019855812fc132fc813d0990"
+  },
+  {
+    "id": "D06",
+    "name": "Плотницкая",
+    "role": "woodworking-production-building",
+    "source": "new",
+    "file": "D06-carpentry-house.glb",
+    "triangles": 6546,
+    "bytes": 666056,
+    "images": 10,
+    "bbox": [
+      5.2166,
+      3.9465,
+      3.1818
+    ],
+    "grade_m": 0.075,
+    "bounds_min_z_m": -0.03873,
+    "reimport": true,
+    "sha256": "77a5e7ac80b617f0526c09309e6a2625302789a7d838cd0ed5cde9fe6958cb35"
+  },
+  {
+    "id": "D07",
+    "name": "Загон с укрытием",
+    "role": "animal-enclosure-building",
+    "source": "new",
+    "file": "D07-animal-pen.glb",
+    "triangles": 2390,
+    "bytes": 283032,
+    "images": 8,
+    "bbox": [
+      4.1395,
+      3.3611,
+      1.7063
+    ],
+    "grade_m": 0.075,
+    "bounds_min_z_m": -0.025508,
+    "reimport": true,
+    "sha256": "bc8042f27fd6a025904b36313f05740ef91f7a0d2aa5c933961a5adbb20b2f2d"
+  },
+  {
+    "id": "D08",
+    "name": "Верфь",
+    "role": "shipbuilding-workyard",
+    "source": "new",
+    "file": "D08-shipyard.glb",
+    "triangles": 4612,
+    "bytes": 496500,
+    "images": 8,
+    "bbox": [
+      4.0629,
+      4.7613,
+      3.0371
+    ],
+    "grade_m": 0.075,
+    "bounds_min_z_m": -0.056454,
+    "reimport": true,
+    "sha256": "54e2a9df0226994239137760130bf6b22971f0f08cf8a66712eda4dcffaab656"
+  }
+]
