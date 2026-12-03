@@ -1,0 +1,26 @@
+[
+  {
+    "name": "A_riverwood",
+    "triangles": 7278,
+    "bytes": 4773020,
+    "budget_pass": true
+  },
+  {
+    "name": "B_longhouse",
+    "triangles": 11150,
+    "bytes": 5073468,
+    "budget_pass": true
+  },
+  {
+    "name": "C_croft",
+    "triangles": 6898,
+    "bytes": 4747304,
+    "budget_pass": true
+  },
+  {
+    "name": "D_coastal",
+    "triangles": 10050,
+    "bytes": 4993528,
+    "budget_pass": true
+  }
+]
