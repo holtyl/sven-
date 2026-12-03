@@ -21,69 +21,125 @@ def bollard(b,x,y,height=.59):
         # Two carefully restrained dark bands, not unexplained hardware on the post.
         b.prism((x,y,z),(.156,.156,.025),tar,.85)
 
+def coil(b,x,y,z,rad=.105,count=2,mat=cloth):
+    # Flattened coil sitting on a real floor or worktop, with a loose tail.
+    pts=[]
+    for k in range(23*count+1):
+        t=k/23*2*pi
+        r=rad*(.55+.43*k/(23*count))
+        pts.append((x+r*cos(t),y+r*sin(t),z+.009*k/(23*count)))
+    for a,c in zip(pts,pts[1:]):
+        beam(b,a,c,.012,mat,5)
+    new=(x+1.45*rad,y+.31*rad,z+.008)
+    beam(b,pts[-1],new,.011,mat,5)
+
+def wooden_crate(b,x,y,z,w=.37,d=.29):
+    # Short side grain break (cleats) makes the crate read from player distance.
+    plank(b,x,y,z+.030,w,d,.060,wood,.83,0)
+    for side in (-1,1):
+        for q in range(3):
+            off=z+.087+.051*q
+            plank(b,x,y+side*(d-.038)/2,off,w,.038,.049,wood,.77+.065*q,0)
+            plank(b,x+side*(w-.033)/2,y,off,.033,d-.074,.049,dark,.88,1)
+    for xx in (-.34,.34):
+        plank(b,x+xx*w,y-d*.5-.011,z+.117,.043,.027,.209,dark,.89,2)
+
+def verge_mark(b,x,y,z,scale=1.0,contrast=.71):
+    # Same grain/face as the timbers, with tiny bevel-like tonal strokes.
+    plank(b,x,y,z,.68*scale,.076,.178*scale,dark,.94,0)
+    for cx in (-.18,0,.18):
+        dx=.07*scale
+        xx=x+cx*scale
+        coords=[(xx-dx,y-.039,z),(xx,y-.039,z+.052*scale),(xx+dx,y-.039,z),(xx,y-.039,z-.052*scale)]
+        for a,c in zip(coords,coords[1:]+coords[:1]):
+            b.stick(a,c,.007*scale,.0067*scale,tar,contrast,4)
+
 def fisherman(b):
     w,d=2.37,3.21
     shell(b,w,d,1.81,1.04,wall=wood,roofmat=straw,door=-.39,window=True,base=.305,over=.285,steps=False)
-    # Utility stoop gives a clear route to the door; deck framing visibly bears on short piers.
     y0=-d/2-.48
     deck(b,-.015,y0,2.42,1.00,.334,wood)
-    for x in (-1.08,1.08):
-        for y in (y0-.41,y0+.35):
-            b.rock((x,y,.043),(.25,.23,.17),stone,.79)
-            beam(b,(x,y,.065),(x,y,.275),.081,dark,8)
+    for x in (-.887,.857):
+        for y in (y0-.37,y0+.29):
+            b.rock((x,y,.062),(.25,.23,.142),stone,.79)
+            beam(b,(x,y,.092),(x,y,.251),.066,dark,8)
     steps(b,-.40,y0-.59,1.07,2)
-    # Narrow work rack against the visible long wall. Net geometry survives mobile mips.
-    x0,x1=1.28,2.36
-    y=-.90
+    verge_mark(b,-.39,-d/2-.088,1.694)
+    wooden_crate(b,.67,y0-.092,.335)
+    coil(b,.969,y0+.236,.345,.127)
+    # A freestanding airing rack standing on two low sockets, neither attached to the
+    # wall nor held by odd projecting feet. The net sags between visible rail lashings.
+    x0,x1=1.69,2.76
+    y=-.98
     for x in (x0,x1):
-        b.rock((x,y,.059),(.19,.19,.16),stone,.83)
-        beam(b,(x,y,.09),(x,y,1.43),.054,dark)
-        beam(b,(x,y,.12),(x,y+.43,.12),.049,wood)
-    beam(b,(x0-.08,y,1.42),(x1+.08,y,1.42),.056,dark)
+        b.rock((x,y,.069),(.25,.24,.166),stone,.84)
+        beam(b,(x,y,.09),(x,y,1.47),.058,dark,9)
+    beam(b,(x0-.07,y,1.409),(x1+.07,y,1.409),.055,dark,8)
     def netpt(i,j):
-        return (x0+.09+(x1-x0-.18)*i/8,
-                y-.048-.075*sin(pi*i/8)*sin(pi*j/7),
-                1.389-.84*j/7-.10*sin(pi*i/8))
+        return (x0+.072+(x1-x0-.144)*i/8,
+                y-.034-.083*sin(pi*i/8)*sin(pi*j/7),
+                1.357-.79*j/7-.066*sin(pi*i/8))
     for i in range(9):
         for j in range(7):
             beam(b,netpt(i,j),netpt(i,j+1),.0075,cloth,4)
     for j in range(8):
         for i in range(8):
             beam(b,netpt(i,j),netpt(i+1,j),.0075,cloth,4)
+    for i in (0,2,4,6,8):
+        xp,yp,zp=netpt(i,0)
+        beam(b,(xp,y-.031,1.451),(xp,yp,zp),.013,cloth,5)
+        beam(b,(xp+.012,y+.029,1.447),(xp+.012,yp,zp),.009,cloth,5)
     for i in (1,3,5,7):
-        x0f,y0f,z0f=netpt(i,0)
-        b.rock((x0f,y0f,z0f-.035),(.055,.067,.070),wood,1.04)
-    # Spare poles and low bench, off the path and seated on the same grade.
-    for i in range(3):
-        beam(b,(1.25+.095*i,.48,.139),(1.25+.095*i,1.31,.184),.045,bark)
-    for y in (.45,1.26):
-        plank(b,1.35,y,.125,.43,.098,.18,wood,.81,0)
+        xp,yp,zp=netpt(i,7)
+        b.rock((xp,yp,zp-.012),(.045,.056,.048),stone,.89)
+    # Worn patch on rear siding and sheltered moss where damp stone meets timber.
+    for j in range(4):
+        b.rock((1.452,.26+j*.19,.126-.012*j),(.118,.22,.095),moss,.72+.054*j)
+    for j in range(2):
+        plank(b,1.27,.95+.038*j,.45+.075*j,.027,.43,.069,bark,.72,1)
+        for dy in (-.158,.169):
+            plank(b,1.289,.95+.038*j+dy,.45+.075*j,.017,.021,.025,iron,.73)
 
 def seahouse(b):
     w,d=3.00,2.48
-    shell(b,w,d,1.64,.79,wall=dark,roofmat=straw,door=.40,window=True,base=.330,over=.20,steps=False)
-    # Squat, tapered stone windbreaks on the water-facing flank, not detached paving stones.
-    for lane,shadow in ((-1.0,.86),(-.56,.94),(-.11,.88),(.34,.81),(.77,.89)):
-        for z,scale in ((.132,1.0),(.336,.86),(.520,.71)):
-            b.rock((1.48+.16*scale,lane,z),(.48*scale,.47,.245),stone,shadow)
-    deck(b,.41,-d/2-.22,1.22,.52,.354,wood)
-    for x in (.00,.82):
-        b.rock((x,-d/2-.35,.13),(.25,.30,.20),stone,.88)
-        beam(b,(x,-d/2-.35,.17),(x,-d/2-.35,.284),.069,dark)
-    steps(b,.41,-d/2-.56,1.10,2)
-    # Closed wind shutters on the front-facing wall; one palette of grey wood and subdued forged straps.
-    for j in range(4):
-        plank(b,-.90+(j-1.5)*.115,-d/2-.075,.979,.111,.072,.425,wood,.66+.031*j,2)
-    for z in (.774,1.174):
-        plank(b,-.90,-d/2-.105,z,.514,.036,.045,dark,.82,0)
-    for x in (-1.18,-.62):
-        plank(b,x,-d/2-.070,.979,.080,.071,.51,dark,.98,2)
-        for z in (.82,1.12):
-            plank(b,x,-d/2-.113,z,.058,.017,.026,iron,.87,0)
-    # Projecting timber corner braces actually meet the wall plate below the low eaves.
-    for y in (-d/2+.12,d/2-.13):
-        beam(b,(1.53,y,.35),(1.53,y,1.65),.069,dark)
-        beam(b,(1.53,y,1.24),(1.53,y+(.33 if y<0 else -.33),1.58),.042,dark)
+    shell(b,w,d,1.64,.79,wall=dark,roofmat=straw,door=.40,window=True,base=.330,over=.20,steps=False,front_window=(-.90,.49))
+    # Low house sits on a continuous two-course plinth, with no exterior pile against its wall.
+    y0=-d/2-.239
+    deck(b,.41,y0,1.22,.52,.354,wood)
+    for x in (-.023,.843):
+        b.rock((x,y0-.11,.061),(.25,.23,.145),stone,.83)
+        beam(b,(x,y0-.11,.090),(x,y0-.11,.286),.071,dark,8)
+    steps(b,.41,-d/2-.567,1.10,2)
+    # Front window built by shell. These hinges and shutter leaves are beside,
+    # not in front of, the actual opening. Direction splays outward in plan.
+    z=.330+(1.64-.330)*.625
+    for sign in (-1,1):
+        hx=-.90+sign*.310
+        yaw=sign*-.43
+        b.prism((hx+sign*.104,-d/2-.114,z),(.236,.045,.448),wood,.75,yaw=yaw,grain=2)
+        for zz in (z-.154,z+.154):
+            b.prism((hx+sign*.105,-d/2-.143,zz),(.203,.023,.039),dark,.86,yaw=yaw,grain=0)
+            plank(b,hx,-d/2-.131,zz,.050,.020,.037,iron,.70,0)
+    verge_mark(b,.40,-d/2-.075,1.822,.82)
+    # A small lee storage canopy, securely fixed to the side ledger and round outer supports.
+    x0,x1=1.512,2.165
+    ya,yb=.272,1.27
+    zs,ze=1.699,1.333
+    for y in (ya+.09,yb-.09):
+        b.rock((2.084,y,.068),(.24,.24,.162),stone,.79)
+        beam(b,(2.084,y,.108),(2.084,y,1.367),.078,dark,9)
+        beam(b,(2.084,y,1.04),(2.014,y+(.269 if y<.5 else -.269),1.316),.046,dark,7)
+        beam(b,(1.498,y,1.631),(2.192,y,1.291),.052,dark,8)
+    beam(b,(2.085,ya-.02,1.343),(2.085,yb+.02,1.343),.056,dark,8)
+    for j in range(7):
+        a=ya+(yb-ya)*j/7
+        c=ya+(yb-ya)*(j+1)/7-.005
+        b.q([(x0,a,zs),(x1,a,ze),(x1,c,ze-.007),(x0,c,zs)],tar,.79+.054*sin(j*3.1),[(0,0),(1,0),(1,1),(0,1)])
+        b.q([(x1,a,ze),(x1,a,ze-.046),(x1,c,ze-.052),(x1,c,ze-.007)],dark,.78)
+    wooden_crate(b,1.983,.789,.078,.34,.32)
+    coil(b,1.954,.533,.084,.091)
+    for j in range(5):
+        b.rock((1.747,-.76+j*.17,.123),(.105,.183,.094),moss,.66+.046*j)
 
 def shipyard(b):
     # Open-sided boathouse: the front stays clear and the bones of the boat read first.
@@ -135,3 +191,19 @@ def shipyard(b):
     deck(b,1.04,.32,.47,1.49,.147,wood)
     for k in range(3):
         plank(b,1.04+.027*k,.43-.04*k,.190+.047*k,.237,1.27-.14*k,.047,wood,.87,1)
+
+    # Fitted pins at braces, stock tie downs, and a shallow damp edge beneath the landings.
+    for x in (-1.44,1.44):
+        for y in (-.878,1.19):
+            for side in (-1,1):
+                plank(b,x+side*.099,y,1.375,.023,.061,.061,bark,.74,0)
+            plank(b,x,y-.096,2.054,.047,.020,.054,iron,.74,0)
+            for j in range(2):
+                b.rock((x+(.138 if x>0 else -.138),y+.081*j,.132),(.141,.13,.070),moss,.83)
+    coil(b,1.090,-.053,.317,.076)
+    # Short rack for pins and wedge stock, housed along the outer rail to leave the slip clear.
+    for y in (-.32,.105):
+        plank(b,-1.00,y,.157,.141,.136,.193,dark,.82,0)
+    plank(b,-1.00,-.114,.252,.285,.571,.062,wood,.84,1)
+    for j in range(3):
+        plank(b,-1.06+j*.049,-.121+j*.037,.303,.036,.247,.039,wood,.76+.07*j,1)

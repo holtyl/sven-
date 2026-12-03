@@ -1,5 +1,6 @@
 """Simple rural buildings; all functional silhouettes are modeled."""
 from math import sin, cos, pi
+from random import Random
 from mimir_building_kit import shell, roof, stone_base, wood, dark, stone, straw, iron, moss, cloth, tar, bark, line, deck
 
 
@@ -30,18 +31,39 @@ def animalpen(b):
             if y==yf and a==-.84:
                 continue
             _rails(b,(a,y),(c,y))
-    # Distinguishable gate leaf inset between its two uprights.
-    gl,gr=-.763,.119
-    yy=yf-.013
-    for x in (gl,gr):
-        b.prism((x,yy,.48),(.081,.086,.68),dark,.95,grain=2)
-    for z in (.28,.71):
-        b.prism(((gl+gr)*.5,yy,z),(gr-gl,.071,.095),wood,.92,grain=0)
-    b.stick((gl,yy-.053,.30),(gr,yy-.053,.695),.039,.034,wood,.83,7)
-    for z in (.29,.69):
-        b.prism((gl-.035,yy-.062,z),(.195,.026,.039),iron,.85)
-    b.prism((gr+.033,yy-.068,.61),(.163,.036,.045),iron,.80)
-    b.prism((gr+.021,yy-.089,.69),(.038,.061,.124),dark,.86)
+    # Full, inset hinged leaf with vertical split boards and a triangular brace.
+    # Leaf left/right ends remain clear of the roughly .14 m gate-post diameters.
+    gl,gr=-.749,.107
+    yy=yf-.038
+    for j in range(8):
+        x=gl+(gr-gl)*(j+.5)/8
+        high=.783+.020*sin(j*2.06)+.009*sin(j*7.1)
+        low=.163+.012*sin(j*4.7)
+        b.prism((x,yy,(high+low)*.5),((gr-gl)/8-.007,.061,high-low),wood,.76+.22*(.5+.5*sin(j*3.13)),grain=2,taper=.018)
+    for z in (.267,.691):
+        b.prism(((gl+gr)*.5,yy-.042,z),(gr-gl-.013,.050,.090),dark,.94,grain=0)
+    # Proper diagonal follows hinge-bottom toward latch-top, keyed into both rails.
+    # A square-edged weathered bar projects slightly from the gate framework.
+    from math import hypot
+    A=(gl+.048,.283);C=(gr-.052,.674)
+    h0=hypot(C[0]-A[0],C[1]-A[1]);nx=-(C[1]-A[1])*.045/h0;nz=(C[0]-A[0])*.045/h0
+    yf0=yy-.073;yr0=yy-.039
+    rail=[(A[0]+nx,A[1]+nz),(A[0]-nx,A[1]-nz),(C[0]-nx,C[1]-nz),(C[0]+nx,C[1]+nz)]
+    for y in (yf0,yr0):
+        b.q([(x,y,z) for x,z in rail],dark,.83,reverse=y==yr0)
+    for j,(x,z) in enumerate(rail):
+        u,v=rail[(j+1)%4]
+        b.q([(x,yf0,z),(x,yr0,z),(u,yr0,v),(u,yf0,v)],dark,.77)
+    for z in (.269,.691):
+        # Two dark iron straps, pivot knuckles, and visible pins on each brace.
+        b.prism((gl+.097,yy-.080,z),(.306,.030,.045),iron,.93,grain=0,taper=.16)
+        b.stick((gl-.059,yy-.083,z-.045),(gl-.059,yy-.083,z+.046),.029,.026,iron,.96,9)
+        b.prism((-.852,yy-.030,z),(.083,.074,.044),iron,.89)
+        for dx in (.025,.192):b.rock((gl+dx,yy-.097,z),(.025,.028,.025),iron,.97)
+    b.prism((gr+.023,yy-.081,.578),(.193,.032,.054),iron,.89,grain=0)
+    b.prism((.212,yy-.039,.585),(.070,.092,.086),dark,.79)
+    b.prism((.200,yy-.092,.595),(.056,.041,.056),iron,.90)
+    b.stick((gr-.092,yy-.098,.579),(gr-.092,yy-.128,.634),.017,.016,iron,.92,7)
     # Lean-to inside back fence: dedicated four posts, high open front, low boarded rear.
     xa,xb=-1.73,-.18
     ya,yc=.38,1.35
@@ -86,14 +108,68 @@ def animalpen(b):
         xx=tx-.54+.147*k
         b.stick((xx,ty-.093,.296),(xx+.14,ty+.105,.317),.017,.013,straw,.78+(.04*k),5)
 
+    # Earth-level spilled straw on the lee of the feeder, and moss at damp feet.
+    rng=Random(140)
+    for cx,cy,count in ((-1.31,.36,13),(-.83,.29,9),(-.47,.46,12)):
+        for j in range(count):
+            x=cx+rng.uniform(-.13,.13); y=cy+rng.uniform(-.102,.102)
+            a=rng.uniform(0,2*pi); length=rng.uniform(.052,.151)
+            b.stick((x,y,.073),(x+length*cos(a),y+length*sin(a),rng.uniform(.084,.113)),
+                    rng.uniform(.007,.013),.005,straw,rng.uniform(.80,.98),5)
+    for j,(x,y) in enumerate(((xl,-.48),(xl,yb),(xr,.51),(.64,yb),(.20,yf))):
+        b.rock((x+.048*sin(j*7),y+.095,.132),(.18,.137,.08),moss,.77)
+    # Two turns of a rough rope hanging from a pen post; locked to a wooden peg.
+    px,py=xr-.05,.51-.073
+    b.stick((px,py+.11,.687),(px,py-.03,.685),.018,.017,dark,.88,6)
+    for row in (0,1):
+        for j in range(14):
+            a=j*2*pi/14; c=(j+1)*2*pi/14
+            A=(px-.064*cos(a),py-.018-row*.018,.583+.103*sin(a))
+            C=(px-.064*cos(c),py-.018-row*.018,.583+.103*sin(c))
+            b.stick(A,C,.011,.010,cloth,.72,5)
+
 
 def hunter(b):
     """Squat cabin, short porch and a separate working hide frame."""
     w,d=2.22,2.52
     shell(b,w,d,1.63,.94,wall=wood,roofmat=straw,door=-.31,base=.30,over=.25,window=True,rear=False)
-    # Raised plank step, fitted to footprint with continuous footing below grade.
-    for x in (-.61,-.01):
-        b.prism((x,-1.49,.105),(.112,.32,.19),dark,.85,grain=1)
+    # The entrance belongs to the common shell; never add footing under a tread.
+    # Subdued V-incisions on the oak header, not bright painted lettering.
+    for j in range(6):
+        x=-.31+(j-2.5)*.102
+        for sign in (-1,1):
+            b.stick((x+sign*.043,-1.393,1.461),(x,-1.394,1.437),.006,.005,tar,.57,5)
+    # Under-eave peg with a small dried bundle. Wall-hook has a visible root.
+    b.stick((.512,-1.319,1.222),(.512,-1.442,1.235),.019,.013,dark,.87,7)
+    b.stick((.512,-1.43,1.227),(.512,-1.435,1.121),.008,.007,cloth,.82,5)
+    for j in range(6):
+        x=.512+.047*sin(j*2.4); y=-1.433+.032*cos(j*2.4); z=1.028+.040*sin(j*1.71)
+        b.stick((.512,-1.435,1.144),(x,y,z),.009,.005,moss,.72+.09*sin(j),5)
+        b.stick((x,y,z+.037),(x+.025*sin(j*4),y-.027,z-.015),.012,.004,moss,.65,5)
+    # Side woodshed tucks into the rear part of the right eave, giving the
+    # cabin a distinct staggered silhouette without a second enclosed room.
+    xa,xb=1.108,2.041; ya,yb=.53,1.46
+    def lean_z(x):return 1.586-.48*(x-xa)
+    for y in (ya+.050,yb-.049):
+        _post(b,xb-.08,y,lean_z(xb-.08))
+        b.stick((xb-.08,y,.79),(xb-.35,y,lean_z(xb-.35)-.029),.035,.031,dark,.79,6)
+        b.stick((xa,y,lean_z(xa)-.029),(xb,y,lean_z(xb)-.029),.054,.046,dark,.86,7)
+    b.prism((xb-.08,(ya+yb)/2,lean_z(xb-.08)-.046),(.091,yb-ya,.109),dark,.83,grain=1)
+    b.prism((xa,(ya+yb)/2,lean_z(xa)-.058),(.136,yb-ya,.103),dark,.84,grain=1)
+    ylo,yhi=ya-.075,yb+.073
+    for row in range(4):
+        u=xa-.07+row*(xb-xa+.21)/4
+        v=xa-.07+(row+1)*(xb-xa+.21)/4
+        for i in range(9):
+            c=ylo+(yhi-ylo)*i/9;d=ylo+(yhi-ylo)*(i+1)/9
+            vl=v+.016*sin(i*3.2) if row==3 else v
+            vr=v+.016*sin((i+1)*3.2) if row==3 else v
+            P=(u,c,lean_z(u)+.054);Q=(vl,c,lean_z(vl)+.031)
+            S=(u,d,lean_z(u)+.054);T=(vr,d,lean_z(vr)+.031)
+            b.q([P,Q,T,S],straw,.91+.05*sin(i*4+row),[(i*.18,row*.31),(i*.18,(row+1)*.31),((i+1)*.18,(row+1)*.31),((i+1)*.18,row*.31)])
+            b.q([Q,(vl,c,lean_z(vl)-.028),(vr,d,lean_z(vr)-.028),T],straw,.77)
+    b.q([(xa,yhi,lean_z(xa)-.025),(xb,yhi,lean_z(xb)-.025),
+         (xb,ylo,lean_z(xb)-.025),(xa,ylo,lean_z(xa)-.025)],dark,.81)
     # Low original-looking rubble on the east sill, not a surrounding scatter carpet.
     for j in range(5):
         y=-.89+j*.37
@@ -102,11 +178,11 @@ def hunter(b):
             b.rock((1.28,y+.034,.163),(.165,.18,.064),moss,.78)
     # Rack set visibly beyond the side wall. Two full-height posts and bracing.
     rx=1.72
-    for y in (-.88,.52):
+    for y in (-1.00,.39):
         _post(b,rx,y,1.23)
-    b.stick((rx,-.97,1.17),(rx,.61,1.17),.055,.047,dark,.87,7)
-    b.stick((rx,-.96,.44),(rx,.61,.44),.044,.04,dark,.81,7)
-    for y in (-.82,.47):
+    b.stick((rx,-1.05,1.17),(rx,.45,1.17),.055,.047,dark,.87,7)
+    b.stick((rx,-1.05,.44),(rx,.45,.44),.044,.04,dark,.81,7)
+    for y in (-.91,.34):
         b.stick((rx,y,.22),(rx+.32,y,.09),.035,.031,wood,.83,6)
     # Dull hide with a deliberately asymmetrical outline, cap with reversed triangles.
     p=[(1.738,-.63,1.101),(1.790,-.27,1.050),(1.754,.05,1.08),(1.724,.29,1.105),
@@ -127,10 +203,10 @@ def hunter(b):
         x,y,z=p[j]
         b.stick((rx,y,.438),(x,y,z),.010,.008,cloth,.74,5)
     # Small firewood pile further back, outside the masonry and away from the hide.
-    for y in (.90,1.22):
-        b.prism((1.58,y,.090),(.43,.055,.091),dark,.75,grain=0)
+    for x in (1.48,1.782):
+        b.prism((x,.998,.091),(.078,.642,.097),dark,.75,grain=1)
     for row,N in enumerate((3,2)):
         for j in range(N):
-            y=1.06+(j-(N-1)/2)*.126
+            y=.996+(j-(N-1)/2)*.218
             z=.184+.10*row
-            b.stick((1.385,y,z),(1.765+.056*sin((j+row)*2.6),y+.019,z+.017),.052,.057,bark,.86+.05*sin(j),6)
+            b.stick((1.405,y,z),(1.829+.041*sin((j+row)*2.6),y+.019,z+.017),.052,.057,bark,.86+.05*sin(j),6)

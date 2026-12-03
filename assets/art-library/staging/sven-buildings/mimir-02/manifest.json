@@ -1,0 +1,275 @@
+[
+  {
+    "id": "D01",
+    "name": "Дом рыбака",
+    "role": "fishing-dwelling",
+    "source": "new",
+    "file": "D01-fisherman-house.glb",
+    "triangles": 10580,
+    "bytes": 1078568,
+    "images": 15,
+    "bbox": [
+      4.4133,
+      5.0463,
+      2.9999
+    ],
+    "grade_m": 0.075,
+    "bounds_min_z_m": -0.025369,
+    "reimport": true,
+    "joint_probes": {
+      "doors": [
+        {
+          "recorded": true,
+          "leaf_face_projection_from_log_center_m": [
+            0.03,
+            0.03
+          ],
+          "lintel_continuity": true
+        }
+      ],
+      "gable_roofs": [
+        {
+          "same_surface_both_slopes": true,
+          "material": "Rye thatch | dark weathered bundles.001"
+        }
+      ]
+    },
+    "sha256": "d11720e9f59a43cbcfaa5fd9c468722988ff021408c69da07ce82b23b89a31e9"
+  },
+  {
+    "id": "D02",
+    "name": "Береговой дом",
+    "role": "coastal-dwelling",
+    "source": "new",
+    "file": "D02-coastal-house.glb",
+    "triangles": 8256,
+    "bytes": 819980,
+    "images": 13,
+    "bbox": [
+      4.0353,
+      3.8035,
+      2.5775
+    ],
+    "grade_m": 0.075,
+    "bounds_min_z_m": -0.021293,
+    "reimport": true,
+    "joint_probes": {
+      "doors": [
+        {
+          "recorded": true,
+          "leaf_face_projection_from_log_center_m": [
+            0.03,
+            0.03
+          ],
+          "lintel_continuity": true
+        }
+      ],
+      "gable_roofs": [
+        {
+          "same_surface_both_slopes": true,
+          "material": "Rye thatch | dark weathered bundles.002"
+        }
+      ]
+    },
+    "sha256": "28b8e5cf5494f072b97d53d574c51c4de6750c4d34350d86a0117f65e7092e15"
+  },
+  {
+    "id": "D03",
+    "name": "Хижина охотника",
+    "role": "woodland-dwelling",
+    "source": "new",
+    "file": "D03-hunter-cabin.glb",
+    "triangles": 8044,
+    "bytes": 838456,
+    "images": 15,
+    "bbox": [
+      3.6829,
+      3.4359,
+      2.7207
+    ],
+    "grade_m": 0.075,
+    "bounds_min_z_m": -0.024262,
+    "reimport": true,
+    "joint_probes": {
+      "doors": [
+        {
+          "recorded": true,
+          "leaf_face_projection_from_log_center_m": [
+            0.03,
+            0.03
+          ],
+          "lintel_continuity": true
+        }
+      ],
+      "gable_roofs": [
+        {
+          "same_surface_both_slopes": true,
+          "material": "Rye thatch | dark weathered bundles.003"
+        }
+      ]
+    },
+    "sha256": "99064ddef9beadaa0190112433ff54932ec39b82ff96b997b782873ed0c080e4"
+  },
+  {
+    "id": "D04",
+    "name": "Сыроварня",
+    "role": "dairy-production-building",
+    "source": "new",
+    "file": "D04-dairy.glb",
+    "triangles": 11104,
+    "bytes": 1079508,
+    "images": 13,
+    "bbox": [
+      4.0323,
+      5.3887,
+      3.0701
+    ],
+    "grade_m": 0.075,
+    "bounds_min_z_m": -0.045584,
+    "reimport": true,
+    "joint_probes": {
+      "doors": [
+        {
+          "recorded": true,
+          "leaf_face_projection_from_log_center_m": [
+            0.03,
+            0.03
+          ],
+          "lintel_continuity": true
+        }
+      ],
+      "gable_roofs": [
+        {
+          "same_surface_both_slopes": true,
+          "material": "Rye thatch | dark weathered bundles.004"
+        }
+      ]
+    },
+    "sha256": "2770b518ca33fb9c6c62c20791e25958ef10580ca0ec512a8864455f9729008a"
+  },
+  {
+    "id": "D05",
+    "name": "Кузница",
+    "role": "metalworking-production-building",
+    "source": "new",
+    "file": "D05-smithy.glb",
+    "triangles": 10344,
+    "bytes": 997600,
+    "images": 13,
+    "bbox": [
+      3.4187,
+      4.8894,
+      3.095
+    ],
+    "grade_m": 0.075,
+    "bounds_min_z_m": -0.045147,
+    "reimport": true,
+    "joint_probes": {
+      "doors": [
+        {
+          "recorded": true,
+          "leaf_face_projection_from_log_center_m": [
+            0.03,
+            0.03
+          ],
+          "lintel_continuity": true
+        }
+      ],
+      "gable_roofs": [
+        {
+          "same_surface_both_slopes": true,
+          "material": "Rye thatch | dark weathered bundles.005"
+        }
+      ]
+    },
+    "sha256": "7c35238a6ad9e537449011bfe78b11cd7c568c056ee48153d754cfb83d02b43c"
+  },
+  {
+    "id": "D06",
+    "name": "Плотницкая",
+    "role": "woodworking-production-building",
+    "source": "new",
+    "file": "D06-carpentry-house.glb",
+    "triangles": 9602,
+    "bytes": 929752,
+    "images": 11,
+    "bbox": [
+      5.4025,
+      3.9458,
+      3.3605
+    ],
+    "grade_m": 0.075,
+    "bounds_min_z_m": -0.044872,
+    "reimport": true,
+    "joint_probes": {
+      "doors": [
+        {
+          "recorded": true,
+          "leaf_face_projection_from_log_center_m": [
+            0.03,
+            0.03
+          ],
+          "lintel_continuity": true
+        }
+      ],
+      "gable_roofs": [
+        {
+          "same_surface_both_slopes": true,
+          "material": "Rye thatch | dark weathered bundles.006"
+        }
+      ]
+    },
+    "sha256": "affead7f8b76dcb3661f593fb51acaf92621fb64c7dfc6bfffdea6f4a839143c"
+  },
+  {
+    "id": "D07",
+    "name": "Загон с укрытием",
+    "role": "animal-enclosure-building",
+    "source": "new",
+    "file": "D07-animal-pen.glb",
+    "triangles": 3874,
+    "bytes": 454524,
+    "images": 11,
+    "bbox": [
+      4.1693,
+      3.4636,
+      1.7065
+    ],
+    "grade_m": 0.075,
+    "bounds_min_z_m": -0.025732,
+    "reimport": true,
+    "joint_probes": {
+      "doors": [],
+      "gable_roofs": []
+    },
+    "sha256": "b1c1f4ee2862f01c2bdab8e7a7b5ddc0212c9add064dc879ce1c26b8f8133a71"
+  },
+  {
+    "id": "D08",
+    "name": "Верфь",
+    "role": "shipbuilding-workyard",
+    "source": "new",
+    "file": "D08-shipyard.glb",
+    "triangles": 6596,
+    "bytes": 721824,
+    "images": 13,
+    "bbox": [
+      4.0787,
+      4.7509,
+      2.9998
+    ],
+    "grade_m": 0.075,
+    "bounds_min_z_m": -0.056454,
+    "reimport": true,
+    "joint_probes": {
+      "doors": [],
+      "gable_roofs": [
+        {
+          "same_surface_both_slopes": true,
+          "material": "Rye thatch | dark weathered bundles.008"
+        }
+      ]
+    },
+    "sha256": "dde4ac1c3bdceff0136e391a994a2e798eb5af341008e21ba7cbef1ab54a3c00"
+  }
+]
