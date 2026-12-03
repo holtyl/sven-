@@ -1,21 +1,22 @@
 """Baked Canvas2D visual fallback; same house, road coordinates and plot grid as v18."""
-import bpy, sys, math, random, json
+import bpy, sys, math, random, json, os
 from pathlib import Path
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
-sys.path.insert(0,str(Path(__file__).resolve().parent))
+sys.path.insert(0,str(Path(__file__).resolve().parent/'visual_v18_kit'))
 import mimir_building_kit as kit
 m=kit.m
+from sven_spruce import spruce as add_spruce
 from math import cos,sin,pi,sqrt
 m.rng=random.Random(336)
 r=random.Random(7791)
-bpy.ops.import_scene.gltf(filepath=str(Path('dist/assets/house/sven.glb').resolve()))
+bpy.ops.import_scene.gltf(filepath=str(Path(os.getenv('SVEN_HOUSE_GLB','assets/visual-v18/sven.glb')).resolve()))
 o=next(o for o in bpy.context.scene.objects if o.type=='MESH')
 o.location=(-1,2,-.078);o.rotation_mode='XYZ';o.rotation_euler.z=-pi/2
-b=m.Builder();kit.shell(b,2.71,2.46,1.54,1.11,wall=kit.dark,door=0,window=False,base=.19,over=.23)
+b=m.Builder();kit.shell(b,2.71,2.46,1.54,1.11,wall=kit.wood,door=0,window=False,base=.22,over=.23)
 b.obj('Barn | baseline visual volume').location=(4.35,1.9,0)
 GRADE=0
-segments=[((-7.7,-2),(7.15,-2),.73),((-1.68,-.14),(-1.68,-2),.46),((4.35,.4),(4.35,-2),.45),((2.45,-1.23),(2.45,-2),.34),((-1.98,-2),(-1.98,-3.53),.42)]
+segments=[((-16,-2),(-5.25,-2),.66),((-5.25,-2),(6.15,-2),.73),((6.15,-2),(14.0,-1.63),.66),((-1.68,-.14),(-1.68,-2),.46),((4.35,.4),(4.35,-2),.45),((2.45,-1.23),(2.45,-2),.34),((-1.98,-2),(-1.98,-3.53),.42)]
 def decay(x,a,b):
  u=max(0,min(1,(x-a)/(b-a)));return u*u*(3-2*u)
 def dseg(x,y,p,q):
@@ -23,13 +24,13 @@ def dseg(x,y,p,q):
  return math.hypot(x-p[0]-dx*t,y-p[1]-dy*t)
 def road(x,y):
  q=min(dseg(x,y,a,b)-w for a,b,w in segments)
- return 1-decay(q+.055*sin(x*3.4+y*2.78),-.13,.10)
+ return 1-decay(q+.037*sin(x*3.4+y*2.78)+.018*sin(x*10.8+y*6.4),-.14,.24)
 def elevation(x,y):
  e=max(0,abs(x)-7.0,abs(y)-7.4)
  return min(1,e/5)*(.46+.47*sin(x*.34)*cos(y*.39)+.22*sin(y*.69))
 def covered(x,y):
- return abs(x+1)<2.48 and abs(y-2)<1.65 or abs(x-4.35)<1.69 and abs(y-1.9)<1.57 or -4.79<x<1.39 and -6.83<y<-3.31
-N=172;S=.24;pts=[];faces=[];mix=[]
+ return abs(x+1)<2.48 and abs(y-2)<1.65 or abs(x-4.35)<1.69 and abs(y-1.9)<1.57 or math.hypot(x-2.45,y+.65)<.63 or -4.79<x<1.39 and -6.83<y<-3.31
+N=200;S=.199;pts=[];faces=[];mix=[]
 for j in range(N):
  for i in range(N):
   x=(i-N/2)*S;y=(j-N/2)*S
@@ -44,23 +45,32 @@ for t,v in zip(attr.data,mix):t.value=v
 mat=bpy.data.materials.new('Meadow and compacted earth');mat.use_nodes=True;g.materials.append(mat)
 nt=mat.node_tree;nodes=nt.nodes;p=nodes.get('Principled BSDF');p.inputs['Roughness'].default_value=.93
 def link(a,x,b,y):nt.links.new(a.outputs[x],b.inputs[y])
-geo=nodes.new('ShaderNodeNewGeometry');noise=nodes.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=4.1;noise.inputs['Detail'].default_value=3;link(geo,'Position',noise,'Vector')
+geo=nodes.new('ShaderNodeNewGeometry')
+def cloud(scale,detail):
+ n=nodes.new('ShaderNodeTexNoise');n.inputs['Scale'].default_value=scale;n.inputs['Detail'].default_value=detail
+ link(geo,'Position',n,'Vector');return n
+noise=cloud(1.45,3.1);fine=cloud(37,2);loam=cloud(8.4,2.8)
 blend=nodes.new('ShaderNodeMixRGB');prop=nodes.new('ShaderNodeAttribute');prop.attribute_name='path';link(prop,'Fac',blend,0)
-for index,cs in enumerate((((.026,.054,.018,1),(.134,.233,.055,1)),((.090,.052,.029,1),(.258,.164,.090,1))),1):
- a=nodes.new('ShaderNodeValToRGB');a.color_ramp.elements[0].position=.18;a.color_ramp.elements[1].position=.80
+for index,cs,signal in [
+ (1,((.028,.063,.025,1),(.149,.202,.071,1)),noise),
+ (2,((.108,.069,.036,1),(.235,.152,.082,1)),loam)]:
+ a=nodes.new('ShaderNodeValToRGB');a.color_ramp.elements[0].position=.16;a.color_ramp.elements[1].position=.84
  for i,c in enumerate(cs):a.color_ramp.elements[i].color=c
- link(noise,'Fac',a,'Fac');link(a,'Color',blend,index)
-link(blend,0,p,'Base Color')
-bump=nodes.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.34;bump.inputs['Distance'].default_value=.032
-fine=nodes.new('ShaderNodeTexNoise');fine.inputs['Scale'].default_value=42;link(geo,'Position',fine,'Vector');link(fine,'Fac',bump,'Height');link(bump,0,p,'Normal')
+ link(signal,'Fac',a,'Fac');link(a,'Color',blend,index)
+sh=nodes.new('ShaderNodeMixRGB');sh.blend_type='MULTIPLY';sh.inputs[0].default_value=.16
+link(blend,0,sh,1);link(fine,'Fac',sh,2);link(sh,0,p,'Base Color')
+bump=nodes.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.28;bump.inputs['Distance'].default_value=.019
+link(fine,'Fac',bump,'Height');link(bump,0,p,'Normal')
 # Crop area preserves the old 5×3 centers and uses rough furrow texture.
 soil=m.textured('Warm cultivated loam','stone',(.232,.132,.073));mi=len(m.mats);m.mats.append(soil)
 s=m.Builder()
 for j in range(52):
  for i in range(44):
   x=-4.575+i*5.75/44;y=-6.50+j*3/52;a=5.75/44;d=3/52
-  z=.040+.014*sin(j*.62+.07*i);q=.040+.014*sin((j+1)*.62+.07*i);ch=.75+.14*sin(j*.62+.07*i)+r.uniform(-.06,.06)
-  s.q([(x,y,z),(x+a,y,z),(x+a,y+d,q),(x,y+d,q)],mi,ch,[(i/20,j/25),((i+1)/20,j/25),((i+1)/20,(j+1)/25),(i/20,(j+1)/25)])
+  def z0(i,j):return .044+.011*sin(j*.91+.065*i)+.003*sin(.52*i+2.2*j)
+  z=z0(i,j);ch=.82+.11*sin(j*.91+.065*i)+r.uniform(-.055,.055)
+  if min(i%9,9-i%9)<.25 or min(j%17,17-j%17)<.25:ch*=.88
+  s.q([(x,y,z),(x+a,y,z0(i+1,j)),(x+a,y+d,z0(i+1,j+1)),(x,y+d,z0(i,j+1))],mi,ch,[(i/20,j/25),((i+1)/20,j/25),((i+1)/20,(j+1)/25),(i/20,(j+1)/25)])
 s.obj('Existing 15-plot test field')
 b=m.Builder()
 def line(a,c,rad=.036,mat=kit.dark,n=6):b.stick(a,c,rad,rad*.91,mat,.87,n)
@@ -77,50 +87,74 @@ x,y=2.45,-.65
 for j in range(12):
  a=(cos(j*pi/6),sin(j*pi/6));c=(cos((j+1)*pi/6),sin((j+1)*pi/6))
  for z in (.105,.255,.41):line((x+a[0]*.47,y+a[1]*.47,z),(x+c[0]*.47,y+c[1]*.47,z),.085,kit.wood,8)
+# Shaded water sits inside the rim, never grass showing through.
+wm=len(m.mats); m.mats.append(m.flat('Well | shaded deep water',(.031,.085,.083)))
+m.mats[wm].node_tree.nodes.get('Principled BSDF').inputs['Roughness'].default_value=.32
+ring=[(x+.390*cos(j*2*pi/20),y+.390*sin(j*2*pi/20),.21) for j in range(20)]
+b.add(ring,tuple(range(20)),wm,1,[(.5+.48*cos(j*2*pi/20),.5+.48*sin(j*2*pi/20)) for j in range(20)])
 for s0 in (-1,1):line((x+s0*.58,y,.01),(x+s0*.58,y,1.57),.074)
-line((x-.595,y,1.02),(x+.595,y,1.02),.074);line((x,y,1.03),(x,y,.47),.014,kit.cloth)
+line((x-.595,y,1.02),(x+.595,y,1.02),.074)
+for j in range(7):
+ xj=x-.08+j*.023
+ for i in range(10):
+  a=i*pi/5; c=(i+1)*pi/5
+  line((xj,y+.082*cos(a),1.02+.082*sin(a)),(xj+.002,y+.082*cos(c),1.02+.082*sin(c)),.010,kit.cloth,4)
+line((x,y-.078,1.02),(x,y-.078,.45),.012,kit.cloth)
+line((x+.59,y,1.03),(x+.67,y-.21,1.09),.030,kit.iron)
+line((x+.67,y-.21,1.09),(x+.82,y-.21,1.09),.039,kit.wood)
+for i in range(9):
+ a=i*2*pi/9; c=(i+1)*2*pi/9
+ line((x+.102*cos(a),y-.078+.102*sin(a),.45),(x+.102*cos(c),y-.078+.102*sin(c),.45),.023,kit.wood,6)
+ line((x+.095*cos(a),y-.078+.095*sin(a),.35),(x+.103*cos(a),y-.078+.103*sin(a),.45),.032,kit.wood,5)
 k=len(b.v);kit.roof(b,1.33,1.00,1.49,.44,kit.straw,.13)
 for j in range(k,len(b.v)):
  a,c,z=b.v[j];b.v[j]=(a+x,c+y,z)
 for k in range(6):
  z=.123+(k//3)*.116;x=-3.94+(k%3)*.152
  line((x,-.32,z),(x+.03,.54,z+.014),.079,kit.bark,8)
-for k in range(6500):
+for k in range(4400):
  x=r.uniform(-14,14);y=r.uniform(-13,14)
  if covered(x,y) or road(x,y)>.29 or sin(x*.91+y*.24)+cos(y*.71-x*.44)<-.62 and r.random()<.76:continue
  for j in range(r.randint(3,6)):
   a=r.random()*2*pi;L=r.uniform(.045,.115);dx=cos(a);dy=sin(a);X=x+r.uniform(-.06,.06);Y=y+r.uniform(-.06,.06);z=elevation(X,Y)-.012
-  b.add([(X-dy*.018,Y+dx*.018,z),(X+dy*.017,Y-dx*.017,z),(X+dx*L,Y+dy*L,z+r.uniform(.059,.19))],(0,1,2),kit.moss,r.uniform(.68,1.13),[(.1,0),(.5,0),(.26,1)])
-for k in range(100):
+  b.add([(X-dy*.018,Y+dx*.018,z),(X+dy*.017,Y-dx*.017,z),(X+dx*L,Y+dy*L,z+r.uniform(.049,.133))],(0,1,2),kit.moss,r.uniform(.68,1.13),[(.1,0),(.5,0),(.26,1)])
+for k in range(138):
  x=r.uniform(-13,13);y=r.uniform(-12,12)
  if covered(x,y) or road(x,y)>.12:continue
  b.rock((x,y,elevation(x,y)+.027),(r.uniform(.09,.28),r.uniform(.085,.23),r.uniform(.09,.17)),kit.stone,r.uniform(.63,.92))
 # Clustered spruce silhouettes, clear of door, planting field and road.
-spruce=len(m.mats);m.mats.append(m.textured('Spruce | deep green needles','moss',(.064,.149,.069)))
-tree_sites=[(-5.35,3.38,3.56),(-4.3,4.78,3.01),(-6.45,4.81,4.24),(5.12,3.94,3.14),(6.09,4.60,3.89),(6.40,-.71,2.37),(-6.37,-.58,2.55)]
-tree_sites+= [(r.uniform(-12,11),r.uniform(7.35,13.7),r.uniform(3.0,5.4)) for _ in range(15)]
+needle=len(m.mats);m.mats.append(m.textured('Spruce | needles and tips','moss',(.103,.193,.080)))
+tree_sites=[(-5.50,3.72,3.72),(-4.3,5.01,2.84),(-6.56,5.39,3.98),(5.12,4.06,3.11),(6.1,5.12,3.77),(6.41,-.53,2.24),(-6.52,-.42,2.61)]
+tree_sites+= [(r.uniform(-12,11),r.uniform(7.60,13.7),r.uniform(2.85,5.0)) for _ in range(13)]
 for k,(x,y,h) in enumerate(tree_sites):
- z=elevation(x,y);line((x,y,z-.02),(x+.036,y,z+h*.93),.067,kit.bark,7)
- for j in range(10):
-  f=.22+j*.078;rad=h*.244*(1-f)**1.10;n=11
-  for u in range(n):
-   a=u*2*pi/n+j*.18+k; a1=(u+1)*2*pi/n+j*.18+k
-   d0=rad*(.74+.39*r.random());d1=rad*(.74+.39*r.random())
-   p=(x+cos(a)*d0,y+sin(a)*d0,z+h*f-r.uniform(.03,.14))
-   q=(x+cos(a1)*d1,y+sin(a1)*d1,z+h*f-r.uniform(.03,.14))
-   t=(x+.027,y,z+h*(f+.205))
-   b.add([p,q,t],(0,1,2),spruce,.72+r.random()*.41,[(0,0),(.48,0),(.23,.9)])
+ add_spruce(b,x,y,elevation(x,y),h,needle,kit.bark,313+k*211)
+# Bits of rock pressed into the road margins rather than a pavement overlay.
+for k in range(78):
+ x=r.uniform(-9,9);y=-2+(1 if k%2 else -1)*r.uniform(.59,.81)
+ if covered(x,y):continue
+ b.rock((x,y,elevation(x,y)+.004),(r.uniform(.023,.094),r.uniform(.026,.091),r.uniform(.018,.040)),kit.stone,r.uniform(.69,.91))
+# Tiny clustered spring flowers kept out of traffic and crop plots.
+bloom=len(m.mats);m.mats.append(m.flat('Meadow | white spring petals',(.705,.648,.430)))
+for u,v in [(-3.77,.95),(3.22,-.85),(-5.42,-3.18),(5.94,.14),(-1.50,-6.92)]:
+ for j in range(7):
+  X=u+r.uniform(-.17,.17);Y=v+r.uniform(-.13,.13)
+  if road(X,Y)>.28 or covered(X,Y):continue
+  Z=elevation(X,Y);H=r.uniform(.10,.20);x=X+r.uniform(-.025,.025)
+  line((X,Y,Z-.01),(x,Y,Z+H),.0046,kit.moss,4)
+  for k in range(5):
+   a=k*2*pi/5;c=(k+1)*2*pi/5;B=Z+H
+   b.add([(x,Y,B),(x+.025*cos(a),Y+.025*sin(a),B+.006),(x+.023*cos(c),Y+.023*sin(c),B+.009)],(0,1,2),bloom,r.uniform(.82,1))
 b.obj('Field edges, spruce, old well and useful details')
-sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.samples=27;sc.cycles.use_denoising=False
-sc.world.color=(.23,.27,.28);sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=.22
-m.light('Amber evening',(-7,-4,10),1650,4.5,(1,.79,.55));m.light('Blue open sky',(7,4,10),1180,8,(.69,.84,1));m.light('Soft return',(3,-7,5),350,6,(1,.92,.76))
+sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.samples=int(os.getenv('SVEN_SAMPLES','50'));sc.cycles.use_denoising=False
+sc.world.color=(.24,.28,.32);sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=.30
+m.light('Warm daylight',(-5,-8,11),1710,5.4,(1,.86,.68));m.light('Cool open sky',(7,4,11),1300,9,(.75,.87,1));m.light('Porch bounce',(3,-8,5),500,7,(1,.93,.86))
 bpy.ops.object.camera_add();cam=bpy.context.object;sc.camera=cam
-t=Vector((-.23,-1.02,.6));cam.location=t+Vector((13,-14.5,16.7));cam.rotation_euler=(t-cam.location).to_track_quat('-Z','Y').to_euler()
-cam.data.type='ORTHO';cam.data.ortho_scale=16.2
-sc.render.resolution_x=1020;sc.render.resolution_y=1120;sc.render.resolution_percentage=100
+t=Vector((.39,-1.25,.64));cam.location=t+Vector((13,-14.5,16.7));cam.rotation_euler=(t-cam.location).to_track_quat('-Z','Y').to_euler()
+cam.data.type='ORTHO';cam.data.ortho_scale=18.2
+sc.render.resolution_x=1000;sc.render.resolution_y=1190;sc.render.resolution_percentage=100
 sc.render.image_settings.file_format='JPEG';sc.render.image_settings.quality=92
 def project(x,y,z):
- c=world_to_camera_view(sc,cam,Vector((x,y,z)));return [round(c.x*1020,3),round((1-c.y)*1120,3)]
+ c=world_to_camera_view(sc,cam,Vector((x,y,z)));return [round(c.x*1000,3),round((1-c.y)*1190,3)]
 bpy.context.view_layer.update()
 plots=[]
 for i in range(5):
@@ -129,5 +163,6 @@ for i in range(5):
   poly=[project(x+dx,y+dy,.07) for dx,dy in ((-.575,-.50),(.575,-.50),(.575,.50),(-.575,.50))]
   marks=[project(x+(k-1.5)*.249,y+(l-1)*.268,.074) for k in range(4) for l in range(3)]
   plots.append({'poly':poly,'stems':marks})
-Path('dist/assets/farm-projection.json').write_text(json.dumps({'width':1020,'height':1120,'plots':plots,'house':project(-1,2,1.2)},separators=(',',':')))
-sc.render.filepath=str(Path('dist/assets/farm-visual.jpg').resolve());bpy.ops.render.render(write_still=True)
+out=Path(os.getenv('SVEN_VISUAL_OUT','assets/visual-v18'));out.mkdir(parents=True,exist_ok=True)
+(out/'farm-projection-03.json').write_text(json.dumps({'width':1000,'height':1190,'plots':plots,'house':project(-1,2,1.2)},separators=(',',':')))
+sc.render.filepath=str((out/'farm-visual-03.jpg').resolve());bpy.ops.render.render(write_still=True)

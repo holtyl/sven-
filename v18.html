@@ -14,38 +14,56 @@ footer button.active{background:#806635;border-color:#ebc76a;color:#fff2cb}
 #status{top:calc(84px + env(safe-area-inset-top));font:14px system-ui;color:#f4e6c3;text-shadow:0 1px 5px #14160e;z-index:3}
 #hint{bottom:calc(65px + env(safe-area-inset-bottom));margin:auto;max-width:360px;font:13px system-ui;color:#f4e6c3;background:#21261bdd;border:1px solid #ae93564d}
 @media(max-width:370px){footer{gap:3px;padding-inline:5px}footer button{padding:7px 5px;min-width:33px}h1{font-size:18px}}
-</style><header><h1>Земля Свена <small>ТЕСТ ГРАФИКИ · 02</small></h1><small>Стартовая ферма · Урожай: <span id='count'>0</span></small></header><div id="status">Загрузка стартовой фермы…</div><section id='info'><strong id='objectName'></strong><p id='objectDesc'></p><button id='plant' hidden>Посадить</button> <button id='closeInfo'>Закрыть</button></section><div id='hint'>Выбери посев или сбор</div><footer><button id="minus" aria-label="Отдалить">−</button><button id="home" aria-label="Вернуть ракурс">⌂</button><button id="sow">🌾 Посев</button><button id="reap">Сбор</button><button id="plus" aria-label="Приблизить">+</button><button id="full" aria-label="Полный экран">⛶</button></footer><script src='assets/visual-v18/farm-2d.js?v=2'></script><script>
-(async()=>{try{if(new URLSearchParams(location.search).get('mode')==='2d'){await window.startFarm2D();return;}const T=await import('./vendor/three.module.js'); const { GLTFLoader }=await import('./assets/visual-v18/GLTFLoader.js');
-const scene=new T.Scene();scene.background=new T.Color(0x809d9d);scene.fog=new T.FogExp2(0x6f8c76,.014);
-const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.20));renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;document.body.prepend(renderer.domElement);
+</style><header><h1>Земля Свена <small>ТЕСТ ГРАФИКИ · 03</small></h1><small>Стартовая ферма · Урожай: <span id='count'>0</span></small></header><div id="status">Загрузка стартовой фермы…</div><section id='info'><strong id='objectName'></strong><p id='objectDesc'></p><button id='plant' hidden>Посадить</button> <button id='closeInfo'>Закрыть</button></section><div id='hint'>Выбери посев или сбор</div><footer><button id="minus" aria-label="Отдалить">−</button><button id="home" aria-label="Вернуть ракурс">⌂</button><button id="sow">🌾 Посев</button><button id="reap">Сбор</button><button id="plus" aria-label="Приблизить">+</button><button id="full" aria-label="Полный экран">⛶</button></footer><script src='assets/visual-v18/farm-2d.js?v=3'></script><script>
+(async()=>{let pendingRenderer;try{if(new URLSearchParams(location.search).get('mode')==='2d'){await window.startFarm2D();return;}const T=await import('./vendor/three.module.js'); const { GLTFLoader }=await import('./assets/visual-v18/GLTFLoader.js');
+const scene=new T.Scene();scene.background=new T.Color(0x839d94);scene.fog=new T.FogExp2(0x839d94,.018);
+const mobile=matchMedia('(pointer:coarse)').matches||innerWidth<800;
+const maxDPR=Math.min(devicePixelRatio,mobile?1.07:1.35);
+const renderer=pendingRenderer=new T.WebGLRenderer({antialias:!mobile,powerPreference:'low-power'});
+renderer.setPixelRatio(maxDPR);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
+renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.02;
+renderer.domElement.dataset.svenWebgl='1';document.body.prepend(renderer.domElement);
+T.Cache.enabled=true;
 const camera=new T.OrthographicCamera(-8,8,8,-8,.1,100);let target=new T.Vector3(-.85,0,1.20),zoom=1.04;
-scene.add(new T.HemisphereLight(0xdce8ff,0x807054,1.17));const sun=new T.DirectionalLight(0xffdbab,2.78);sun.position.set(-8,12,7);sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);sun.shadow.radius=3;Object.assign(sun.shadow.camera,{left:-15,right:15,top:15,bottom:-15,near:1,far:60});sun.shadow.normalBias=.009;sun.shadow.bias=-.00015;scene.add(sun);
-const library={"soil":"materials/tilled_soil/tilled_soil_03","trail":"materials/trail/trail_04","wood_oak":"materials/oak/oak_03","wood_dark":"materials/dark_timber/dark_timber_03","stone":"materials/granite/granite_03","grass":"materials/grass/grass_03","roof_shingles":"materials/shingles/shingles_03","bark":"materials/bark/bark_03"};const mats={},loader=new T.TextureLoader(),sets={};function surface(name,repeat=1){const key=name+':'+repeat;if(sets[key])return sets[key];const load=(suffix,color)=>{let t=loader.load((name==='thatch'?'./assets/visual-v18/thatch_'+suffix+'.jpg':((library[name]?'./assets/nordic-library/'+library[name]:name==='planks'?'./assets/nordic-library/materials/oak/oak_03':name==='endgrain'?'./assets/nordic-library/materials/dark_timber/dark_timber_03':'./assets/materials/'+name)+'_'+suffix+'.png')));t.colorSpace=color?T.SRGBColorSpace:T.NoColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(repeat,repeat);t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());return t};return sets[key]={map:load('color',true),normalMap:load('normal',false),roughnessMap:load('roughness',false),normalScale:new T.Vector2(.95,.95),roughness:1}}const grain=surface('grass').map;function mat(c){if(c===0x493526||c===0x59402d)return mats[c]??=new T.MeshStandardMaterial({color:new T.Color(c).multiplyScalar(1.35),...surface('wood_oak',2),roughness:1});let name;if([0x805538,0x805638,0x946443,0x795033,0x67452d,0x775438,0x90633d,0x98683c].includes(c))name='wood_oak';else if([0x392b20,0x65482c].includes(c))name='wood_dark';else if([0x777267,0x77716a,0x77796a].includes(c))name='stone';else if([0x4e5634,0x656b3c,0x777849].includes(c))name='moss';else if(c===0x62452e)name='soil';else if(c===0x65472e)name='bark';else if(c===0x514a3c)name='iron';return mats[c]??=new T.MeshStandardMaterial(name?{color:0xffffff,...surface(name),metalness:name==='iron'?.45:0}:{color:c,roughness:.9})}function mesh(geo,c,x,y,z,parent=scene){let m=new T.Mesh(geo,mat(c));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}function box(x,y,z,a,b,c,col,p=scene){return mesh(new T.BoxGeometry(a,b,c),col,x,y,z,p)}function cyl(x,y,z,a,b,h,col,p=scene,n=10){return mesh(new T.CylinderGeometry(a,b,h,n),col,x,y,z,p)}let seed=12;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+scene.add(new T.HemisphereLight(0xdce9f2,0xa49369,1.55));
+const sun=new T.DirectionalLight(0xffe1bd,2.10);sun.position.set(-9,14,6);sun.target.position.set(.4,0,1.5);sun.castShadow=true;
+sun.shadow.mapSize.set(mobile?1024:1536,mobile?1024:1536);sun.shadow.radius=2;
+Object.assign(sun.shadow.camera,{left:-12,right:12,top:12,bottom:-12,near:1,far:37});
+sun.shadow.normalBias=.015;sun.shadow.bias=-.00020;scene.add(sun,sun.target);
+const library={"soil":"materials/tilled_soil/tilled_soil_03","trail":"materials/trail/trail_04","wood_oak":"materials/oak/oak_03","wood_dark":"materials/dark_timber/dark_timber_03","stone":"materials/granite/granite_03","grass":"materials/grass/grass_03","roof_shingles":"materials/shingles/shingles_03","bark":"materials/bark/bark_03"};const mats={},loader=new T.TextureLoader(),sets={};function surface(name,repeat=1){const key=name+':'+repeat;if(sets[key])return sets[key];const load=(suffix,color)=>{let t=loader.load((name==='thatch'?'./assets/visual-v18/thatch_'+suffix+'.jpg':((library[name]?'./assets/nordic-library/'+library[name]:name==='planks'?'./assets/nordic-library/materials/oak/oak_03':name==='endgrain'?'./assets/nordic-library/materials/dark_timber/dark_timber_03':'./assets/materials/'+name)+'_'+suffix+'.png')));t.colorSpace=color?T.SRGBColorSpace:T.NoColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(repeat,repeat);t.anisotropy=Math.min(mobile?2:4,renderer.capabilities.getMaxAnisotropy());return t};return sets[key]={map:load('color',true),normalMap:load('normal',false),roughnessMap:load('roughness',false),normalScale:new T.Vector2(.95,.95),roughness:1}}const grain=surface('grass').map;function mat(c){if(c===0x493526||c===0x59402d)return mats[c]??=new T.MeshStandardMaterial({color:new T.Color(c).multiplyScalar(1.35),...surface('wood_oak',2),roughness:1});let name;if([0x805538,0x805638,0x946443,0x795033,0x67452d,0x775438,0x90633d,0x98683c].includes(c))name='wood_oak';else if([0x392b20,0x65482c].includes(c))name='wood_dark';else if([0x777267,0x77716a,0x77796a].includes(c))name='stone';else if([0x4e5634,0x656b3c,0x777849].includes(c))name='moss';else if(c===0x62452e)name='soil';else if(c===0x65472e)name='bark';else if(c===0x514a3c)name='iron';return mats[c]??=new T.MeshStandardMaterial(name?{color:0xffffff,...surface(name),metalness:name==='iron'?.45:0}:{color:c,roughness:.9})}function mesh(geo,c,x,y,z,parent=scene){let m=new T.Mesh(geo,mat(c));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}function box(x,y,z,a,b,c,col,p=scene){return mesh(new T.BoxGeometry(a,b,c),col,x,y,z,p)}function cyl(x,y,z,a,b,h,col,p=scene,n=10){return mesh(new T.CylinderGeometry(a,b,h,n),col,x,y,z,p)}let seed=12;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
 function elevation(x,z){let edge=Math.max(0,Math.abs(x)-7.5,Math.abs(z)-7.5);return Math.min(1,edge/5)*(0.85+0.65*Math.sin(x*.34)*Math.cos(z*.39)+.35*Math.sin(z*.69))}
 function beam(a,b,r,c,p=scene,r2=r){let A=new T.Vector3(...a),B=new T.Vector3(...b),v=B.clone().sub(A),m=mesh(new T.CylinderGeometry(r2,r,v.length(),7),c,0,0,0,p);m.position.copy(A.add(B).multiplyScalar(.5));m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize());return m}
-// Terrain: world-space material blending, with a level building and field footprint.
-const ground=new T.PlaneGeometry(90,90,180,180);ground.rotateX(-Math.PI/2);let pos=ground.attributes.position,colors=[];for(let i=0;i<pos.count;i++){let x=pos.getX(i),z=pos.getZ(i);pos.setY(i,elevation(x,z));let v=.5+.23*Math.sin(x*.7)*Math.cos(z*.6)+.15*Math.sin(z*1.7+x*.8);let c=new T.Color().lerpColors(new T.Color(0x4a6938),new T.Color(0x92a049),v);colors.push(c.r,c.g,c.b)}ground.computeVertexNormals();ground.setAttribute('color',new T.Float32BufferAttribute(colors,3));
-let gm=new T.MeshStandardMaterial({vertexColors:true,...surface('grass',36),normalScale:new T.Vector2(.74,.74)});
+// Continuous land under the same fixed gameplay plot grid. No four-sided yard border.
+const ground=new T.PlaneGeometry(90,90,132,132);ground.rotateX(-Math.PI/2);
+let pos=ground.attributes.position,colors=[];
+const turfA=new T.Color(0x728653),turfB=new T.Color(0xa3a86b),turfC=new T.Color();
+for(let i=0;i<pos.count;i++){let x=pos.getX(i),z=pos.getZ(i);pos.setY(i,elevation(x,z));
+ let v=.48+.22*Math.sin(x*.63)*Math.cos(z*.61)+.15*Math.sin(z*1.35+x*.68);
+ turfC.lerpColors(turfA,turfB,v);colors.push(turfC.r,turfC.g,turfC.b)}
+ground.computeVertexNormals();ground.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+let gm=new T.MeshStandardMaterial({vertexColors:true,...surface('grass',34),normalScale:new T.Vector2(.44,.44)});
 gm.onBeforeCompile=s=>{
- s.uniforms.earthTex={value:surface('trail').map};s.uniforms.mossTex={value:surface('moss').map};
+ s.uniforms.earthTex={value:surface('trail').map};
  s.vertexShader='varying vec3 terrainP;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nterrainP=position;');
- s.fragmentShader=`varying vec3 terrainP; uniform sampler2D earthTex; uniform sampler2D mossTex;
+ s.fragmentShader=`varying vec3 terrainP; uniform sampler2D earthTex;
  float lineD(vec2 p,vec2 a,vec2 b){vec2 d=b-a;return length(p-a-d*clamp(dot(p-a,d)/dot(d,d),0.,1.));}
  ` +s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
  vec2 p=terrainP.xz;
- float n=sin(p.x*1.6+sin(p.y*1.1))*cos(p.y*1.7)+.40*sin(p.x*5.1+p.y*3.7);
- float row=lineD(p,vec2(-7.7,2.0),vec2(7.15,2.0))-.73;
- float sw=lineD(p,vec2(-1.68,.14),vec2(-1.68,2.0))-.46;
- float barn=lineD(p,vec2(4.35,-.4),vec2(4.35,2.0))-.45;
- float well=lineD(p,vec2(2.45,1.23),vec2(2.45,2.0))-.34;
- float field=lineD(p,vec2(-1.98,2.0),vec2(-1.98,3.53))-.42;
- float road=1.-smoothstep(-.12,.11,min(min(row,sw),min(min(barn,well),field))+.055*n);
- float edge=1.-smoothstep(.0,.25,abs(max(abs((p.x+1.)/2.14),abs((p.y+2.)/1.40))-1.))*.25;
- float yard=smoothstep(.68,1.36,n)*.22+(1.-edge)*.67;
- float moss=smoothstep(.00,.85,-n)*.44;
- diffuseColor.rgb=mix(diffuseColor.rgb,texture2D(mossTex,p*.70).rgb*vec3(.38,.62,.26),moss);
- vec3 earth=texture2D(earthTex,p*.83).rgb*vec3(.76,.48,.29);
- diffuseColor.rgb=mix(diffuseColor.rgb,earth,max(road*.98,yard));
+ float n=.54*sin(p.x*1.91+sin(p.y*1.27))*cos(p.y*1.83)+.24*sin(p.x*6.1+p.y*4.4)+.12*sin(p.x*11.-p.y*9.03);
+ vec2 mainP=p;mainP.y-=.14*sin(p.x*.91)+.065*cos(p.x*1.71);
+ float roadD=lineD(mainP,vec2(-7.75,2.03),vec2(7.15,1.94))-(.51+.11*sin(p.x*.6+.6));
+ float sideD=min(min(lineD(p,vec2(-1.68,.14),vec2(-1.61,2.03))-.367,lineD(p,vec2(4.35,-.45),vec2(4.27,2.04))-.347),
+                 min(lineD(p,vec2(2.45,1.20),vec2(2.37,2.01))-.276,lineD(p,vec2(-1.97,1.94),vec2(-1.98,3.57))-.35));
+ float road=1.-smoothstep(-.17,.20,min(roadD,sideD)+n*.112);
+ float sw=1.-smoothstep(.74,1.37,length((p-vec2(-1.62,.46))/vec2(.97,.62))+n*.095);
+ float well=1.-smoothstep(.58,1.34,length((p-vec2(2.45,.78))/vec2(.81,.71))+n*.14);
+ float barn=1.-smoothstep(.67,1.36,length((p-vec2(4.30,-.56))/vec2(1.09,.83))+n*.116);
+ float work=1.-smoothstep(.56,1.44,length((p-vec2(-3.46,-.90))/vec2(1.05,.82))+n*.18);
+ float wear=max(road*.92,max(max(sw*.71,well*.56),max(barn*.66,work*.51)));
+ vec3 grass=diffuseColor.rgb*(.995+.096*n);
+ vec3 earth=texture2D(earthTex,p*.89).rgb*vec3(.69,.57,.42);
+ diffuseColor.rgb=mix(grass,earth,wear);
  `)};
 let land=new T.Mesh(ground,gm);land.receiveShadow=true;scene.add(land);
 const roadGroup=new T.Group();scene.add(roadGroup);roadGroup.userData.decorative=true;
@@ -73,10 +91,15 @@ const glass=new T.MeshStandardMaterial({color:0xc5a773,emissive:0x66411f,emissiv
 function windowArt(p,x,y,z,angle,round=false){let q=new T.Group();p.add(q);q.position.set(x,y,z);q.rotation.y=angle;if(round){art(new T.CircleGeometry(.28,32),glass,0,0,.04,q);art(new T.TorusGeometry(.3,.065,8,32),am('wood_dark'),0,0,.07,q);for(let a of [0,Math.PI/2]){let m=board(q,0,0,.085,.53,.045,.05,am('wood_dark'));m.rotation.z=a}}else{board(q,0,0,.025,.70,.80,.16,am('wood_dark',0x9c7956));board(q,0,0,.103,.49,.59,.018,glass);for(let s of [-1,1]){board(q,s*.285,0,.125,.09,.75,.13,am('wood_oak',0xc5a17a));board(q,0,s*.335,.125,.59,.085,.13,am('wood_oak',0xc5a17a));}board(q,0,0,.13,.055,.65,.05,am('wood_dark'));board(q,0,0,.13,.55,.055,.05,am('wood_dark'));board(q,0,-.41,.16,.75,.085,.25,am('wood_dark',0xb6a17f));for(let s of [-1,1])timber([s*.35,.37,.12],[0,.57,.12],.055,q,am('wood_dark'))}}
 function groupAt(x,y,z,p){let q=new T.Group();q.position.set(x,y,z);p.add(q);return q}
 let main=groupAt(-1,-.078,-2,scene);main.userData.pick='Дом Свена';main.userData.entrance=[-.68,0,2.12];
-const approvedHouse=await new GLTFLoader().loadAsync('./assets/visual-v18/sven.glb');
+async function loadApprovedHouse(){
+ const gltf=new GLTFLoader();let timer;
+ try{return await Promise.race([gltf.loadAsync('./assets/visual-v18/sven.glb'),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('3D house load timeout')),12000)})]);}
+ finally{clearTimeout(timer);}
+}
+const approvedHouse=await loadApprovedHouse();
 main.rotation.y=-Math.PI/2; main.add(approvedHouse.scene);
 approvedHouse.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
-const showRoom={version:'v18-visual-01',house:'mimir_log_rune_entry',plots:15,walk:svenWalkEdit,houseGrade:-.078};
+const showRoom={version:'v18-visual-03',house:'mimir_log_rune_entry',plots:15,walk:svenWalkEdit,houseGrade:-.078};
 let barn=groupAt(4.35,0,-1.9,scene);barn.userData.pick='Амбар';barn.userData.entrance=[0,0,1.55];board(barn,0,.075,1.47,1.28,.15,.36,am('wood_dark'));
 masonry(barn,0,.01,0,2.7,2.55,.23);for(let i=0;i<17;i++){let x=-1.28+i*.16;for(let s of [-1,1])board(barn,x,.57,s*1.24,.155,.86,.12,am('planks',0xb49a78))}
 for(let s of [-1,1])for(let i=0;i<16;i++)board(barn,s*1.3,.48,-1.2+i*.16,.12,.68,.155,am('planks',0xb49a78));
@@ -103,17 +126,99 @@ for(let i=0;i<10;i++){let zz=z-.73+i*.16;let m=box(x,1.3,zz,1.38,.09,.17,0x77543
 for(let dz of [-.75,.75])beam([x-.68,1.04,z+dz],[x+.68,1.56,z+dz],.065,0x65482c);
 for(let j=0;j<3;j++)for(let i=0;i<4-j;i++){let xx=x-.39+i*.24+j*.1,yy=.13+j*.21;beam([xx,yy,z-.53],[xx+.02,yy,z+.52],.105,0x65472e);let cap=cyl(xx,yy,z+.535,.095,.095,.025,0xc49a64);cap.rotation.x=Math.PI/2}
 }
-// Solid layered branch clusters, five species profiles, two geometric LODs.
-const treeModels=[],treeNodes=[];const barkM=am('bark',0xb6a18b), foliageM=new T.MeshStandardMaterial({vertexColors:true,roughness:1,side:T.DoubleSide});
-function treeGeometry(type,low){let v=[],c=[];let seed2=type*97+21;function r(){seed2=(seed2*1664525+1013904223)>>>0;return seed2/4294967296}function tri(a,b,d,col){v.push(...a,...b,...d);for(let i=0;i<3;i++)c.push(col.r,col.g,col.b)}
-let tiers=low?8:15,spread=[.23,.29,.34,.25,.31][type];for(let j=0;j<tiers;j++){let f=.16+.82*j/tiers,rad=spread*Math.pow(1-f,.72),n=low?7:11;for(let k=0;k<n;k++){let a=k*6.283/n+j*2.4+r()*.3,L=rad*(.78+r()*.35),dx=Math.cos(a),dz=Math.sin(a),sx=-dz,sz=dx;let col=new T.Color().setHSL(.28+r()*.045,.31+r()*.16,.19+r()*.12);let root=[0,f,0],tip=[dx*L,f-.035*(1-f),dz*L],mid=[dx*L*.48,f+.035,dz*L*.48],w=L*.32;let left=[mid[0]+sx*w,mid[1]-.018,mid[2]+sz*w],right=[mid[0]-sx*w,mid[1]-.018,mid[2]-sz*w];tri(root,left,mid,col);tri(left,tip,mid,col);tri(root,mid,right,col);tri(mid,tip,right,col);let count=low?3:9;for(let q=0;q<count;q++){let t=(q+.5)/count,ww=w*Math.sin(t*Math.PI);for(let s of [-1,1]){let P=[dx*L*t,f+.018*(1-t),dz*L*t],Q=[P[0]+sx*ww*s+dx*L*.12,P[1]-.025,P[2]+sz*ww*s+dz*L*.12],R=[P[0]+dx*L*.15,P[1]+.012,P[2]+dz*L*.15];tri(P,Q,R,col.clone().multiplyScalar(.9+r()*.3))}}}}let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setAttribute('color',new T.Float32BufferAttribute(c,3));g.computeVertexNormals();return g}
+// Solid boughs (no cutout textures): five spruce habits, drooping spines and side sprays.
+const treeModels=[],heroSpruce=[];const barkM=am('bark',0xa59a87);
+const foliageM=new T.MeshStandardMaterial({vertexColors:true,roughness:1,side:T.DoubleSide});
+function treeGeometry(type,low){
+ let v=[],c=[],s=(type*97+21)>>>0;
+ const r=()=>((s=(s*1664525+1013904223)>>>0)/4294967296);
+ const spread=[.233,.203,.258,.225,.197][type],TIER=low?6:10,TAU=Math.PI*2;
+ function tri(a,b,d,col,tint=1){
+  v.push(...a,...b,...d);for(let i=0;i<3;i++)c.push(col.r*tint,col.g*tint,col.b*tint);
+ }
+ const dark=new T.Color(),light=new T.Color();
+ for(let j=0;j<TIER;j++){
+  const k=j/TIER,h=.145+.801*Math.pow(k,.88),n=(low?5:j<6?8:6);
+  let rad=spread*Math.pow(1-h,.77)*(.91+.23*r()),az=TAU*r()+j*2.199;
+  for(let q=0;q<n;q++){
+   const a=az+q*TAU/n+(r()-.5)*.26,dx=Math.cos(a),dz=Math.sin(a),sx=-dz,sz=dx;
+   const L=rad*(.76+.48*r()),lo=.032+.024*(1-h),w=L*(low?.29:.322);
+   const root=[0,h,0],stem=[dx*L*.54,h+lo*.27,dz*L*.54];
+   const tip=[dx*L,h-lo*.66,dz*L],midL=[stem[0]+sx*w,stem[1]-lo*.77,stem[2]+sz*w],midR=[stem[0]-sx*w,stem[1]-lo*.77,stem[2]-sz*w];
+   dark.setHSL(.303+(r()-.5)*.044,.29+r()*.13,.154+.08*r()+.048*h);
+   light.copy(dark).multiplyScalar(1.15);
+   tri(root,midL,stem,dark,.84);tri(root,stem,midR,dark,.89);
+   tri(stem,midL,tip,light);tri(stem,tip,midR,light,.94);
+   if(!low)for(let b of [-1,1])for(let m=0;m<3;m++){
+    const t=(.33+m*.205),ww=w*(.84-m*.17);
+    const h2=h+lo*.34*Math.sin(t*Math.PI)-lo*t*.36;
+    const P=[dx*L*t,h2,dz*L*t],Q=[P[0]+dx*L*.21+sx*ww*b,h2-lo*(.89-.1*m),P[2]+dz*L*.21+sz*ww*b],R=[P[0]+dx*L*.23,h2-.012,P[2]+dz*L*.23];
+    tri(P,Q,R,m===2?light:dark,.88+r()*.20);
+   }
+  }
+ }
+ // Tapered tips instead of the same blunt ring on all variants.
+ dark.setHSL(.307,.32,.27);
+ for(let i=0;i<6;i++){let a=i*TAU/6,b=(i+1)*TAU/6;
+  tri([Math.cos(a)*.037,.887,Math.sin(a)*.037],[Math.cos(b)*.037,.887,Math.sin(b)*.037],[.002,1.016,0],dark,.94);
+ }
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setAttribute('color',new T.Float32BufferAttribute(c,3));g.computeVertexNormals();return g;
+}
 for(let i=0;i<5;i++)treeModels.push([treeGeometry(i,false),treeGeometry(i,true)]);
-const trunkGeo=new T.CylinderGeometry(.006,.035,1,9);for(let i=0;i<100;i++){let x=(rand()-.5)*46,z=(rand()-.5)*46;if(Math.abs(z-2)<1.8||Math.abs(x)<8&&Math.abs(z)<8)continue;let height=1.5+rand()*4.6,type=i%5,p=groupAt(x,elevation(x,z),z,scene);p.scale.setScalar(height);p.rotation.y=rand()*6.28;let trunk=art(trunkGeo,barkM,0,.5,0,p);let crown=art(treeModels[type][0],foliageM,0,0,0,p);crown.castShadow=true;treeNodes.push({p,crown,type});}
-for(let [x,z,H,type] of [[-5.35,-3.38,3.56,0],[-4.3,-4.78,3.01,1],[-6.45,-4.81,4.24,0],[5.12,-3.94,3.14,2],[6.09,-4.60,3.89,0],[6.40,.71,2.37,1],[-6.37,.58,2.55,2]]){let p=groupAt(x,elevation(x,z),z,scene);p.scale.setScalar(H);art(trunkGeo,barkM,0,.5,0,p);let crown=art(treeModels[type][0],foliageM,0,0,0,p);crown.castShadow=true;treeNodes.push({p,crown,type});}
-function updateLOD(){for(let {p,crown,type} of treeNodes){let far=Math.hypot(p.position.x-target.x,p.position.z-target.z)>12/zoom;crown.geometry=treeModels[type][far?1:0]}}
+const trunkGeo=new T.CylinderGeometry(.008,.035,1,7);trunkGeo.translate(0,.5,0);
+const trees=Array.from({length:5},()=>[]);
+for(let i=0;i<98;i++){
+ let x=(rand()-.5)*45,z=(rand()-.5)*44;
+ if((Math.abs(z-2)<1.45 && Math.abs(x)<9)||Math.abs(x)<8.1&&Math.abs(z)<7.8)continue;
+ trees[i%5].push([x,z,1.8+rand()*3.88,rand()*6.283]);
+}
+const farTrunks=new T.InstancedMesh(trunkGeo,barkM,trees.reduce((a,b)=>a+b.length,0)),stamp=new T.Object3D();let trunkCount=0;
+for(let type=0;type<trees.length;type++){
+ if(!trees[type].length)continue;
+ const group=new T.InstancedMesh(treeModels[type][1],foliageM,trees[type].length);
+ trees[type].forEach(([x,z,h,a],i)=>{
+  stamp.position.set(x,elevation(x,z),z);stamp.rotation.y=a;stamp.scale.set(h*.94,h,h*.94);stamp.updateMatrix();
+  group.setMatrixAt(i,stamp.matrix);farTrunks.setMatrixAt(trunkCount++,stamp.matrix);
+ });
+ group.instanceMatrix.needsUpdate=true;group.computeBoundingSphere();scene.add(group);
+}
+farTrunks.instanceMatrix.needsUpdate=true;farTrunks.computeBoundingSphere();scene.add(farTrunks);
+for(let [x,z,H,type] of [[-5.35,-3.38,3.56,0],[-4.3,-4.78,3.01,1],[-6.45,-4.81,4.24,0],[5.12,-3.94,3.14,2],[6.09,-4.60,3.89,0],[6.40,.71,2.37,1],[-6.37,.58,2.55,2]]){
+ let p=groupAt(x,elevation(x,z),z,scene);p.scale.set(H*.97,H,H*.97);p.rotation.y=H*2.4;
+ art(trunkGeo,barkM,0,0,0,p);const crown=art(treeModels[type][0],foliageM,0,0,0,p);
+ heroSpruce.push({p,crown,type,lod:0});
+}
+function updateLOD(){
+ for(let t of heroSpruce){
+  const d=Math.hypot(t.p.position.x-target.x,t.p.position.z-target.z)*zoom, lod=d>(t.lod?13:15)?1:0;
+  if(t.lod!==lod){t.crown.geometry=treeModels[t.type][lod];t.lod=lod;renderer.shadowMap.needsUpdate=true;}
+ }
+}
 const plots=[],duration=30000;let harvest=0,mode='view';
-const soilMat=new T.MeshStandardMaterial({color:0x583323,roughness:1,map:surface('soil').map,normalMap:surface('soil').normalMap,normalScale:new T.Vector2(.25,.25)});
-const field=new T.PlaneGeometry(5.75,3,80,48);field.rotateX(-Math.PI/2);let fa=field.attributes.position;for(let k=0;k<fa.count;k++){let x=fa.getX(k),z=fa.getZ(k);fa.setY(k,.065+.025*Math.cos(z*24+Math.sin(x*13)*.8)+.018*Math.sin(x*47+z*29)*Math.cos(z*37))}field.computeVertexNormals();art(field,soilMat,-1.7,0,5,scene);
+// Preserve plot centers and stem datum (~.08 m). Only feather the visual bed into turf.
+const soilMat=new T.MeshStandardMaterial({color:0xb29677,roughness:1,map:surface('soil').map,
+ normalMap:surface('soil').normalMap,normalScale:new T.Vector2(.44,.44),transparent:true,depthWrite:false});
+soilMat.onBeforeCompile=s=>{
+ s.vertexShader='varying vec3 soilP;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nsoilP=position;');
+ s.fragmentShader='varying vec3 soilP;\n'+s.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+ vec2 field=soilP.xz;
+ vec2 d=abs(field)-vec2(2.58,1.23);
+ float radius=length(max(d,0.))+min(max(d.x,d.y),0.)-.14;
+ float drift=.029*sin(field.x*8.3+field.y*4.1)+.022*sin(-field.x*13.7+field.y*7.1);
+ diffuseColor.a *= 1.-smoothstep(-.10,.185,radius+drift);
+ float row=sin(field.y*24.1+sin(field.x*3.4)*.19);
+ diffuseColor.rgb *= .97+.07*row+.034*sin(field.x*11.5+row);
+ `);
+};
+const field=new T.PlaneGeometry(5.75,3,66,36);field.rotateX(-Math.PI/2);
+let fa=field.attributes.position;
+for(let k=0;k<fa.count;k++){let x=fa.getX(k),z=fa.getZ(k);
+ let edge=Math.min(1,Math.max(0,Math.min(2.875-Math.abs(x),1.5-Math.abs(z))/.31));
+ let wave=.074+.013*Math.cos(z*24.1+Math.sin(x*3.4)*.19)+.006*Math.sin(x*29.7+z*19);
+ fa.setY(k,.008+(wave-.008)*edge);
+}
+field.computeVertexNormals();
+const visualSoil=art(field,soilMat,-1.7,0,5,scene);visualSoil.castShadow=false;visualSoil.renderOrder=1;
 const cropMat=new T.MeshStandardMaterial({color:0xffffff,roughness:1,side:T.DoubleSide}),stemGeo=new T.CylinderGeometry(.009,.014,1,5),leafGeo=new T.BufferGeometry();leafGeo.setAttribute('position',new T.Float32BufferAttribute([0,0,0,.035,.12,.015,.13,.23,0,0,0,0,.13,.23,0,-.025,.12,.015],3));leafGeo.computeVertexNormals();const grainGeo=new T.SphereGeometry(1,6,4);
 function wheat(stage){let group=new T.Group(),stems=[],leaves=[],grains=[],o=new T.Object3D();function add(arr,x,y,z,sx,sy,sz,rx,ry,rz,c){o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.scale.set(sx,sy,sz);o.updateMatrix();arr.push([o.matrix.clone(),c])}
 for(let i=0;i<4;i++)for(let j=0;j<3;j++){let x=-.43+i*.285,z=-.32+j*.32;for(let k=0;k<3;k++){let xx=x+(k-1)*.045,zz=z+Math.sin(k*2)*.04,H=[.13,.31,.48,.57][stage]*(.88+.12*Math.sin(i*4+j*7+k));let c=[0x83a94b,0x668e37,0x879744,0xc3a15a][stage];add(stems,xx,.08+H/2,zz,1,H,1,0,0,(k-1)*.055,c);for(let l=0;l<(stage===0?2:3);l++)add(leaves,xx,.08+H*(.15+l*.19),zz,H*1.6,H*1.6,H*1.6,0,l*2.4+k,0,c);if(stage>=2)for(let n=0;n<5;n++)for(let s of [-1,1])add(grains,xx+s*.021,.08+H+n*.026,zz,.021,.038,.019,0,0,-s*.42,stage===3?0xe3bc66:0x9ca74e)}}
@@ -139,7 +244,7 @@ const smokeCanvas=document.createElement('canvas');smokeCanvas.width=smokeCanvas
 // Instanced grass blades along the forest edge and yard, avoiding planting beds
 {const g=new T.BufferGeometry();let blades=[];for(let i=0;i<7;i++){let a=i*2.4,dx=Math.cos(a),dz=Math.sin(a),w=.009,H=.09+.055*Math.sin(i*2+1);blades.push(-dz*w,0,dx*w,dz*w,0,-dx*w,dx*.06,H,dz*.06)}g.setAttribute('position',new T.Float32BufferAttribute(blades,3));g.computeVertexNormals();const m=new T.MeshStandardMaterial({color:0x778d55,side:T.DoubleSide,roughness:1});const inst=new T.InstancedMesh(g,m,1800),o=new T.Object3D();let n=0;for(let i=0;i<650;i++){let x=(rand()-.5)*23,z=(rand()-.5)*23;if(Math.abs(z-2)<1.05||Math.abs(x+1)<2.5&&Math.abs(z+2)<3||Math.abs(x-4)<1.6&&Math.abs(z+1.8)<2||x>-4.8&&x<1.4&&z>3.3&&z<6.9)continue;for(let j=0;j<3;j++){let xx=x+rand()*.17,zz=z+rand()*.17;o.position.set(xx,elevation(xx,zz)+.015,zz);o.rotation.y=rand()*6.28;o.scale.setScalar(.65+rand()*.7);o.updateMatrix();inst.setMatrixAt(n,o.matrix);inst.setColorAt(n,new T.Color().setHSL(.22+rand()*.06,.35,.43+rand()*.19));n++;if(n===1800)break}if(n===1800)break}inst.count=n;inst.receiveShadow=true;scene.add(inst)}
 // Ground contact shadows: soft baked-style AO decals, no full-screen postprocessing.
-{let c=document.createElement('canvas');c.width=c.height=128;let ctx=c.getContext('2d'),g=ctx.createRadialGradient(64,64,12,64,64,64);g.addColorStop(0,'rgba(22,20,13,.48)');g.addColorStop(.6,'rgba(22,20,13,.24)');g.addColorStop(1,'rgba(22,20,13,0)');ctx.fillStyle=g;ctx.fillRect(0,0,128,128);let tex=new T.CanvasTexture(c);for(let [x,z,w,d] of [[-1,-2,5.1,3.5],[4.35,-1.9,3.7,3.6],[2.45,.65,1.5,1.4]]){let m=new T.Mesh(new T.PlaneGeometry(w,d),new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,.018,z);scene.add(m)}}
+{let c=document.createElement('canvas');c.width=c.height=128;let ctx=c.getContext('2d'),g=ctx.createRadialGradient(64,64,12,64,64,64);g.addColorStop(0,'rgba(27,24,18,.36)');g.addColorStop(.55,'rgba(27,24,18,.19)');g.addColorStop(1,'rgba(22,20,13,0)');ctx.fillStyle=g;ctx.fillRect(0,0,128,128);let tex=new T.CanvasTexture(c);for(let [x,z,w,d] of [[-1,-2,5.03,3.34],[4.35,-1.9,3.20,3.10],[2.45,.65,1.52,1.44],[-3.52,-1.76,1.54,1.65]]){let m=new T.Mesh(new T.PlaneGeometry(w,d),new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,.018,z);scene.add(m)}}
 function resize(){let w=innerWidth,h=innerHeight;renderer.setSize(w,h);let a=w/h,r=9/zoom;camera.left=-r*a;camera.right=r*a;camera.top=r;camera.bottom=-r;camera.updateProjectionMatrix();updateLOD()}function view(){camera.position.copy(target).add(new T.Vector3(13,16,13));camera.lookAt(target);updateLOD()}resize();view();addEventListener('resize',resize);let last,start,selected;const ray=new T.Raycaster(),info=document.querySelector('#info'),plant=document.querySelector('#plant'),plane=new T.Plane(new T.Vector3(0,1,0),-.08),point=new T.Vector3();function cast(x,y){let r=renderer.domElement.getBoundingClientRect();ray.setFromCamera(new T.Vector2((x-r.left)/r.width*2-1,1-(y-r.top)/r.height*2),camera)}
 function plotAt(x,y){cast(x,y);if(!ray.ray.intersectPlane(plane,point))return;let i=Math.floor((point.x+4.575)/1.15),j=Math.floor(point.z-3.5);if(i>=0&&i<5&&j>=0&&j<3)return plots[i*3+j]}
 function setMode(m){mode=mode===m?'view':m;info.style.display='none';document.querySelector('#sow').classList.toggle('active',mode==='sow');document.querySelector('#reap').classList.toggle('active',mode==='reap');document.querySelector('#hint').textContent=mode==='sow'?'Проведи пальцем по свободной земле':mode==='reap'?'Проведи пальцем по золотой пшенице':'Выбери посев или сбор'}
@@ -153,11 +258,19 @@ renderer.domElement.onpointerup=e=>{if(mode==='view'&&start&&Math.hypot(e.client
 document.querySelector('#full').onclick=async()=>{try{if(document.fullscreenElement){await document.exitFullscreen();return}if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen();return}}catch(e){}document.querySelector('#hint').textContent='На iPhone: открой в Safari → Поделиться → На экран «Домой»';};document.addEventListener('fullscreenchange',resize);window.visualViewport?.addEventListener('resize',resize);document.querySelector('#plus').onclick=()=>{zoom=Math.min(2,zoom*1.2);resize()};document.querySelector('#minus').onclick=()=>{zoom=Math.max(.65,zoom/1.2);resize()};document.querySelector('#home').onclick=()=>{target.set(-.85,0,1.20);zoom=1.04;view();resize()};document.querySelector('#status').textContent='';
 // Experimental V7 prop yard, separate from existing farm mechanics.
 let openedLibrary=false; async function openLibrary(){if(openedLibrary)return;openedLibrary=true;const status=document.querySelector('#status');try{
-const files=["01_crate.glb","02_chest.glb","03_bucket.glb","04_tub.glb","05_trough.glb","06_stool.glb","07_bench.glb","08_table.glb","09_shelf.glb","10_ladder.glb","11_fence.glb","12_gate.glb","13_woodpile.glb","14_plank_stack.glb","15_log_stack.glb","16_stump.glb","17_rock.glb","18_boulder.glb","19_cairn.glb","20_millstone.glb","21_mortar.glb","22_pestle.glb","23_clay_pot.glb","24_jug.glb","25_bowl.glb","26_cup.glb","27_plate.glb","28_basket.glb","29_sack.glb","30_hay_bale.glb","31_wheat_bundle.glb","32_flax_bundle.glb","33_rope_coil.glb","34_cart.glb","35_wheel.glb","36_handcart.glb","37_plow.glb","38_rake.glb","39_hoe.glb","40_shovel.glb","41_axe.glb","42_hammer.glb","43_anvil.glb","44_forge.glb","46_drying_rack.glb","47_workbench.glb","48_signpost.glb","49_torch.glb","50_lantern.glb"],loader=new GLTFLoader(),root='https://holtyl.github.io/sven-/assets/art-library/staging/batch50-v7/';let done=0,failed=0;
+const files=["01_crate.glb","02_chest.glb","03_bucket.glb","04_tub.glb","05_trough.glb","06_stool.glb","07_bench.glb","08_table.glb","09_shelf.glb","10_ladder.glb","11_fence.glb","12_gate.glb","13_woodpile.glb","14_plank_stack.glb","15_log_stack.glb","16_stump.glb","17_rock.glb","18_boulder.glb","19_cairn.glb","20_millstone.glb","21_mortar.glb","22_pestle.glb","23_clay_pot.glb","24_jug.glb","25_bowl.glb","26_cup.glb","27_plate.glb","28_basket.glb","29_sack.glb","30_hay_bale.glb","31_wheat_bundle.glb","32_flax_bundle.glb","33_rope_coil.glb","34_cart.glb","35_wheel.glb","36_handcart.glb","37_plow.glb","38_rake.glb","39_hoe.glb","40_shovel.glb","41_axe.glb","42_hammer.glb","43_anvil.glb","44_forge.glb","46_drying_rack.glb","47_workbench.glb","48_signpost.glb","49_torch.glb","50_lantern.glb"],loader=new GLTFLoader(),root='./assets/art-library/staging/batch50-v7/';let done=0,failed=0;const pack=mobile?2:3;
 const labels={crate:'Ящик',chest:'Сундук',bucket:'Ведро',woodpile:'Поленница',anvil:'Наковальня',forge:'Горн'};
-for(let i=0;i<files.length;i+=3){await Promise.all(files.slice(i,i+3).map(async(file,j)=>{try{
+for(let i=0;i<files.length;i+=pack){if(i)await new Promise(resolve=>setTimeout(resolve,0));await Promise.all(files.slice(i,i+pack).map(async(file,j)=>{try{
 const n=i+j,g=await loader.loadAsync(root+file),o=g.scene,b=new T.Box3().setFromObject(o),center=b.getCenter(new T.Vector3()),size=b.getSize(new T.Vector3());const p=new T.Group();p.add(o);o.position.set(-center.x,-b.min.y,-center.z);const scale=Math.min(1.4,1.15/Math.max(size.x,size.z,size.y,.1));p.scale.setScalar(scale);const x=8.5+(n%7)*1.65,z=-5+Math.floor(n/7)*1.65;p.position.set(x,elevation(x,z),z);p.userData.pick=labels[file.slice(3,-4)]||file.slice(3,-4).replaceAll('_',' ');o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;}});scene.add(p);done++;}catch(e){failed++;console.warn(file,e)}}));status.textContent='V7: '+done+'/'+files.length+' · ошибок '+failed;renderer.shadowMap.needsUpdate=true;}
 }catch(e){status.textContent='Каталог V7 недоступен: '+e.message;openedLibrary=false}}
 document.querySelector('header').insertAdjacentHTML('beforeend','<button id="assetYard" style="float:right;padding:5px;font-size:12px">Модели V7</button>');document.querySelector('#assetYard').onclick=()=>{target.set(13,0,0);zoom=.85;view();resize();openLibrary()};
-renderer.render(scene,camera);document.documentElement.dataset.svenReady='1';window.svenVisual=showRoom;let lastFrame=0,perfStart=0,frames=0,ratio=Math.min(devicePixelRatio,1.15);renderer.setAnimationLoop((ms)=>{if(ms-lastFrame<32)return;lastFrame=ms;if(!perfStart)perfStart=ms;frames++;if(ms-perfStart>4000){let fps=frames*1000/(ms-perfStart),next=fps<23?Math.max(.75,ratio-.1):fps>29?Math.min(1.15,devicePixelRatio,ratio+.05):ratio;if(Math.abs(next-ratio)>.01){ratio=next;renderer.setPixelRatio(ratio);resize()}frames=0;perfStart=ms;}let t=ms*.001;for(let p of plots)if(p.userData.planted){let s=Math.min(3,Math.floor((Date.now()-p.userData.planted)/10000));if(s!==p.userData.stage)showStage(p,s);p.userData.crop.rotation.z=Math.sin(t*2+p.position.x)*.025}smoke.forEach((s,i)=>{let f=(t*.18+i/9)%1;s.position.set(-.31+f*.85+Math.sin(f*7+i)*.09,3.24+f*2.0,-1.43+f*.35);s.scale.setScalar(.25+f*.85);s.material.opacity=.32*Math.sin(Math.PI*f)});renderer.render(scene,camera)}); }catch(e){document.querySelector('#status').textContent='Открываю облегчённый вид…';try{await window.startFarm2D()}catch(other){document.querySelector('#status').textContent='Не удалось открыть двор: '+other.message}}})();
+renderer.render(scene,camera);document.documentElement.dataset.svenReady='1';window.svenVisual=showRoom;
+let lastFrame=0,perfStart=0,frames=0,ratio=maxDPR;const minDPR=Math.min(maxDPR,mobile?.73:.82);
+document.addEventListener('visibilitychange',()=>{lastFrame=perfStart=frames=0;});
+renderer.setAnimationLoop((ms)=>{if(document.hidden||ms-lastFrame<(mobile?31:23))return;
+ lastFrame=ms;if(!perfStart)perfStart=ms;frames++;
+ if(ms-perfStart>4500){let fps=frames*1000/(ms-perfStart),next=fps<(mobile?23:29)?Math.max(minDPR,ratio-.10):fps>(mobile?29:39)?Math.min(maxDPR,ratio+.05):ratio;
+ if(Math.abs(next-ratio)>.01){ratio=next;renderer.setPixelRatio(ratio);resize()}frames=0;perfStart=ms;}let t=ms*.001;for(let p of plots)if(p.userData.planted){let s=Math.min(3,Math.floor((Date.now()-p.userData.planted)/10000));if(s!==p.userData.stage)showStage(p,s);p.userData.crop.rotation.z=Math.sin(t*2+p.position.x)*.025}smoke.forEach((s,i)=>{let f=(t*.18+i/9)%1;s.position.set(-.31+f*.85+Math.sin(f*7+i)*.09,3.24+f*2.0,-1.43+f*.35);s.scale.setScalar(.25+f*.85);s.material.opacity=.32*Math.sin(Math.PI*f)});renderer.render(scene,camera)}); }catch(e){if(pendingRenderer){pendingRenderer.setAnimationLoop(null);pendingRenderer.domElement.remove();pendingRenderer.dispose();}
+ console.warn('WebGL farm could not start; using 2D',e);
+ document.querySelector('#status').textContent='Открываю облегчённый вид…';try{await window.startFarm2D()}catch(other){document.querySelector('#status').textContent='Не удалось открыть двор: '+other.message}}})();
 </script><script>window.addEventListener('error',e=>{if(e.target===window&&!document.documentElement.dataset.svenReady)document.querySelector('#status').textContent='Ошибка загрузки. Обновите страницу.'},true)</script></html>
