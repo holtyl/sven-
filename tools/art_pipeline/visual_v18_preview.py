@@ -6,7 +6,7 @@ from bpy_extras.object_utils import world_to_camera_view
 sys.path[:0]=[str(Path(__file__).resolve().parent),str(Path(__file__).resolve().parent/'visual_v18_kit')]
 import mimir_building_kit as kit
 m=kit.m
-from sven_spruce import spruce as add_spruce
+from sven_spruce import spruce as add_spruce,make_needle_material
 from math import cos,sin,pi,sqrt
 m.rng=random.Random(336)
 r=random.Random(7791)
@@ -35,39 +35,53 @@ def elevation(x,y):
  return outer+apron*(bank+shoulder+.062*sin(x*1.01+y*1.13))
 def covered(x,y):
  return abs(x+1)<2.48 and abs(y-2)<1.65 or abs(x-4.35)<1.69 and abs(y-1.9)<1.57 or math.hypot(x-2.45,y+.65)<.63 or -4.79<x<1.39 and -6.83<y<-3.31
-N=200;S=.199;pts=[];faces=[];mix=[]
+# Continuous, low meadow. Major color changes are cast light/shadow
+# instead of painted islands. Small plant detail is rendered on both sides.
+N=186;S=.216;pts=[];faces=[];mix=[]
 for j in range(N):
  for i in range(N):
-  x=(i-N/2)*S;y=(j-N/2)*S
-  pts.append((x,y,elevation(x,y)));mix.append(road(x,y))
+  x=(i-N/2)*S;y=(j-N/2)*S;r0=road(x,y)
+  pts.append((x,y,elevation(x,y)));mix.append(r0)
   if i and j:
    a=j*N+i;faces.append((a-N-1,a-N,a,a-1))
-g=bpy.data.meshes.new('Meadow grade and connected paths');g.from_pydata(pts,[],faces)
-ob=bpy.data.objects.new('Meadow grade and connected paths',g);bpy.context.collection.objects.link(ob)
+g=bpy.data.meshes.new('Meadow grade with glades and connected paths');g.from_pydata(pts,[],faces)
+ob=bpy.data.objects.new(g.name,g);bpy.context.collection.objects.link(ob)
 for f in g.polygons:f.use_smooth=True
-attr=g.attributes.new('path','FLOAT','POINT')
-for t,v in zip(attr.data,mix):t.value=v
-mat=bpy.data.materials.new('Meadow and compacted earth');mat.use_nodes=True;g.materials.append(mat)
-nt=mat.node_tree;nodes=nt.nodes;p=nodes.get('Principled BSDF');p.inputs['Roughness'].default_value=.93
+for key,values in [('path',mix)]:
+ attr=g.attributes.new(key,'FLOAT','POINT')
+ attr.data.foreach_set('value',values)
+mat=bpy.data.materials.new('Meadow | short turf and compacted earth');mat.use_nodes=True;g.materials.append(mat)
+nt=mat.node_tree;nodes=nt.nodes;p=nodes.get('Principled BSDF');p.inputs['Roughness'].default_value=.95
 def link(a,x,b,y):nt.links.new(a.outputs[x],b.inputs[y])
 geo=nodes.new('ShaderNodeNewGeometry')
 def cloud(scale,detail):
  n=nodes.new('ShaderNodeTexNoise');n.inputs['Scale'].default_value=scale;n.inputs['Detail'].default_value=detail
  link(geo,'Position',n,'Vector');return n
-noise=cloud(1.45,3.1);fine=cloud(37,2);loam=cloud(8.4,2.8)
-blend=nodes.new('ShaderNodeMixRGB');prop=nodes.new('ShaderNodeAttribute');prop.attribute_name='path';link(prop,'Fac',blend,0)
-for index,cs,signal in [
- (1,((.026,.054,.022,1),(.155,.207,.070,1)),noise),
- (2,((.122,.078,.043,1),(.229,.153,.084,1)),loam)]:
- a=nodes.new('ShaderNodeValToRGB');a.color_ramp.elements[0].position=.16;a.color_ramp.elements[1].position=.84
- for i,c in enumerate(cs):a.color_ramp.elements[i].color=c
- link(signal,'Fac',a,'Fac');link(a,'Color',blend,index)
-sh=nodes.new('ShaderNodeMixRGB');sh.blend_type='MULTIPLY';sh.inputs[0].default_value=.16
-link(blend,0,sh,1);link(fine,'Fac',sh,2);link(sh,0,p,'Base Color')
-bump=nodes.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.28;bump.inputs['Distance'].default_value=.019
-link(fine,'Fac',bump,'Height');link(bump,0,p,'Normal')
-# Long cultivated strips, with three contiguous plots per strip. The ploughed
-# shapes taper into the earth; no vertical tray wall or foreground stone step.
+def ramp(signal,output,stops):
+ a=nodes.new('ShaderNodeValToRGB')
+ el=a.color_ramp.elements;el[0].position,el[0].color=stops[0];el[1].position,el[1].color=stops[-1]
+ for x,c in stops[1:-1]:el.new(x).color=c
+ a.color_ramp.interpolation='EASE';link(signal,output,a,'Fac');return a
+turf_base=cloud(.62,1.0)
+grass=ramp(turf_base,'Fac',[(.06,(.110,.177,.049,1)),(.94,(.128,.193,.051,1))])
+# A close-mown grain made of small overlapping tapered directions, not a
+# high-contrast color cloud. On grass only; do not emboss the walking track.
+vec=nodes.new('ShaderNodeVectorMath');vec.operation='MULTIPLY';vec.inputs[1].default_value=(18,33,2)
+link(geo,'Position',vec,0)
+grass_grain=nodes.new('ShaderNodeTexNoise');grass_grain.inputs['Scale'].default_value=1.04
+grass_grain.inputs['Detail'].default_value=2.5
+link(vec,'Vector',grass_grain,'Vector')
+duff=nodes.new('ShaderNodeMixRGB');duff.blend_type='MULTIPLY';duff.inputs[0].default_value=.15
+link(grass,'Color',duff,1);link(grass_grain,'Fac',duff,2)
+dry=cloud(7.5,2.2);earth=ramp(dry,'Fac',[(.15,(.141,.094,.050,1)),(.86,(.221,.152,.082,1))])
+mix_mat=nodes.new('ShaderNodeMixRGB');path_attr=nodes.new('ShaderNodeAttribute');path_attr.attribute_name='path'
+link(path_attr,'Fac',mix_mat,0);link(duff,0,mix_mat,1);link(earth,'Color',mix_mat,2)
+grain=cloud(43,2);detail=nodes.new('ShaderNodeMixRGB');detail.blend_type='MULTIPLY';detail.inputs[0].default_value=.12
+link(grain,'Fac',detail,2);link(mix_mat,0,detail,1);link(detail,0,p,'Base Color')
+bump=nodes.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.24;bump.inputs['Distance'].default_value=.014
+link(grain,'Fac',bump,'Height');link(bump,0,p,'Normal')
+# One uninterrupted ploughed surface with regular furrows. The five
+# touch columns and three rows remain logically distinct, with no turf seams.
 soil=bpy.data.materials.new('Garden | moist loam and coarse crumbs')
 soil.diffuse_color=(.154,.085,.046,1);soil.use_nodes=True
 sn=soil.node_tree.nodes;sl=soil.node_tree.links;sp=sn.get('Principled BSDF');sp.inputs['Roughness'].default_value=.91
@@ -77,30 +91,29 @@ def soil_noise(scale,detail):
  sl.new(pos.outputs['Position'],t.inputs['Vector']);return t
 bed_macro=soil_noise(7.5,3.3);bed_grit=soil_noise(58,2.)
 cr=sn.new('ShaderNodeValToRGB');cr.color_ramp.elements[0].position=.17
-cr.color_ramp.elements[0].color=(.032,.016,.008,1);cr.color_ramp.elements[1].position=.85
-cr.color_ramp.elements[1].color=(.179,.096,.045,1)
+cr.color_ramp.elements[0].color=(.045,.024,.012,1);cr.color_ramp.elements[1].position=.85
+cr.color_ramp.elements[1].color=(.154,.084,.045,1)
 sl.new(bed_macro.outputs['Fac'],cr.inputs['Fac']);sl.new(cr.outputs['Color'],sp.inputs['Base Color'])
 bn=sn.new('ShaderNodeBump');bn.inputs['Strength'].default_value=.47;bn.inputs['Distance'].default_value=.024
 sl.new(bed_grit.outputs['Fac'],bn.inputs['Height']);sl.new(bn.outputs['Normal'],sp.inputs['Normal'])
-def bed_level(dx,y,i):
- edge=1-decay(abs(dx)+.009*sin(12*y+i),.345,.532)
- cap=decay(y,-6.53,-6.30)*(1-decay(y,-3.71,-3.48))
- ridge=(.5+.5*cos(2*pi*(dx-.006*sin(y*8+i))/.249))**2.7
- return edge*cap*(.055+.102*ridge+.013*sin(y*13+i)+.006*sin(y*41+dx*26))-.018
-vb=[];fb=[];NX,NY=29,86
-for i in range(5):
- k=len(vb);cx=-4+i*1.15
- for j in range(NY):
-  y=-6.55+j*3.09/(NY-1)
-  for u in range(NX):
-   dx=-.55+u*1.10/(NX-1)
-   vb.append((cx+dx,y,bed_level(dx,y,i)))
-   if u and j:
-    q=k+j*NX+u;fb.append((q-NX-1,q-NX,q,q-1))
-bm=bpy.data.meshes.new('Five cultivated strips with furrows');bm.from_pydata(vb,[],fb);bm.materials.append(soil)
+field_x=-1.70; furrow_pitch=1.15/4
+def bed_level(x,y):
+ dx=x-field_x;dy=y+5
+ # A gently rolled edge, not a ledge.
+ edge=1-decay(math.hypot(max(0,abs(dx)-2.62),max(0,abs(dy)-1.28)),.015,.220)
+ f=(.5+.5*cos(2*pi*((x+4)-furrow_pitch/2-.004*sin(y*8))/furrow_pitch))**2.15
+ return edge*(.034+.048*f+.004*sin(y*37+x*29))-.010
+vb=[];fb=[];NX,NY=164,95
+for j in range(NY):
+ y=-6.53+j*3.06/(NY-1)
+ for u in range(NX):
+  x=field_x-2.89+u*5.78/(NX-1)
+  vb.append((x,y,bed_level(x,y)))
+  if u and j:
+   q=j*NX+u;fb.append((q-NX-1,q-NX,q,q-1))
+bm=bpy.data.meshes.new('One continuous ploughed field');bm.from_pydata(vb,[],fb);bm.materials.append(soil)
 bo=bpy.data.objects.new(bm.name,bm);bpy.context.collection.objects.link(bo)
 for f in bm.polygons:f.use_smooth=True
-
 b=m.Builder()
 def line(a,c,rad=.036,mat=kit.dark,n=6):b.stick(a,c,rad,rad*.91,mat,.87,n)
 def fence(a,c):
@@ -141,18 +154,62 @@ for j in range(k,len(b.v)):
 for k in range(6):
  z=.123+(k//3)*.116;x=-3.94+(k%3)*.152
  line((x,-.32,z),(x+.03,.54,z+.014),.079,kit.bark,8)
-for k in range(4400):
- x=r.uniform(-14,14);y=r.uniform(-13,14)
- if covered(x,y) or road(x,y)>.29 or sin(x*.91+y*.24)+cos(y*.71-x*.44)<-.62 and r.random()<.76:continue
- for j in range(r.randint(3,6)):
-  a=r.random()*2*pi;L=r.uniform(.045,.115);dx=cos(a);dy=sin(a);X=x+r.uniform(-.06,.06);Y=y+r.uniform(-.06,.06);z=elevation(X,Y)-.012
-  b.add([(X-dy*.018,Y+dx*.018,z),(X+dy*.017,Y-dx*.017,z),(X+dx*L,Y+dy*L,z+r.uniform(.049,.133))],(0,1,2),kit.moss,r.uniform(.68,1.13),[(.1,0),(.5,0),(.26,1)])
-for k in range(138):
- x=r.uniform(-13,13);y=r.uniform(-12,12)
- if covered(x,y) or road(x,y)>.12:continue
- b.rock((x,y,elevation(x,y)+.027),(r.uniform(.09,.28),r.uniform(.085,.23),r.uniform(.09,.17)),kit.stone,r.uniform(.63,.92))
+# Grow curved ribbon blades from a common root; span roughly 2-4 pixels
+# across at the far camera (lit edge), never isolated black confetti.
+rng=random.Random(59248)
+verts=[];quads=[];tones=[]
+def blade(x,y,z,h,L,w,a,green):
+ dx,dy=cos(a),sin(a);sx,sy=-dy,dx
+ idx=len(verts); rgb=green
+ speed=.56+.39*rng.random()
+ for t,wf in ((0,.52),(.31,1),(.68,.64),(1,0)):
+  k=L*t**1.65;high=h*sin(t*1.43)*speed
+  cx=x+dx*k;cy=y+dy*k
+  shade=.85+.24*t
+  verts.extend(((cx+sx*w*wf,cy+sy*w*wf,z+high),(cx-sx*w*wf,cy-sy*w*wf,z+high+.012*wf)))
+  tones.extend([tuple(c*shade for c in rgb)+(1,),tuple(c*shade*.90 for c in rgb)+(1,)])
+ for j in range(3):
+  a0=idx+2*j
+  quads.append((a0,a0+1,a0+3,a0+2) if j<2 else (a0,a0+1,a0+2))
+greens=[(.136,.204,.051),(.134,.212,.046),(.123,.189,.042),(.148,.224,.058),(.116,.192,.043)]
+# Stratified, jittered positions to remove isolated clumps. All size changes
+# are gentle; on the far camera it reads as a continuous meadow texture.
+for j in range(176):
+ for i in range(188):
+  x=-16.1+i*.174+rng.uniform(-.085,.085);y=-15.2+j*.178+rng.uniform(-.085,.085)
+  if covered(x,y) or road(x,y)>.32:continue
+  z=elevation(x,y)
+  a0=rng.random()*2*pi
+  # Make the edges extend past the camera and softly meet the far ground.
+  outer=max(abs(x)-12,abs(y)-12,0)
+  scarcity=1-.50*decay(outer,0,6)
+  if rng.random()>scarcity:continue
+  for n in range(rng.choice((2,3,3,4))):
+   H=rng.uniform(.065,.121)
+   L=H*rng.uniform(.65,1.32)
+   X=x+rng.uniform(-.069,.069);Y=y+rng.uniform(-.069,.069)
+   if covered(X,Y) or road(X,Y)>.34:continue
+   blade(X,Y,elevation(X,Y)-.012,H,L,rng.uniform(.008,.013),a0+n*2.38,
+         greens[rng.randrange(len(greens))])
+gm=bpy.data.meshes.new('Swept meadow grasses');gm.from_pydata(verts,[],quads);gm.update()
+for f in gm.polygons:f.use_smooth=True
+l=gm.color_attributes.new(name='Blade tint',type='FLOAT_COLOR',domain='POINT')
+l.data.foreach_set('color',[c for t in tones for c in t])
+leaf=bpy.data.materials.new('Meadow grasses | root to lit tip');leaf.use_nodes=True;gm.materials.append(leaf)
+nd=leaf.node_tree.nodes; ll=leaf.node_tree.links;bs=nd.get('Principled BSDF')
+bs.inputs['Roughness'].default_value=.96;bs.inputs['Specular IOR Level'].default_value=.22
+color=nd.new('ShaderNodeVertexColor');color.layer_name='Blade tint'
+ll.new(color.outputs['Color'],bs.inputs['Base Color'])
+ll.new(color.outputs['Color'],bs.inputs['Emission Color']);bs.inputs['Emission Strength'].default_value=.25
+go=bpy.data.objects.new(gm.name,gm);bpy.context.collection.objects.link(go)
+# Small rocks read best together, at grass banks.
+for X,Y,A,B in [(-5.46,.35,.80,.64),(6.2,1.1,.66,.59),(3.9,-3.80,.92,.62),(-4.55,-7.65,.85,.56)]:
+ for k in range(7):
+  x=X+rng.uniform(-A,A);y=Y+rng.uniform(-B,B)
+  if covered(x,y) or road(x,y)>.12:continue
+  q=rng.uniform(.076,.19);b.rock((x,y,elevation(x,y)+.013),(q,q*.87,q*.59),kit.stone,rng.uniform(.77,.99))
 # Clustered spruce silhouettes, clear of door, planting field and road.
-needle=len(m.mats);m.mats.append(m.textured('Spruce | needles and tips','moss',(.103,.193,.080)))
+needle=len(m.mats);m.mats.append(make_needle_material(m))
 tree_sites=[(-5.50,3.72,3.72),(-4.3,5.01,2.84),(-6.56,5.39,3.98),(5.12,4.06,3.11),(6.1,5.12,3.77),(6.41,-.53,2.24),(-6.52,-.42,2.61)]
 tree_sites+= [(r.uniform(-12,11),r.uniform(7.60,13.7),r.uniform(2.85,5.0)) for _ in range(13)]
 for k,(x,y,h) in enumerate(tree_sites):
@@ -162,76 +219,33 @@ for k in range(78):
  x=r.uniform(-9,9);y=-2+(1 if k%2 else -1)*r.uniform(.59,.81)
  if covered(x,y):continue
  b.rock((x,y,elevation(x,y)+.004),(r.uniform(.023,.094),r.uniform(.026,.091),r.uniform(.018,.040)),kit.stone,r.uniform(.69,.91))
-# Tiny clustered spring flowers kept out of traffic and crop plots.
-bloom=len(m.mats);m.mats.append(m.flat('Meadow | white spring petals',(.705,.648,.430)))
-for u,v in [(-3.77,.95),(3.22,-.85),(-5.42,-3.18),(5.94,.14),(-1.50,-6.92)]:
- for j in range(7):
-  X=u+r.uniform(-.17,.17);Y=v+r.uniform(-.13,.13)
-  if road(X,Y)>.28 or covered(X,Y):continue
-  Z=elevation(X,Y);H=r.uniform(.10,.20);x=X+r.uniform(-.025,.025)
-  line((X,Y,Z-.01),(x,Y,Z+H),.0046,kit.moss,4)
-  for k in range(5):
-   a=k*2*pi/5;c=(k+1)*2*pi/5;B=Z+H
-   b.add([(x,Y,B),(x+.025*cos(a),Y+.025*sin(a),B+.006),(x+.023*cos(c),Y+.023*sin(c),B+.009)],(0,1,2),bloom,r.uniform(.82,1))
-# Small clusters: feathered ferns in shade and humid broadleaf on meadow margins.
-floral=random.Random(2004)
-leaf_mats=[]
-for name,col in [('Deep fern',(.059,.139,.028)),('Lit fern',(.168,.276,.057)),
-                 ('Plantain leaf',(.061,.143,.027)),('Leaf edge',(.113,.181,.039)),
-                 ('Heather',(.330,.120,.147))]:
- leaf_mats.append(len(m.mats));m.mats.append(m.flat(name,col))
-def leaflet(base,direction,w,length,high,ma,mb):
- x,y,z=base;a,c=direction
- end=(x+a*length,y+c*length,z+high*.52)
- mid=(x+a*length*.54,y+c*length*.54,z+high)
- left=(mid[0]+c*w,mid[1]-a*w,mid[2]-.017)
- right=(mid[0]-c*w,mid[1]+a*w,mid[2]-.019)
- b.q([base,left,end,mid],ma);b.q([base,mid,end,right],mb)
-for X,Y,mode,scale in [(-5.1,-2.99,0,.79),(-5.12,-5.18,0,.93),(-4.86,-6.85,0,.83),
-                        (1.68,-5.86,1,.76),(1.76,-4.18,1,.92),(1.54,-3.43,1,.71),
-                        (-5.86,.25,0,1.1),(-5.44,.65,0,.79),(5.51,-.2,1,.92),
-                        (5.92,.57,0,1.01),(2.88,-.19,0,.81),(-3.56,-.87,1,.66)]:
- z=elevation(X,Y)
- for j in range(7):
-  a=j*2.399+floral.uniform(-.24,.24);aa,cc=cos(a),sin(a);L=scale*floral.uniform(.25,.49)
-  if mode:
-   leaflet((X,Y,z+.008),(aa,cc),L*.21,L,L*.49,leaf_mats[2],leaf_mats[3]);continue
-  prev=(X,Y,z-.006)
-  for k in range(1,7):
-   t=k/6;pt=(X+aa*L*t,Y+cc*L*t,z+L*.73*sin(t*1.96))
-   line(prev,pt,.0054,leaf_mats[1],4);prev=pt
-   if k in range(2,6):
-    for side in (-1,1):
-     a1=a+side*.92
-     leaflet(pt,(cos(a1),sin(a1)),L*.050*(1-t*.63),L*.41*(1-t*.68),L*.10,leaf_mats[0],leaf_mats[1])
-for X,Y in [(-5.24,-3.35),(1.63,-6.58),(-4.67,-6.94),(5.11,-.53)]:
- for j in range(5):
-  x=X+floral.uniform(-.20,.20);y=Y+floral.uniform(-.15,.15);z=elevation(x,y)
-  h=floral.uniform(.105,.218)
-  line((x,y,z-.008),(x+.022,y,z+h),.0075,leaf_mats[1],4)
-  for k in range(3):
-   b.rock((x+.006*k,y,z+h*.8+k*.019),(.027-k*.003,.024-k*.003,.024),leaf_mats[4],.87+floral.random()*.16)
-# A subtle low meadow outcrop breaks the flat foreground: feet buried,
-# blades and young heather arc out of its moist edge rather than sit on top.
-for X,Y,U in [(2.32,-8.64,1),(-4.34,-7.54,.75)]:
- for j in range(6):
-  x=X+floral.uniform(-.50,.50)*U;y=Y+floral.uniform(-.35,.35)*U
-  f=floral.uniform(.53,1.17)*U
-  b.rock((x,y,elevation(x,y)+.040*f),(.31*f,.22*f,.15*f),kit.stone,.71+floral.random()*.14)
- for j in range(13):
-  an=j*2.40;rr=floral.uniform(.39,.68)*U;x=X+cos(an)*rr;y=Y+sin(an)*rr
-  z=elevation(x,y);h=floral.uniform(.12,.23)*U
-  for k in range(3):
-   a=an+k*1.9
-   leaflet((x,y,z+.004),(cos(a),sin(a)),h*.12,h*.86,h*.62,leaf_mats[0],leaf_mats[1])
-  if j%2:
-   line((x,y,z),(x+.027,y,z+h),.0054,leaf_mats[1],4)
-   for k in range(3):
-    b.rock((x+.009*k,y,z+h*.76+k*.018),(.019,.016,.023),leaf_mats[4],.74+floral.random()*.23)
+# Broadleaf rosettes stay small and rooted: one species, two leaf tones.
+# Keep the area inside the field fully agricultural, not planted with decor.
+floral=random.Random(420)
+dark_leaf=len(m.mats);m.mats.append(m.flat('Clover and broadleaf | shaded face',(.096,.164,.045)))
+lit_leaf=len(m.mats);m.mats.append(m.flat('Clover and broadleaf | lit face',(.126,.200,.054)))
+for X,Y,n in [(-4.97,.52,8),(2.97,-.78,5),(-4.97,-5.43,5),(1.58,-6.73,6),(-4.37,-7.55,7),(2.06,-8.60,6),(5.30,.16,7)]:
+ for j in range(n):
+  x=X+floral.uniform(-.20,.20);y=Y+floral.uniform(-.18,.18)
+  if covered(x,y) or road(x,y)>.27:continue
+  z=elevation(x,y)+.002
+  for k in range(4):
+   a=k*pi*.50+floral.uniform(-.25,.25);dx,dy=cos(a),sin(a);L=floral.uniform(.061,.121)
+   X1=x+dx*L*.60;Y1=y+dy*L*.60;W=.23*L;H=z+L*.60
+   l=(X1-dy*W,Y1+dx*W,H-.010);r=(X1+dy*W,Y1-dx*W,H-.009)
+   mid=(X1,Y1,H);p=(x,y,z);q=(x+dx*L,y+dy*L,z+L*.28)
+   b.q([p,r,q,mid],dark_leaf);b.q([p,mid,q,l],lit_leaf)
 b.obj('Field edges, spruce, old well and useful details')
 sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.samples=int(os.getenv('SVEN_SAMPLES','50'));sc.cycles.use_denoising=False
-sc.world.color=(.24,.28,.32);sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=.30
-m.light('Warm daylight',(-5,-8,11),1710,5.4,(1,.86,.68));m.light('Cool open sky',(7,4,11),1300,9,(.75,.87,1));m.light('Porch bounce',(3,-8,5),500,7,(1,.93,.86))
+# Directional early-summer sun keeps shadows intentional at the far camera,
+# instead of making the forest edge nearly black.
+sc.world.color=(.37,.40,.44)
+sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=.42
+sun=bpy.data.lights.new('North meadow sun','SUN');sun.energy=1.58;sun.angle=math.radians(9.0);sun.color=(1,.88,.69)
+so=bpy.data.objects.new('North meadow sun',sun);bpy.context.collection.objects.link(so)
+so.rotation_euler=Vector((-.28,.52,-.82)).to_track_quat('-Z','Y').to_euler()
+m.light('Cool skylight',(4,4,15),2640,18,(.78,.89,1))
+m.light('Open front sky',(3,-8,6),460,10,(.82,.91,1))
 bpy.ops.object.camera_add();cam=bpy.context.object;sc.camera=cam
 t=Vector((.39,-1.25,.64));cam.location=t+Vector((13,-14.5,16.7));cam.rotation_euler=(t-cam.location).to_track_quat('-Z','Y').to_euler()
 cam.data.type='ORTHO';cam.data.ortho_scale=18.2
@@ -244,9 +258,9 @@ plots=[]
 for i in range(5):
  for j in range(3):
   x=-4+i*1.15;y=-(4+j)
-  poly=[project(x+dx,y+dy,.11) for dx,dy in ((-.575,-.50),(.575,-.50),(.575,.50),(-.575,.50))]
-  marks=[project(x+(k-1.5)*.249,y+(l-1)*.268,.008+bed_level((k-1.5)*.249,y+(l-1)*.268,i)) for k in range(4) for l in range(3)]
+  poly=[project(x+dx,y+dy,.054) for dx,dy in ((-.575,-.50),(.575,-.50),(.575,.50),(-.575,.50))]
+  marks=[project(X,Y,bed_level(X,Y)+.004) for X in [x+(k-1.5)*furrow_pitch for k in range(4)] for Y in [y+(l-1)/3 for l in range(3)]]
   plots.append({'poly':poly,'stems':marks})
 out=Path(os.getenv('SVEN_VISUAL_OUT','dist/assets'));out.mkdir(parents=True,exist_ok=True)
-(out/'farm-projection-04.json').write_text(json.dumps({'width':1000,'height':1190,'plots':plots,'house':project(-1,2,1.2)},separators=(',',':')))
-sc.render.filepath=str((out/'farm-visual-04.jpg').resolve());bpy.ops.render.render(write_still=True)
+(out/'farm-projection-06.json').write_text(json.dumps({'width':1000,'height':1190,'plots':plots,'house':project(-1,2,1.2)},separators=(',',':')))
+sc.render.filepath=str((out/'farm-visual-06.jpg').resolve());bpy.ops.render.render(write_still=True)

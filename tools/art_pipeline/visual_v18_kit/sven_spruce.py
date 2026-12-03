@@ -3,6 +3,70 @@ from math import cos, pi, sin
 from random import Random
 
 
+def make_needle_material(m):
+    """Return a Blender Material with original, directionally painted needles."""
+    import bpy
+    import numpy as np
+    N = 256
+    Y, X = (np.mgrid[:N,:N].astype(np.float32) + .5) / N
+    rng = np.random.default_rng(49081)
+    # Sugar-green warm tips, muted gold only in very small highlights.
+    c = np.empty((N,N,3),np.float32)
+    land = .832 + .045*np.sin(25*X + 17*Y) + .04*np.cos(49*X-21*Y) + .042*np.cos(55*Y+18*X)
+    c[:] = land[:,:,None] * np.array([.133,.224,.076])
+    depth = np.full((N,N),.46,np.float32)
+
+    def segment(x,y,dx,dy,width,tone,depth_inc):
+        t=np.clip(((X-x)*dx+(Y-y)*dy) / (dx*dx+dy*dy),0,1)
+        ds=(X-x-dx*t)**2+(Y-y-dy*t)**2
+        mask=np.exp(-ds / (width**2 * (.43 + .57*np.sin(np.pi*np.minimum(.94,t+.07))) ))
+        c[:]=(1-mask[:,:,None]*.84)*c+mask[:,:,None]*.84*tone
+        depth[:]=np.maximum(depth,.46+mask*depth_inc)
+
+    ctl = (0.04 + .012*np.cos(X*14.5) + .005*np.sin(X*34)) + .45
+    for k in range(44):
+        x = (k+.7)/45
+        y = float(ctl[128,min(N-1,int(x*N))])
+        for sign in (-1, 1):
+            dx=rng.uniform(.062,.124)
+            dy=sign*rng.uniform(.134,.319) * (1-.28*x)
+            wd=rng.uniform(.0046,.0077)
+            brightness=rng.uniform(.72,1.16)
+            # Shadow stroke then lit center; authentic growth toward the branch tip.
+            segment(x-.005,y+sign*.007,dx,dy,wd*1.56,np.array([.066,.136,.045])*brightness,.041)
+            segment(x,y,dx,dy,wd,np.array([.181,.295,.101])*brightness,.113)
+            if k%3==0:
+                segment(x+.025,y+dy*.38,dx*.60,dy*.58,wd*.44,np.array([.239,.343,.129])*brightness,.085)
+    # A broken, quiet green-brown midrib connects the marks without a printed line.
+    rib=np.exp(-((Y-ctl)/.017)**2) * (.38+.28*np.sin(X*57)**2)
+    c[:]=(1-rib[:,:,None]*.34)*c+rib[:,:,None]*.34*np.array([.217,.228,.107])
+    depth+=.055*rib
+    c*=1+(.017*np.sin(171*X+119*Y)+.010*np.sin(281*X-237*Y))[:,:,None]
+    Fy,Fx=np.gradient(depth)
+    n=np.stack((-Fx*1.32,-Fy*1.32,np.ones_like(Fx)),axis=-1)
+    n=n/np.linalg.norm(n,axis=2,keepdims=True)*.5+.5
+    def pixels(name, values, linear=False):
+        im=bpy.data.images.new(name,N,N,alpha=False)
+        if linear:im.colorspace_settings.name='Non-Color'
+        rgba=np.ones((N,N,4),np.float32);rgba[:,:,:3]=np.clip(values,0,1)
+        im.pixels.foreach_set(rgba.ravel());im.update();im.pack()
+        return im
+    mat=bpy.data.materials.new('Norway spruce | swept green needle sprays')
+    mat.diffuse_color=(.133,.224,.076,1)
+    mat.use_nodes=True
+    nt=mat.node_tree;p=nt.nodes.get('Principled BSDF')
+    p.inputs['Roughness'].default_value=.91
+    base=nt.nodes.new('ShaderNodeTexImage');base.image=pixels('Spruce needles | painted albedo',c)
+    base.extension='REPEAT'
+    light=nt.nodes.new('ShaderNodeVertexColor');light.layer_name='Patina'
+    mix=nt.nodes.new('ShaderNodeMixRGB');mix.blend_type='MULTIPLY';mix.inputs[0].default_value=1
+    nt.links.new(base.outputs['Color'],mix.inputs[1]);nt.links.new(light.outputs['Color'],mix.inputs[2]);nt.links.new(mix.outputs[0],p.inputs['Base Color'])
+    normal=nt.nodes.new('ShaderNodeTexImage');normal.image=pixels('Spruce needles | fine normal map',n,True)
+    mapping=nt.nodes.new('ShaderNodeNormalMap');mapping.inputs['Strength'].default_value=.45
+    nt.links.new(normal.outputs['Color'],mapping.inputs['Color']);nt.links.new(mapping.outputs['Normal'],p.inputs['Normal'])
+    return mat
+
+
 def spruce(b, x, y, z, h, needle, bark, seed):
     rng = Random(seed)
     tau = 2 * pi
@@ -38,7 +102,8 @@ def spruce(b, x, y, z, h, needle, bark, seed):
     for i, (lo, hi) in enumerate(zip(rings,rings[1:])):
         for j in range(7):
             k = (j + 1) % 7
-            b.q([lo[j],lo[k],hi[k],hi[j]],needle,.72 + .019 * i + .027 * sin(i + j * 2.82))
+            b.q([lo[j],lo[k],hi[k],hi[j]],needle,.72 + .019 * i + .027 * sin(i + j * 2.82),
+                [(i*.31,j/7),(i*.31,(j+1)/7),((i+1)*.31,(j+1)/7),((i+1)*.31,j/7)])
     top = stem(1.008)
     for j in range(7):
         b.add([rings[-1][j],rings[-1][(j + 1) % 7],top],(0,1,2),needle,.921 + .038 * sin(j * 2.16))
@@ -57,9 +122,12 @@ def spruce(b, x, y, z, h, needle, bark, seed):
         ltip = P(.84,-wide * .49,-.032)
         rtip = P(.87,wide * .35,-.048)
         end = P(1.05,.045,.033)
-        for i,verts in enumerate(((root,left,mid),(root,mid,right),(left,ltip,mid),
-                                  (mid,ltip,end),(mid,end,rtip),(mid,rtip,right))):
-            b.add(verts,(0,1,2),needle,brightness * (.92 + .029 * i))
+        # UVs run base-to-tip along U; matched vertices align needles through both facets.
+        geo = [(root,(0,.5)), (left,(.50,0)), (mid,(.49,.51)), (right,(.56,1)),
+               (ltip,(.84,.23)), (rtip,(.87,.78)), (end,(1,.55))]
+        for i,ids in enumerate(((0,1,2),(0,2,3),(1,4,2),(2,4,6),(2,6,5),(2,5,3))):
+            b.add([geo[j][0] for j in ids],(0,1,2),needle,
+                  brightness * (.92 + .029 * i),[geo[j][1] for j in ids])
 
     def main_spray(t, reach, a, slip, tone, branches, upper):
         root = stem(t)
@@ -89,8 +157,8 @@ def spruce(b, x, y, z, h, needle, bark, seed):
             b.q([lo[1],hi[1],hi[2],lo[2]],needle,tone*(.984+.020*j),
                 [(j/4,.5),((j+1)/4,.5),((j+1)/4,1),(j/4,1)])
         lo=rows[-1]
-        b.add([lo[0],end,lo[1]],(0,1,2),needle,tone*.99)
-        b.add([lo[1],end,lo[2]],(0,1,2),needle,tone*1.037)
+        b.add([lo[0],end,lo[1]],(0,1,2),needle,tone*.99,[(.75,0),(1,.50),(.75,.50)])
+        b.add([lo[1],end,lo[2]],(0,1,2),needle,tone*1.037,[(.75,.50),(1,.50),(.75,1)])
         # Thin visible secondaries break the perimeter into three sweeping lobes
         # on selected branches. Every lobe physically starts on the main blade.
         for j in range(branches):

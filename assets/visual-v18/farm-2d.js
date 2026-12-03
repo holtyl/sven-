@@ -2,8 +2,8 @@
    crop phase timings and sow/reap rules are unchanged. */
 window.startFarm2D=async function(){
  if(document.documentElement.dataset.svenReady)return;
- const data=await fetch('./assets/visual-v18/farm-projection-04.json').then(r=>{if(!r.ok)throw Error('нет карты грядок');return r.json()});
- const pict=new Image();pict.src='./assets/visual-v18/farm-visual-04.jpg';await pict.decode();
+ const data=await fetch('./assets/visual-v18/farm-projection-06.json').then(r=>{if(!r.ok)throw Error('нет карты грядок');return r.json()});
+ const pict=new Image();pict.src='./assets/visual-v18/farm-visual-06.jpg';await pict.decode();
  const by=s=>document.querySelector(s),info=by('#info'),pbutton=by('#plant'),hud=by('#hint');
  const stage=document.createElement('div');stage.id='farm-2d-stage';
  stage.style.cssText='position:fixed;left:0;right:0;overflow:hidden;background:#20271a;touch-action:none;overscroll-behavior:none';
@@ -104,7 +104,7 @@ window.startFarm2D=async function(){
   g.lineCap='round';g.lineJoin='round';
   plan.forEach(([offset,short,d],i)=>{
    const x=spriteX+offset,y=spriteY+(i-1)*.5;
-   const h=h0*short*(.889+.022*((t+i*3)%8));
+   const h=h0*short*(.975+.007*((t+i*3)%8));
    const lean=lean0+d*.32,tx=x+lean*h*.38,ty=y-h;
    const sx=x+lean*h*.12,sy=y-h*.57;
    g.strokeStyle=pal.dark;g.lineWidth=s<2?1.62:1.75;
