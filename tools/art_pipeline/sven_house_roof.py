@@ -3,6 +3,10 @@ Import build_roof into house generator; returns meshes for final join/export.
 """
 import bpy, math, random
 from mathutils import Vector
+def roof_surface_height(t, eave, rise):
+    """Shared curved shingle profile, also used by the mobile atlas builder."""
+    return eave + rise * max(0, 1 - t)**1.32 + .065 * t**6
+
 def build_roof(width, depth, eave, rise, materials, center=(0,0,0), seed=71):
     rng=random.Random(seed)
     objects=[]
@@ -17,7 +21,7 @@ def build_roof(width, depth, eave, rise, materials, center=(0,0,0), seed=71):
         return o
     W=width/2+.22; D=depth/2+.25
     def pos(s,t,y,offset=0):
-        return (s*W*t,y,eave+rise*(1-t)**1.32+.065*t**6+offset)
+        return (s*W*t,y,roof_surface_height(t,eave,rise)+offset)
     for s in (-1,1):
         for row in range(8):
             a=row/8; b=min(1,(row+1)/8+.035)

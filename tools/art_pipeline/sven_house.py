@@ -74,7 +74,7 @@ def base(cx,cy,w,d,z=.34):
  for j in range(2):
   for s in (-1,1):
    for axis,run,dep in [(0,w,d),(1,d,w)]:
-    N=round(run/.58); step=run/N
+    N=round(run/.62); step=run/N
     for i in range(N):
      a=-run/2+(i+.5)*step
      dz=(j+.52)*z/2
@@ -82,7 +82,8 @@ def base(cx,cy,w,d,z=.34):
      else:
       if i in (0,N-1): continue
       stone(cx+s*(dep/2-.045),cy+a+R(-.06,.06),dz,.20,step*R(.9,1.08),z*.53,R(-.08,.08))
-def profile(u,e,r): return e+r*max(0,1-u)**1.32+.065*u**6
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from sven_house_roof import roof_surface_height as profile
 def roof(cx,cy,w,d,e,r,n=9,m=8,turn=False):
  X=w/2;Y=d/2
  def gp(x,y,z): return (cx+(y if turn else x),cy+(-x if turn else y),z)
@@ -134,7 +135,7 @@ def gable(cx,cy,w,d,e,r,turn=False):
   y=end*d/2
   for i in range(18):
    x=(i+0.5)/18*w-w/2; xx=abs(x)+w/36
-   z=profile(min(1,xx/(w/2+.13)),e,r)-.065
+   z=profile(min(1,xx/(w/2+.28)),e,r)-.027
    if z<=e-.08:continue
    c=e-.12+(z-e+.12)/2
    if turn:box((cx+y,cy-x,c),(.13,w/18*.985,z-e+.12),0,R(.73,1),axis=2)
@@ -156,7 +157,7 @@ def facade(x,y,z,w,h,kind="window",angle=0):
   b(0,-.119,0,.043,.06,h,0)
   b(0,-.1,-h/2-.05,w+.19,.24,.078,3,.88)
 base(0,0,2.75,3.25);wall(0,0,2.75,3.25,2.17);gable(0,0,2.75,3.25,2.2,1.48)
-roof(0,0,3.42,3.97,2.2,1.48,10,8)
+roof(0,0,3.42,3.97,2.2,1.48,9,8)
 # Right-hand wing: roof ridge runs at a right angle to the main house.
 base(1.66,.56,2.05,1.70,.27);wall(1.66,.56,2.05,1.70,1.54,.26)
 gable(1.66,.56,1.7,2.05,1.56,.85,True);roof(1.66,.56,2.17,2.42,1.56,.85,7,6,True)
@@ -176,7 +177,7 @@ for s in (-1,1):
  stone(x,-2.35,.35,.23,.22,.15,tone=.88)
  beam((x,-2.35,.37),(x,-2.35,1.87),.132,0,.95)
  beam((x,-2.35,1.49),(x-s*.23,-2.35,1.84),.075,3,.90)
-roof(.35,-2.16,1.49,1.18,1.83,.46,4,5)
+roof(.35,-2.16,1.49,1.18,1.83,.46,4,4)
 # Shallow upper balcony, same visual signature as the production house.
 box((-.21,-1.88,2.25),(1.15,.48,.09),0,.83)
 for x in (-.72,.30):
@@ -230,7 +231,7 @@ def light(name,pos,power,sz,color):
  o.rotation_euler=(Vector((0,0,1.3))-o.location).to_track_quat('-Z','Y').to_euler()
 light("Cool daylight",(-4,-6,10),1400,7,(1,.89,.72));light("Sky fill",(7,-1,6),820,8,(.75,.85,1));light("Rim",(-3,6,7),950,7,(1,.77,.52))
 bpy.ops.object.camera_add();cam=bpy.context.object;sc.camera=cam;cam.data.type='ORTHO'
-for name,xyz,scale in [("01_front",(8.6,-10.3,8.1),7.5),("02_rear",(-8.7,10,7.7),7.5),("03_gameplay",(10,-10,12.9),8.1)]:
+for name,xyz,scale in [("sven_house_front",(8.6,-10.3,8.1),7.5),("sven_house_back",(-8.7,10,7.7),7.5),("sven_house_game",(10,-10,12.9),8.1)]:
  cam.location=xyz;cam.rotation_euler=(Vector((.45,-.08,1.76))-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.ortho_scale=scale
- if name=="03_gameplay":sc.render.resolution_x=sc.render.resolution_y=256
+ if name=="sven_house_game":sc.render.resolution_x=sc.render.resolution_y=256
  sc.render.filepath=str(out/(name+".png"));bpy.ops.render.render(write_still=True)

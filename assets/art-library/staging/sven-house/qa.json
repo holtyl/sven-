@@ -1,0 +1,12 @@
+[
+  {
+    "id": "sven_house",
+    "technical_pass": true,
+    "visual": "pending",
+    "runtime": "pending",
+    "triangles": 11470,
+    "bytes": 964520,
+    "meshes": 1,
+    "category": "building"
+  }
+]
