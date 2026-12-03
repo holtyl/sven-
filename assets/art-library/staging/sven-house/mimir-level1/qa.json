@@ -1,0 +1,50 @@
+[
+  {
+    "name": "A_grain_croft",
+    "blender_roundtrip": true,
+    "triangles": 7040,
+    "bytes": 674712,
+    "meshes": 1,
+    "primitives": 8,
+    "embedded_maps": 9,
+    "only_default_gltf_capabilities": true,
+    "browser": "not tested",
+    "ios": "not tested"
+  },
+  {
+    "name": "B_hearth_longhouse",
+    "blender_roundtrip": true,
+    "triangles": 7392,
+    "bytes": 691892,
+    "meshes": 1,
+    "primitives": 8,
+    "embedded_maps": 9,
+    "only_default_gltf_capabilities": true,
+    "browser": "not tested",
+    "ios": "not tested"
+  },
+  {
+    "name": "C_sheltered_croft",
+    "blender_roundtrip": true,
+    "triangles": 7392,
+    "bytes": 690772,
+    "meshes": 1,
+    "primitives": 8,
+    "embedded_maps": 9,
+    "only_default_gltf_capabilities": true,
+    "browser": "not tested",
+    "ios": "not tested"
+  },
+  {
+    "name": "D_heather_roof",
+    "blender_roundtrip": true,
+    "triangles": 9072,
+    "bytes": 822748,
+    "meshes": 1,
+    "primitives": 8,
+    "embedded_maps": 9,
+    "only_default_gltf_capabilities": true,
+    "browser": "not tested",
+    "ios": "not tested"
+  }
+]
