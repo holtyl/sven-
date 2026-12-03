@@ -1,0 +1,17 @@
+{
+  "modules": {
+    "foundation": 2892,
+    "walls": 1358,
+    "roof": 5796,
+    "joinery": 336,
+    "door": 800,
+    "windows": 168,
+    "greenery": 1920,
+    "smoke_vent": 320
+  },
+  "triangles": 13590,
+  "bytes": 7288880,
+  "visual_qa": "pending human review",
+  "runtime_qa": "pending",
+  "budget_pass": false
+}
