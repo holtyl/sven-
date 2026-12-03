@@ -1,0 +1,10 @@
+{
+  "base": "v18.html",
+  "source_sha256": "893857d008e4784f5b34d9c9a856152fd47d748125e181187b8db1f7d054cc1b",
+  "unchanged_planting_assertions": 8,
+  "visual_only": true,
+  "house": "mimir_log_rune_entry",
+  "grade_offset": -0.078,
+  "trails_network": "mesh-free material mask",
+  "gameplay_live_unchanged": true
+}
