@@ -1,0 +1,20 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Земля Свена · Лесной двор</title><style>*{box-sizing:border-box}body{margin:0;background:#202820;color:#eadbb8;font:16px Georgia;overflow:hidden}canvas{display:block;touch-action:none}header,footer{position:absolute;left:0;right:0;background:linear-gradient(#493d2b,#29251d);border:1px solid #9b8050;padding:14px;z-index:2}header{top:0;padding-top:max(14px,env(safe-area-inset-top))}h1{font-size:24px;margin:0 0 8px}small{color:#c6b58d}footer{bottom:0;display:flex;justify-content:space-around;padding-bottom:max(14px,env(safe-area-inset-bottom))}button{background:#584a32;color:#eadbb8;border:1px solid #aa8b56;border-radius:10px;padding:12px;font:inherit}#status{position:absolute;top:105px;left:12px;right:12px;text-align:center;color:#eee;pointer-events:none}#info{position:absolute;bottom:calc(85px + env(safe-area-inset-bottom));left:12px;right:12px;z-index:3;background:#30291fee;border:1px solid #b39a65;border-radius:12px;padding:12px;display:none}#info p{margin:5px 0 10px}#info button{padding:8px}header{padding-bottom:9px}footer button{min-width:52px}footer{gap:5px;padding:9px 5px}footer button{min-width:0;padding:10px 7px;font-size:14px}footer button.active{background:#867044;border-color:#e9d18b}#hint{position:absolute;bottom:76px;left:10px;right:10px;text-align:center;background:#30291fcc;padding:7px;border-radius:8px;pointer-events:none;z-index:2;font-size:13px}html,body{width:100%;height:100%;overscroll-behavior:none}footer{padding-bottom:max(9px,env(safe-area-inset-bottom))}#hint{bottom:calc(76px + env(safe-area-inset-bottom))}
+:root{color-scheme:dark}
+body{background:#19251b;color:#f4ebd7}
+header,footer{border:0;left:0;right:0;background:linear-gradient(102deg,#151912f5,#282718ee);color:#f0e6cd;box-shadow:0 2px 14px #11170d33}
+header{padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;border-bottom:1px solid #b0894a77}
+h1{font-weight:600;font-size:21px;letter-spacing:.03em}
+h1 small{font:600 9px/1.2 system-ui,sans-serif;letter-spacing:.12em;margin-left:4px;color:#ead7a4;border:1px solid #92774a77;border-radius:20px;white-space:nowrap;padding:4px 6px}
+header>small{font:13px/1.5 system-ui;color:#d9caa7}
+footer{gap:6px;padding:8px 9px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #b0894a77}
+footer button{padding:8px;min-width:37px;min-height:44px;background:#383323;color:#faecca;border:1px solid #9d8458aa;font:700 13px system-ui;flex:0 0 auto}
+footer #sow,footer #reap{flex:1 1 58px;max-width:144px}
+footer button.active{background:#806635;border-color:#ebc76a;color:#fff2cb}
+#info{bottom:calc(75px + env(safe-area-inset-bottom));background:#22251bf3;border-color:#957746}
+#status{top:calc(84px + env(safe-area-inset-top));font:14px system-ui;color:#f4e6c3;text-shadow:0 1px 5px #14160e;z-index:3}
+#hint{bottom:calc(65px + env(safe-area-inset-bottom));margin:auto;max-width:360px;font:13px system-ui;color:#f4e6c3;background:#21261bdd;border:1px solid #ae93564d}
+@media(max-width:370px){footer{gap:3px;padding-inline:5px}footer button{padding:7px 5px;min-width:33px}h1{font-size:18px}}
+</style><header><h1>Земля Свена <small>ЛЕСНОЙ ДВОР · 09</small></h1><small>Стартовая ферма · Урожай: <span id='count'>0</span></small></header><div id="status">Загрузка двора…</div><section id='info'><strong id='objectName'></strong><p id='objectDesc'></p><button id='plant' hidden>Посадить</button> <button id='closeInfo'>Закрыть</button></section><div id='hint'>Выбери посев или сбор</div><footer><button id="minus" aria-label="Отдалить">−</button><button id="home" aria-label="Вернуть ракурс">⌂</button><button id="sow">🌾 Посев</button><button id="reap">Сбор</button><button id="plus" aria-label="Приблизить">+</button><button id="full" aria-label="Полный экран">⛶</button></footer>
+<script src="assets/visual-v18/farm-scene09.js?v=9"></script>
+<script>window.startFarm2D().catch((err)=>{document.querySelector('#status').textContent='Не удалось загрузить сцену. Обнови страницу.';console.error(err)});</script>
+</html>
