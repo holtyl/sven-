@@ -14,8 +14,8 @@ footer button.active{background:#806635;border-color:#ebc76a;color:#fff2cb}
 #status{top:calc(84px + env(safe-area-inset-top));font:14px system-ui;color:#f4e6c3;text-shadow:0 1px 5px #14160e;z-index:3}
 #hint{bottom:calc(65px + env(safe-area-inset-bottom));margin:auto;max-width:360px;font:13px system-ui;color:#f4e6c3;background:#21261bdd;border:1px solid #ae93564d}
 @media(max-width:370px){footer{gap:3px;padding-inline:5px}footer button{padding:7px 5px;min-width:33px}h1{font-size:18px}}
-</style><header><h1>Земля Свена <small>ТЕСТ ГРАФИКИ · 07</small></h1><small>Стартовая ферма · Урожай: <span id='count'>0</span></small></header><div id="status">Загрузка стартовой фермы…</div><section id='info'><strong id='objectName'></strong><p id='objectDesc'></p><button id='plant' hidden>Посадить</button> <button id='closeInfo'>Закрыть</button></section><div id='hint'>Выбери посев или сбор</div><footer><button id="minus" aria-label="Отдалить">−</button><button id="home" aria-label="Вернуть ракурс">⌂</button><button id="sow">🌾 Посев</button><button id="reap">Сбор</button><button id="plus" aria-label="Приблизить">+</button><button id="full" aria-label="Полный экран">⛶</button></footer><script src='assets/visual-v18/farm-2d.js?v=7'></script><script>
-(async()=>{let pendingRenderer;try{if(new URLSearchParams(location.search).get('mode')==='2d'){await window.startFarm2D();return;}const T=await import('./vendor/three.module.js'); const { GLTFLoader }=await import('./assets/visual-v18/GLTFLoader.js');
+</style><header><h1>Земля Свена <small>ТЕСТ ГРАФИКИ · 08</small></h1><small>Стартовая ферма · Урожай: <span id='count'>0</span></small></header><div id="status">Загрузка стартовой фермы…</div><section id='info'><strong id='objectName'></strong><p id='objectDesc'></p><button id='plant' hidden>Посадить</button> <button id='closeInfo'>Закрыть</button></section><div id='hint'>Выбери посев или сбор</div><footer><button id="minus" aria-label="Отдалить">−</button><button id="home" aria-label="Вернуть ракурс">⌂</button><button id="sow">🌾 Посев</button><button id="reap">Сбор</button><button id="plus" aria-label="Приблизить">+</button><button id="full" aria-label="Полный экран">⛶</button></footer><script src='assets/visual-v18/farm-2d.js?v=8'></script><script>
+(async()=>{let pendingRenderer;try{if(new URLSearchParams(location.search).get('mode')==='2d'||(!new URLSearchParams(location.search).has('mode')&&matchMedia('(pointer:coarse)').matches)){await window.startFarm2D();return;}const T=await import('./vendor/three.module.js'); const { GLTFLoader }=await import('./assets/visual-v18/GLTFLoader.js');
 const scene=new T.Scene();scene.background=new T.Color(0x839d94);scene.fog=new T.FogExp2(0x839d94,.018);
 const mobile=matchMedia('(pointer:coarse)').matches||innerWidth<800;
 const maxDPR=Math.min(devicePixelRatio,mobile?1.07:1.35);
@@ -34,46 +34,51 @@ sun.shadow.normalBias=.015;sun.shadow.bias=-.00020;scene.add(sun,sun.target);
 const library={"soil":"materials/tilled_soil/tilled_soil_03","trail":"materials/trail/trail_04","wood_oak":"materials/oak/oak_03","wood_dark":"materials/dark_timber/dark_timber_03","stone":"materials/granite/granite_03","grass":"materials/grass/grass_03","roof_shingles":"materials/shingles/shingles_03","bark":"materials/bark/bark_03"};const mats={},loader=new T.TextureLoader(),sets={};function surface(name,repeat=1){const key=name+':'+repeat;if(sets[key])return sets[key];const load=(suffix,color)=>{let t=loader.load((name==='thatch'?'./assets/visual-v18/thatch_'+suffix+'.jpg':((library[name]?'./assets/nordic-library/'+library[name]:name==='planks'?'./assets/nordic-library/materials/oak/oak_03':name==='endgrain'?'./assets/nordic-library/materials/dark_timber/dark_timber_03':'./assets/materials/'+name)+'_'+suffix+'.png')));t.colorSpace=color?T.SRGBColorSpace:T.NoColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(repeat,repeat);t.anisotropy=Math.min(mobile?2:4,renderer.capabilities.getMaxAnisotropy());return t};return sets[key]={map:load('color',true),normalMap:load('normal',false),roughnessMap:load('roughness',false),normalScale:new T.Vector2(.95,.95),roughness:1}}function mat(c){if(c===0x493526||c===0x59402d)return mats[c]??=new T.MeshStandardMaterial({color:new T.Color(c).multiplyScalar(1.35),...surface('wood_oak',2),roughness:1});let name;if([0x805538,0x805638,0x946443,0x795033,0x67452d,0x775438,0x90633d,0x98683c].includes(c))name='wood_oak';else if([0x392b20,0x65482c].includes(c))name='wood_dark';else if([0x777267,0x77716a,0x77796a].includes(c))name='stone';else if([0x4e5634,0x656b3c,0x777849].includes(c))name='moss';else if(c===0x62452e)name='soil';else if(c===0x65472e)name='bark';else if(c===0x514a3c)name='iron';return mats[c]??=new T.MeshStandardMaterial(name?{color:0xffffff,...surface(name),metalness:name==='iron'?.45:0}:{color:c,roughness:.9})}function mesh(geo,c,x,y,z,parent=scene){let m=new T.Mesh(geo,mat(c));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}function box(x,y,z,a,b,c,col,p=scene){return mesh(new T.BoxGeometry(a,b,c),col,x,y,z,p)}function cyl(x,y,z,a,b,h,col,p=scene,n=10){return mesh(new T.CylinderGeometry(a,b,h,n),col,x,y,z,p)}let seed=12;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
 function elevation(x,z){let edge=Math.max(0,Math.abs(x)-7.5,Math.abs(z)-7.5);return Math.min(1,edge/5)*(0.85+0.65*Math.sin(x*.34)*Math.cos(z*.39)+.35*Math.sin(z*.69))}
 function beam(a,b,r,c,p=scene,r2=r){let A=new T.Vector3(...a),B=new T.Vector3(...b),v=B.clone().sub(A),m=mesh(new T.CylinderGeometry(r2,r,v.length(),7),c,0,0,0,p);m.position.copy(A.add(B).multiplyScalar(.5));m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize());return m}
-// Meadow color stays spatially coherent under zoom. Low broad land tones;
- // grass form comes from sparse geometry in coherent swaths, not from a noisy base image.
+// North Meadow: one ground material, tileable maps, and soft world-space footprint wear.
 const ground=new T.PlaneGeometry(90,90,132,132);ground.rotateX(-Math.PI/2);
-const pos=ground.attributes.position,colors=[];
-const shadeTurf=new T.Color(0x758b59),sunTurf=new T.Color(0x98a46a),turf=new T.Color();
-for(let i=0;i<pos.count;i++){
- const x=pos.getX(i),z=pos.getZ(i);
- pos.setY(i,elevation(x,z));
- const lightPatches=.026*Math.sin(x*.44+Math.sin(z*.33))*Math.cos(z*.37)+.013*Math.cos(x*.59-z*.46);
- const openSky=Math.exp(-((x+.7)*(x+.7)*.020+(z-2.7)*(z-2.7)*.035));
- const grove=Math.exp(-((x+3.7)*(x+3.7)*.028+(z+5.4)*(z+5.4)*.098));
- turf.lerpColors(shadeTurf,sunTurf,Math.min(.94,Math.max(.13,.48+lightPatches+openSky*.092-grove*.046)));
- colors.push(turf.r,turf.g,turf.b);
-}
-ground.computeVertexNormals();ground.setAttribute('color',new T.Float32BufferAttribute(colors,3));
-const gm=new T.MeshStandardMaterial({vertexColors:true,roughness:.985});
-const meadowEarth=loader.load('./assets/nordic-library/materials/trail/trail_04_color.png');
-meadowEarth.colorSpace=T.SRGBColorSpace;meadowEarth.wrapS=meadowEarth.wrapT=T.RepeatWrapping;
+const pos=ground.attributes.position;
+for(let i=0;i<pos.count;i++)pos.setY(i,elevation(pos.getX(i),pos.getZ(i)));
+ground.computeVertexNormals();
+const landTex=(name,color=false)=>{
+ const t=loader.load('./assets/visual-v18/north-meadow/'+name+'.webp');t.colorSpace=color?T.SRGBColorSpace:T.NoColorSpace;
+ t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=mobile?2:4;return t;
+};
+const gm=new T.MeshStandardMaterial({roughness:1});
+const svenSmooth=(v,a,b)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t)};
+const edgeBox=(x,z,a,b)=>Math.hypot(Math.max(0,Math.abs(x)-a),Math.max(0,Math.abs(z)-b))+Math.min(0,Math.max(Math.abs(x)-a,Math.abs(z)-b));
+const northWear=(x,z)=>{
+ const edge=.070*Math.sin(7.1*x-4*z)+.040*Math.sin(-13.1*z-8.1*x);
+ return Math.max(.87*(1-svenSmooth(edgeBox(x+1.04,z+2.02,2.15,1.43)+edge,.01,.73)),
+ .92*(1-svenSmooth(edgeBox(x-4.35,z+1.90,1.49,1.36)+edge,-.01,.65)),
+ .82*(1-svenSmooth(Math.hypot(x-2.45,(z-.65)*.86)+edge,.51,1.03)));
+};
+const groundChannels={};
+for(const mat of ['turf','earth'])for(const ch of ['color','normal','roughness'])groundChannels[mat+'_'+ch]={value:landTex(mat+'_'+ch,ch==='color')};
 gm.onBeforeCompile=s=>{
- s.uniforms.earthTex={value:meadowEarth};
- s.uniforms.basePath={value:new T.Color(0xa38459)};
+ Object.assign(s.uniforms,groundChannels);
  s.vertexShader='varying vec3 terrainP;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nterrainP=position;');
- s.fragmentShader=`varying vec3 terrainP; uniform sampler2D earthTex;uniform vec3 basePath;
- float svenLineDist(vec2 p,vec2 a,vec2 b){vec2 d=b-a;return length(p-a-d*clamp(dot(p-a,d)/dot(d,d),0.,1.));}
+ s.fragmentShader=`varying vec3 terrainP;
+ uniform sampler2D turf_color,earth_color,turf_normal,earth_normal,turf_roughness,earth_roughness;
+ float segN(vec2 p,vec2 a,vec2 b){vec2 d=b-a;return length(p-a-d*clamp(dot(p-a,d)/dot(d,d),0.,1.));}
+ float boxN(vec2 p,vec2 b){vec2 q=abs(p)-b;return length(max(q,0.))+min(0.,max(q.x,q.y));}
  `+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
- vec2 p=terrainP.xz;
- float plantEdge=.58*sin(p.x*1.26+sin(p.y*1.05))*cos(p.y*1.70)+.28*sin(p.x*3.88+p.y*2.38);
- vec2 mainP=p;mainP.y-=.14*sin(p.x*.91)+.065*cos(p.x*1.71);
- float roadD=svenLineDist(mainP,vec2(-7.75,2.03),vec2(7.15,1.94))-(.50+.10*sin(p.x*.6+.6));
- float sideD=min(min(svenLineDist(p,vec2(-1.68,.14),vec2(-1.61,2.03))-.35,svenLineDist(p,vec2(4.35,-.45),vec2(4.27,2.04))-.34),
-                 min(svenLineDist(p,vec2(2.45,1.20),vec2(2.37,2.01))-.27,svenLineDist(p,vec2(-1.97,1.94),vec2(-1.98,3.57))-.34));
- float road=1.-smoothstep(-.13,.26,min(roadD,sideD)+plantEdge*.143);
- float sw=1.-smoothstep(.65,1.36,length((p-vec2(-1.62,.46))/vec2(.96,.58))+plantEdge*.105);
- float well=1.-smoothstep(.54,1.28,length((p-vec2(2.45,.78))/vec2(.83,.70))+plantEdge*.14);
- float barn=1.-smoothstep(.68,1.33,length((p-vec2(4.30,-.56))/vec2(1.07,.83))+plantEdge*.12);
- float work=1.-smoothstep(.52,1.37,length((p-vec2(-3.46,-.90))/vec2(.97,.79))+plantEdge*.12);
- float wear=max(road*.96,max(max(sw*.67,well*.49),max(barn*.63,work*.50)));
- vec3 turf=diffuseColor.rgb*(1.+.014*sin(p.x*.61+p.y*.49));
- vec3 earth=mix(basePath, texture2D(earthTex,p*.59).rgb*vec3(.94,.87,.74),.21);
- diffuseColor.rgb=mix(turf,earth,wear);
+ vec2 p=terrainP.xz, gUV=vec2(p.x,-p.y)*.67, eUV=vec2(p.x,-p.y)*.47;
+ float edge=.070*sin(7.1*p.x-4.*p.y)+.040*sin(-13.1*p.y-8.1*p.x);
+ float roadD=segN(p,vec2(-11.,2.0),vec2(10.6,1.92))-.67;
+ float sideD=min(min(segN(p,vec2(-1.68,.14),vec2(-1.68,2.0))-.46,segN(p,vec2(4.35,-.4),vec2(4.35,2.0))-.45),
+                 min(segN(p,vec2(2.45,1.23),vec2(2.45,2.0))-.34,segN(p,vec2(-1.98,2.0),vec2(-1.98,3.53))-.42));
+ float walk=1.-smoothstep(-.14,.24,min(roadD,sideD)+edge);
+ float house=.77*(1.-smoothstep(.01,.73,boxN(p-vec2(-1.04,-2.02),vec2(2.15,1.43))+edge));
+ float barn=.82*(1.-smoothstep(-.01,.65,boxN(p-vec2(4.35,-1.90),vec2(1.49,1.36))+edge));
+ float well=.73*(1.-smoothstep(.51,1.03,length((p-vec2(2.45,.65))*vec2(1.,.86))+edge));
+ float door=.76*(1.-smoothstep(.24,.81,segN(p,vec2(4.35,-.17),vec2(4.35,-.67))+edge));
+ float wear=max(walk,max(max(house,barn),max(well,door)));
+ diffuseColor.rgb*=mix(texture2D(turf_color,gUV).rgb,texture2D(earth_color,eUV).rgb,wear);
+ `).replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+ roughnessFactor*=mix(texture2D(turf_roughness,gUV).r,texture2D(earth_roughness,eUV).r,wear);
+ `).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+ vec2 delta=(mix(texture2D(turf_normal,gUV).rg,texture2D(earth_normal,eUV).rg,wear)*2.-1.)*.37;
+ normal=normalize(normal+mat3(viewMatrix)*vec3(delta.x,0.,-delta.y));
  `);
 };
 let land=new T.Mesh(ground,gm);land.receiveShadow=true;scene.add(land);
@@ -139,14 +144,18 @@ for(let j=0;j<3;j++)for(let i=0;i<4-j;i++){let xx=x-.39+i*.24+j*.1,yy=.13+j*.21;
 }
 // Solid boughs (no cutout textures): five spruce habits, drooping spines and side sprays.
 const treeModels=[],heroSpruce=[];const barkM=am('bark',0xa59a87);
-const foliageM=new T.MeshStandardMaterial({vertexColors:true,roughness:1,side:T.DoubleSide});
+const foliageM=new T.MeshStandardMaterial({vertexColors:true,roughness:1,side:T.DoubleSide,
+ map:landTex('spruce_color',true),normalMap:landTex('spruce_normal'),roughnessMap:landTex('spruce_roughness'),
+ normalScale:new T.Vector2(.43,.43)});
 function treeGeometry(type,low){
- let v=[],c=[],s=(type*97+21)>>>0;
+ let v=[],c=[],uv=[],s=(type*97+21)>>>0;
  const r=()=>((s=(s*1664525+1013904223)>>>0)/4294967296);
  const spread=[.298,.173,.255,.211,.188][type],TIER=low?6:10,TAU=Math.PI*2;
  function tri(a,b,d,col,tint=1){
   v.push(...a,...b,...d);
+  const plane=Math.atan2(a[2]+b[2]+d[2],a[0]+b[0]+d[0]),sx=Math.cos(plane),sz=Math.sin(plane);
   for(const p of [a,b,d]){
+   uv.push(.095+(p[0]*sx+p[2]*sz)*3.5,.5+(-p[0]*sz+p[2]*sx)*4.4);
    const edge=Math.min(1,Math.hypot(p[0],p[2])*5.5),s=tint*(.96+.105*edge);
    c.push(col.r*s,col.g*s,col.b*s);
   }
@@ -160,7 +169,7 @@ function treeGeometry(type,low){
    const L=rad*(.76+.48*r()),lo=.032+.024*(1-h),w=L*(low?.29:.322);
    const lean=(type-2)*.011*h*h;const root=[lean,h,0],stem=[lean+dx*L*.54,h+lo*.31,dz*L*.54];
    const tip=[lean+dx*L,h-lo*(.32+.79*r()),dz*L],midL=[stem[0]+sx*w,stem[1]-lo*.77,stem[2]+sz*w],midR=[stem[0]-sx*w,stem[1]-lo*.77,stem[2]-sz*w];
-   dark.setHSL(.303+(r()-.5)*.044,.29+r()*.13,.133+.08*r()+.062*h);
+   dark.setRGB(.71+.13*r()+.08*h,.81+.14*r(),.78+.15*r());
    light.copy(dark).multiplyScalar(1.15);
    tri(root,midL,stem,dark,.84);tri(root,stem,midR,dark,.89);
    tri(stem,midL,tip,light);tri(stem,tip,midR,light,.94);
@@ -173,11 +182,11 @@ function treeGeometry(type,low){
   }
  }
  // Tapered tips instead of the same blunt ring on all variants.
- dark.setHSL(.307,.32,.27);
+ dark.setRGB(.87,.97,.88);
  for(let i=0;i<6;i++){let a=i*TAU/6,b=(i+1)*TAU/6;
   tri([Math.cos(a)*.037,.887,Math.sin(a)*.037],[Math.cos(b)*.037,.887,Math.sin(b)*.037],[.002,1.016,0],dark,.94);
  }
- const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setAttribute('color',new T.Float32BufferAttribute(c,3));g.computeVertexNormals();return g;
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setAttribute('color',new T.Float32BufferAttribute(c,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.computeVertexNormals();return g;
 }
 for(let i=0;i<5;i++)treeModels.push([treeGeometry(i,false),treeGeometry(i,true)]);
 const trunkGeo=new T.CylinderGeometry(.008,.035,1,7);trunkGeo.translate(0,.5,0);
@@ -300,7 +309,7 @@ const smokeCanvas=document.createElement('canvas');smokeCanvas.width=smokeCanvas
   return Math.hypot(x-X-dx*t,y-Y-dy*t);
  };
  function allow(x,z){
-  if(x>-5.10&&x<1.57&&z>3.18&&z<7.05 || Math.abs(x+1)<2.40&&z>-4.34&&z<.35 ||
+  if(northWear(x,z)>.62||x>-5.10&&x<1.57&&z>3.18&&z<7.05 || Math.abs(x+1)<2.40&&z>-4.34&&z<.35 ||
    Math.abs(x-4.35)<1.86&&z>-3.72&&z<-.09 || Math.hypot(x-2.45,z-.65)<.91)return false;
   if(x>-7.98&&x<7.62&&Math.abs(z-(2+.14*Math.sin(x*.91)))<.74)return false;
   return Math.min(dist(x,z,-1.68,.14,-1.61,2.03),dist(x,z,4.35,-.45,4.27,2.04),
@@ -322,17 +331,15 @@ const smokeCanvas=document.createElement('canvas');smokeCanvas.width=smokeCanvas
  candidates.sort((a,b)=>a[5]-b[5]);
  for(const [x,z,shape,angle,glint] of candidates.slice(0,budget)){
   const fade=(v,a,b)=>{let k=Math.max(0,Math.min(1,(v-a)/(b-a)));return k*k*(3-2*k)};
-  const roadDist=dist(x,z,-10.5,2.02,9.2,1.88)-.65;
-  const verge=fade(roadDist,.06,.30)*(1-fade(roadDist,.63,1.53));
   const treeMargin=Math.min(dist(x,z,-9.7,-3.04,-4.7,-3.8),dist(x,z,-4.7,-3.8,-1.4,-5.31),
     dist(x,z,-1.4,-5.31,4.25,-4.83),dist(x,z,4.25,-4.83,8.6,-2.95));
   const forest=1-fade(treeMargin,.26,2.22);
   const clearance=fade(Math.hypot(x+1.98,z-2.6),.47,1.05)*fade(Math.hypot(x-2.45,z-.65),.75,1.65);
-  const fringe=Math.max(verge*.90,forest*.91)*clearance*(.79+.11*Math.sin(x*.92-z*.73)+.07*Math.cos(x*1.28+z*.51));
-  const posture=.78+.31*shape;
+  const fringe=forest*.32*clearance*(.79+.11*Math.sin(x*.92-z*.73)+.07*Math.cos(x*1.28+z*.51));
+  const wear=northWear(x,z),posture=.69+.24*shape;
   const outer=Math.max(0,Math.min(1,(Math.hypot(x,z)-4.8)/7));
   ob.position.set(x,elevation(x,z)-.001,z);ob.rotation.y=angle*6.283;
-  ob.scale.set(posture*(.99+.08*glint+.29*fringe),posture*(1.04+1.25*fringe),posture*(1+.18*fringe));ob.updateMatrix();
+  ob.scale.set(posture*(.99+.08*glint+.29*fringe),posture*(1.04+.55*fringe)*(1-.79*wear),posture*(1+.18*fringe+.50*wear));ob.updateMatrix();
   grass.setMatrixAt(count,ob.matrix);
   tone.lerpColors(muted,lit,.42+.13*outer+.11*fringe+.12*(glint-.5));
   grass.setColorAt(count,tone);count++;

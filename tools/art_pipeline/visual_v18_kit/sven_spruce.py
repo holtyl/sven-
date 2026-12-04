@@ -3,7 +3,7 @@ from math import cos, pi, sin
 from random import Random
 
 
-def make_needle_material(m):
+def make_needle_material(m, texture_out=None):
     """Return a Blender Material with original, directionally painted needles."""
     import bpy
     import numpy as np
@@ -13,7 +13,7 @@ def make_needle_material(m):
     # Sugar-green warm tips, muted gold only in very small highlights.
     c = np.empty((N,N,3),np.float32)
     land = .832 + .045*np.sin(25*X + 17*Y) + .04*np.cos(49*X-21*Y) + .042*np.cos(55*Y+18*X)
-    c[:] = land[:,:,None] * np.array([.133,.224,.076])
+    c[:] = land[:,:,None] * np.array([.114,.216,.102])
     depth = np.full((N,N),.46,np.float32)
 
     def segment(x,y,dx,dy,width,tone,depth_inc):
@@ -33,13 +33,13 @@ def make_needle_material(m):
             wd=rng.uniform(.0046,.0077)
             brightness=rng.uniform(.72,1.16)
             # Shadow stroke then lit center; authentic growth toward the branch tip.
-            segment(x-.005,y+sign*.007,dx,dy,wd*1.56,np.array([.066,.136,.045])*brightness,.041)
-            segment(x,y,dx,dy,wd,np.array([.181,.295,.101])*brightness,.113)
+            segment(x-.005,y+sign*.007,dx,dy,wd*1.56,np.array([.045,.110,.059])*brightness,.041)
+            segment(x,y,dx,dy,wd,np.array([.161,.277,.122])*brightness,.113)
             if k%3==0:
-                segment(x+.025,y+dy*.38,dx*.60,dy*.58,wd*.44,np.array([.239,.343,.129])*brightness,.085)
+                segment(x+.025,y+dy*.38,dx*.60,dy*.58,wd*.44,np.array([.218,.343,.153])*brightness,.085)
     # A broken, quiet green-brown midrib connects the marks without a printed line.
     rib=np.exp(-((Y-ctl)/.017)**2) * (.38+.28*np.sin(X*57)**2)
-    c[:]=(1-rib[:,:,None]*.34)*c+rib[:,:,None]*.34*np.array([.217,.228,.107])
+    c[:]=(1-rib[:,:,None]*.34)*c+rib[:,:,None]*.34*np.array([.183,.192,.101])
     depth+=.055*rib
     c*=1+(.017*np.sin(171*X+119*Y)+.010*np.sin(281*X-237*Y))[:,:,None]
     Fy,Fx=np.gradient(depth)
@@ -64,6 +64,13 @@ def make_needle_material(m):
     normal=nt.nodes.new('ShaderNodeTexImage');normal.image=pixels('Spruce needles | fine normal map',n,True)
     mapping=nt.nodes.new('ShaderNodeNormalMap');mapping.inputs['Strength'].default_value=.45
     nt.links.new(normal.outputs['Color'],mapping.inputs['Color']);nt.links.new(mapping.outputs['Normal'],p.inputs['Normal'])
+    nt.links.new(mix.outputs[0],p.inputs['Emission Color']);p.inputs['Emission Strength'].default_value=.15
+    if texture_out:
+        from pathlib import Path
+        from sven_terrain_maps import srgb
+        for key,pix in [('color',srgb(c)),('normal',n),('roughness',np.repeat((.93-.28*(depth-.46))[:,:,None],3,axis=2))]:
+            im=pixels('spruce_'+key,pix,True)
+            im.filepath_raw=str(Path(texture_out)/('spruce_'+key+'.png'));im.file_format='PNG';im.save()
     return mat
 
 
